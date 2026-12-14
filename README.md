@@ -4,12 +4,29 @@ Skill folders for **Claude Code** and **Cursor**. Edit here (git), then install 
 
 ## Quick start (coworkers)
 
+### 1. Get the repo
+
+**First time** — clone once:
+
 ```bash
 git clone https://github.com/assaf-gorovici-wd/skills.git
 cd skills
+```
+
+**Already cloned** — update your local copy:
+
+```bash
+cd skills
+git pull
+```
+
+### 2. Run setup (first time only)
+
+Skip this if you already ran `./setup.sh`. Only re-run to refresh links or re-check secrets.
+
+```bash
 chmod +x setup.sh
-./setup.sh --list-profiles          # see what each team gets
-./setup.sh --profile olivia         # recommended (or: gen-ai | all)
+./setup.sh --profile olivia
 ```
 
 That creates symlinks **and** prepares machine secrets (see below):
@@ -21,8 +38,6 @@ That creates symlinks **and** prepares machine secrets (see below):
 
 ```bash
 ./setup.sh --profile olivia --dry-run   # preview links only
-./setup.sh --profile all                # every top-level skill
-./setup.sh --profile all --with-hs      # top-level + full hs/ snapshot
 ./setup.sh --check-secrets --profile olivia
 ```
 
@@ -48,7 +63,7 @@ source ~/.config/paradox-skills/secrets.env
 3. Verify:
 
 ```bash
-./setup.sh --check-secrets --profile olivia   # recommended (or: gen-ai / all)
+./setup.sh --check-secrets --profile olivia
 ```
 
 | Variable | Used by |
@@ -65,29 +80,7 @@ source ~/.config/paradox-skills/secrets.env
 
 Cursor MCP (e.g. `jira-ghe-paradox`) keeps its own `JIRA_EMAIL` / `JIRA_TOKEN` in `~/.cursor/mcp.json`. You can reuse the same Atlassian token value there; the skill reads `ATLASSIAN_*` from the secrets file / env.
 
-## Profiles (what goes where)
-
-Verified against the gen-ai skills catalog HTML and this repo’s folders.
-
-### `gen-ai` — Paradox Gen-AI / `gen-ai` repo workflows
-
-| Skill | Why |
-|-------|-----|
-| `create-labeling-ticket` | Labeling Jira tickets |
-| `dvc-datasets` | DVC dataset add/push |
-| `label-contradiction` | Dataset label audit |
-| `langfuse-download` | Download Langfuse traces |
-| `refine-sample` | Single-sample refine pipeline |
-| `env-tests` | Live env smoke tests |
-| `prompt-eval-runs` | Prompt eval archiving |
-| `prompt-optimization` | Prompt optimizer pipeline |
-| `confluence-md-sync` | Local Confluence edit/publish |
-| `find-skills` | Discover installable skills |
-| `code-review` | Diff/PR review |
-| `grill-me` / `grill-with-docs` / `grilling` | Design interview |
-| `task-planner` | Jira breakdown + design review |
-
-### `olivia` — Olivia support / SQL ticket investigation
+## Profile `olivia` (what gets linked)
 
 | Skill | Why |
 |-------|-----|
@@ -99,24 +92,11 @@ Verified against the gen-ai skills catalog HTML and this repo’s folders.
 | `olivia-support-investigate-v2` | Current investigate skill |
 | `olivia-ticket-sql-v3` | Current ticket SQL skill |
 
-### `all` — every top-level skill
-
-Auto-discovers every top-level `./<skill>/SKILL.md`.
-
-Add **`--with-hs`** to also link the full HiredScore snapshot under `hs/<scope>/<skill>/` (works with any profile).
-
 ## Layout
 
-- **`profiles/`** — team install lists (`gen-ai.txt`, `olivia.txt`, `all.txt`)
+- **`profiles/olivia.txt`** — skills installed by `./setup.sh --profile olivia`
 - **Top-level folders** — personal / gen-ai / Olivia skills
 - **`hs/`** — HiredScore `hs-ai-knowledge` snapshot (scopes + `skills.json`)
-
-## Adding a team profile
-
-1. Create `profiles/<team>.txt` with one skill name per line (`#` comments allowed).
-2. Use `hs/<scope>/<name>` for skills that only live under `hs/`.
-3. Document the list in this README.
-4. Coworkers run `./setup.sh --profile <team>`.
 
 ## Notes
 
