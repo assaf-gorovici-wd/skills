@@ -78,7 +78,55 @@ source ~/.config/paradox-skills/secrets.env
 | `app/.env.scripts` | `langfuse-download`, `prompt-optimization`, `label-contradiction`, … |
 | `environment_tests/.env` | `env-tests` |
 
-Cursor MCP (e.g. `jira-ghe-paradox`) keeps its own `JIRA_EMAIL` / `JIRA_TOKEN` in `~/.cursor/mcp.json`. You can reuse the same Atlassian token value there; the skill reads `ATLASSIAN_*` from the secrets file / env.
+## Cursor MCP (prerequisites)
+
+Skills install without MCP, but Olivia workflows need these servers enabled in Cursor (`~/.cursor/mcp.json` / MCP settings). Restart the agent chat after enabling.
+
+| MCP server | Required? | Used by |
+|------------|-----------|---------|
+| `jira-ghe-paradox` | **Yes** (Olivia profile) | `olivia-ticket-sql-v3`, `olivia-support-investigate-v2` (pull / search tickets) |
+| `datadog` | Recommended | Future Olivia skills (logs / metrics / monitors); enable now so new skills work without another setup pass |
+| `conduit` | Recommended | Workday Conduit MCP (internal); enable for Conduit-backed tools / future skills |
+
+Merge these under `"mcpServers"` in `~/.cursor/mcp.json` (Cursor → Settings → MCP). Prefer `${env:…}` so keys are not stored in the JSON file. `npx` must be on `PATH` (or point `command` at your Node `npx` binary). Restart the agent chat after saving.
+
+```json
+"jira-ghe-paradox": {
+  "command": "npx",
+  "args": ["-y", "@astra/jira-ghe-mcp"],
+  "timeout": 120000,
+  "env": {
+    "JIRA_EMAIL": "you@workday.com",
+    "JIRA_TOKEN": "${env:ATLASSIAN_API_TOKEN}",
+    "JIRA_API_PATH": "https://paradoxai.atlassian.net/rest/api/2/",
+    "GHE_API_PATH": "https://api.github.com/"
+  }
+},
+"datadog": {
+  "command": "npx",
+  "args": ["-s", "-y", "@workday-mcp/workday-datadog-mcp@latest"],
+  "timeout": 60,
+  "env": {
+    "DATADOG_API_KEY": "${env:DATADOG_API_KEY}",
+    "DATADOG_APP_KEY": "${env:DATADOG_APP_KEY}",
+    "DATADOG_SITE": "app.datadoghq.com",
+    "npm_config_registry": "https://artifactory.workday.com/artifactory/api/npm/npm-sandbox/"
+  }
+},
+"conduit": {
+  "url": "https://conduit.workdayinternal.com/mcp",
+  "headers": {}
+}
+```
+
+| Var | Where to set | Notes |
+|-----|----------------|-------|
+| `ATLASSIAN_API_TOKEN` / `JIRA_TOKEN` | `secrets.env` or shell env | Same Atlassian API token as Confluence REST; create at https://id.atlassian.com/manage-profile/security/api-tokens |
+| `DATADOG_API_KEY` / `DATADOG_APP_KEY` | shell env (not this git repo) | Org Datadog keys; site is usually `app.datadoghq.com` |
+| Workday npm registry | as above | Needed to pull `@workday-mcp/workday-datadog-mcp` and often `@astra/jira-ghe-mcp` |
+| Conduit | VPN / Workday network | Remote HTTP MCP; no keys in this snippet — auth is via your Workday session / org access to `conduit.workdayinternal.com` |
+
+Do **not** commit real keys. Skills that publish via Confluence REST still read `ATLASSIAN_*` from `secrets.env`; MCP reads its own `env` block.
 
 ## Profile `olivia` (what gets linked)
 
