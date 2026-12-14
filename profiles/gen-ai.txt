@@ -1,0 +1,25 @@
+# Gen-AI team skills (from gen-ai Claude skills catalog).
+# Repo-scoped + personal tools used with that project.
+
+# Datasets & labeling
+create-labeling-ticket
+dvc-datasets
+label-contradiction
+langfuse-download
+refine-sample
+
+# Prompts, evals & testing
+env-tests
+prompt-eval-runs
+prompt-optimization
+
+# Docs & tooling
+confluence-md-sync
+find-skills
+
+# Planning & review
+code-review
+grill-me
+grill-with-docs
+grilling
+task-planner

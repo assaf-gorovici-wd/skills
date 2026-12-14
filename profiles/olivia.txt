@@ -1,0 +1,16 @@
+# Olivia / Paradox support investigation skills.
+
+# Planning & review
+code-review
+grill-me
+grill-with-docs
+grilling
+task-planner
+
+# Docs & tooling
+confluence-md-sync
+find-skills
+
+# Current (top-level)
+olivia-support-investigate-v2
+olivia-ticket-sql-v3

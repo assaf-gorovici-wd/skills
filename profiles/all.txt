@@ -1,0 +1,6 @@
+# All top-level skills in this repo (excludes hs/ unless you pass --with-hs).
+# setup.sh auto-discovers every top-level ./<skill>/SKILL.md — this file is the profile marker.
+#
+# Usage:
+#   ./setup.sh --profile all
+#   ./setup.sh --profile all --with-hs
