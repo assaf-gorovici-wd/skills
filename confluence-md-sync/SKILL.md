@@ -36,7 +36,11 @@ Editing Confluence pages directly through MCP on every turn is expensive: each i
 
 - Trigger sync only when the user asks to publish, or after confirming with the user that local edits are done.
 - **Prefer the CLI + Confluence REST API over the MCP tool.** The MCP create/update tools force a full-page read and write through the model context on every publish, wasting tokens on content the model already has locally. Instead, push with a small local script (e.g. `curl` or a `urllib` helper) that reads the local file from disk and POSTs/PUTs it directly — the page body never has to pass through the model.
-  - Auth: read `ATLASSIAN_EMAIL` + `ATLASSIAN_API_TOKEN` from `app/.env` and send HTTP Basic auth (`base64(email:token)`).
+  - Auth: resolve `ATLASSIAN_EMAIL` + `ATLASSIAN_API_TOKEN` in this order, then send HTTP Basic auth (`base64(email:token)`):
+    1. Already set in the environment
+    2. `~/.config/paradox-skills/secrets.env` (machine-wide; preferred for any cloned repo)
+    3. Project `app/.env` if present (e.g. gen-ai)
+    Never print token values. If all are missing, tell the user to run `./setup.sh --check-secrets --profile <team>` from the skills repo.
   - Create: `POST https://<site>.atlassian.net/wiki/api/v2/pages` with JSON `{spaceId, parentId, status:"current", title, body:{representation:"storage", value:<file contents>}}`.
   - Update: fetch the current version number via `GET /wiki/api/v2/pages/<id>`, then `PUT /wiki/api/v2/pages/<id>` with `version.number` incremented.
   - Keep the publish script in the repo alongside the local file so re-publishing (and `--update <pageId>`) needs no model round-trip.

@@ -6,14 +6,20 @@ REPO="$(cd "$(dirname "$0")" && pwd)"
 PROFILES_DIR="${REPO}/profiles"
 CLAUDE_DIR="${HOME}/.claude/skills"
 CURSOR_DIR="${HOME}/.cursor/skills/private"
+SECRETS_DIR="${HOME}/.config/paradox-skills"
+SECRETS_FILE="${SECRETS_DIR}/secrets.env"
+SECRETS_EXAMPLE="${REPO}/secrets.env.example"
 PROFILE=""
 WITH_HS=0
 DRY_RUN=0
 LIST_ONLY=0
+CHECK_SECRETS=0
+SKIP_SECRETS=0
 
 usage() {
   cat <<'EOF'
-Usage: ./setup.sh --profile <name> [--with-hs] [--dry-run]
+Usage: ./setup.sh --profile <name> [--with-hs] [--dry-run] [--skip-secrets]
+       ./setup.sh --check-secrets --profile <name>
        ./setup.sh --list-profiles
 
   Links selected skills into:
@@ -25,13 +31,16 @@ Profiles live in profiles/<name>.txt (one skill per line).
     skill-name                  → top-level ./skill-name/
     hs/<scope>/<skill-name>     → ./hs/<scope>/<skill-name>/
 
-  --profile <name>   Required unless --list-profiles (e.g. gen-ai, olivia, all)
+  --profile <name>   Required for install / --check-secrets (gen-ai, olivia, all)
   --with-hs          Also link every skill under hs/<scope>/<name>/
-  --dry-run          Print actions without changing anything
+  --dry-run          Print link actions without changing anything
+  --check-secrets    Only verify machine secrets for the profile (no linking)
+  --skip-secrets     Skip secrets setup/check after linking
   --list-profiles    Show profiles and their skills, then exit
 
-  Profile "all" auto-discovers every top-level skill. Add --with-hs for the
-  full HiredScore snapshot under hs/.
+Secrets (machine-wide, for any cloned repo):
+  ~/.config/paradox-skills/secrets.env   ← copy from secrets.env.example
+  source that file from ~/.zshrc
 
 Existing real directories are left alone (not overwritten).
 Existing symlinks are replaced.
@@ -48,6 +57,8 @@ while [[ $# -gt 0 ]]; do
     --with-hs) WITH_HS=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --list-profiles) LIST_ONLY=1; shift ;;
+    --check-secrets) CHECK_SECRETS=1; shift ;;
+    --skip-secrets) SKIP_SECRETS=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1" >&2; usage >&2; exit 1 ;;
   esac
@@ -79,6 +90,96 @@ list_profiles() {
   done
 }
 
+ensure_secrets_file() {
+  mkdir -p "$SECRETS_DIR"
+  if [[ ! -f "$SECRETS_FILE" ]]; then
+    if [[ -f "$SECRETS_EXAMPLE" ]]; then
+      cp "$SECRETS_EXAMPLE" "$SECRETS_FILE"
+      chmod 600 "$SECRETS_FILE"
+      echo "Created $SECRETS_FILE from secrets.env.example"
+      echo "Edit that file and fill in tokens (do not commit it)."
+    else
+      echo "WARNING: missing $SECRETS_EXAMPLE" >&2
+    fi
+  else
+    echo "Secrets file: $SECRETS_FILE"
+  fi
+
+  if ! grep -qF "paradox-skills/secrets.env" "${HOME}/.zshrc" 2>/dev/null; then
+    echo
+    echo "Add this line to ~/.zshrc so every terminal (and skills) see the vars:"
+    echo "  source ${SECRETS_FILE}"
+  else
+    echo "~/.zshrc already references paradox-skills/secrets.env"
+  fi
+}
+
+# Load secrets into this shell for checking (never print values).
+load_secrets_for_check() {
+  [[ -f "$SECRETS_FILE" ]] || return 0
+  set -a
+  # shellcheck disable=SC1090
+  source "$SECRETS_FILE" 2>/dev/null || true
+  set +a
+}
+
+secret_looks_placeholder() {
+  local val="$1"
+  [[ -z "$val" ]] && return 0
+  case "$val" in
+    you@*|YOUR_*|CHANGE_ME*|changeme*|*example.com|paste_*|TODO*) return 0 ;;
+  esac
+  [[ "$val" == \<* ]] && return 0
+  return 1
+}
+
+check_secrets_for_profile() {
+  local profile="$1"
+  local req_file="${PROFILES_DIR}/${profile}.secrets"
+  local missing_vars=0
+  local var val
+
+  echo
+  echo "=== Secrets check (profile: ${profile}) ==="
+  echo "Machine file: $SECRETS_FILE"
+
+  if [[ ! -f "$req_file" ]]; then
+    echo "No ${profile}.secrets list — skipping var check."
+    return 0
+  fi
+
+  load_secrets_for_check
+
+  while IFS= read -r var || [[ -n "$var" ]]; do
+    var="${var#"${var%%[![:space:]]*}"}"
+    var="${var%"${var##*[![:space:]]}"}"
+    [[ -z "$var" || "$var" == \#* ]] && continue
+    val="${!var-}"
+    if secret_looks_placeholder "$val"; then
+      echo "  MISSING $var"
+      missing_vars=$((missing_vars + 1))
+    else
+      echo "  OK      $var"
+    fi
+  done < "$req_file"
+
+  if [[ "$profile" == "gen-ai" || "$profile" == "all" ]]; then
+    echo
+    echo "Project-local (configure inside gen-ai when using those skills):"
+    echo "  app/.env.scripts           — Langfuse (langfuse-download, prompt-optimization, …)"
+    echo "  environment_tests/.env     — HMAC secrets for env-tests"
+  fi
+
+  if [[ "$missing_vars" -gt 0 ]]; then
+    echo
+    echo "Fill missing vars in: $SECRETS_FILE"
+    echo "Then: source $SECRETS_FILE   # or open a new terminal"
+    return 1
+  fi
+  echo "All machine secrets for this profile look set."
+  return 0
+}
+
 if [[ "$LIST_ONLY" -eq 1 ]]; then
   list_profiles
   exit 0
@@ -98,6 +199,12 @@ if [[ ! -f "$PROFILE_FILE" ]]; then
     [[ -f "$f" ]] && echo "  - $(basename "$f" .txt)" >&2
   done
   exit 1
+fi
+
+if [[ "$CHECK_SECRETS" -eq 1 ]]; then
+  ensure_secrets_file
+  check_secrets_for_profile "$PROFILE"
+  exit $?
 fi
 
 resolve_skill() {
@@ -202,4 +309,9 @@ echo "Done. Skills from profile: ${linked}; missing: ${missing}."
 echo "Restart Claude Code / start a new Cursor agent chat if skills do not appear."
 if [[ "$WITH_HS" -eq 0 ]]; then
   echo "Tip: add --with-hs to also link the HiredScore snapshot under hs/."
+fi
+
+if [[ "$SKIP_SECRETS" -eq 0 && "$DRY_RUN" -eq 0 ]]; then
+  ensure_secrets_file
+  check_secrets_for_profile "$PROFILE" || true
 fi

@@ -12,7 +12,7 @@ chmod +x setup.sh
 ./setup.sh --profile gen-ai         # or: olivia | all
 ```
 
-That creates symlinks:
+That creates symlinks **and** prepares machine secrets (see below):
 
 | Tool | Path |
 |------|------|
@@ -20,12 +20,50 @@ That creates symlinks:
 | Cursor | `~/.cursor/skills/private/<name>` → this repo |
 
 ```bash
-./setup.sh --profile gen-ai --dry-run   # preview
+./setup.sh --profile gen-ai --dry-run   # preview links only
 ./setup.sh --profile all                # every top-level skill
 ./setup.sh --profile all --with-hs      # top-level + full hs/ snapshot
+./setup.sh --check-secrets --profile gen-ai
 ```
 
 Then restart Claude Code or open a new Cursor agent chat.
+
+## Secrets (works in every cloned repo)
+
+Do **not** put tokens in this git repo. Use a machine-wide file:
+
+```bash
+~/.config/paradox-skills/secrets.env
+```
+
+`./setup.sh --profile …` creates it from `secrets.env.example` if missing, then checks required vars for that profile (`profiles/<name>.secrets`).
+
+1. Edit `~/.config/paradox-skills/secrets.env` and set real values (Atlassian API token: https://id.atlassian.com/manage-profile/security/api-tokens).
+2. Source it from `~/.zshrc`:
+
+```bash
+source ~/.config/paradox-skills/secrets.env
+```
+
+3. Verify:
+
+```bash
+./setup.sh --check-secrets --profile olivia   # or gen-ai / all
+```
+
+| Variable | Used by |
+|----------|---------|
+| `ATLASSIAN_EMAIL` | `confluence-md-sync` (Paradox Confluence REST) |
+| `ATLASSIAN_API_TOKEN` | same |
+
+**Still project-local** (gen-ai repo, not the skills secrets file):
+
+| File | Used by |
+|------|---------|
+| `app/.env.scripts` | `langfuse-download`, `prompt-optimization`, `label-contradiction`, … |
+| `environment_tests/.env` | `env-tests` |
+
+Cursor MCP (e.g. `jira-ghe-paradox`) keeps its own `JIRA_EMAIL` / `JIRA_TOKEN` in `~/.cursor/mcp.json`. You can reuse the same Atlassian token value there; the skill reads `ATLASSIAN_*` from the secrets file / env.
 
 ## Profiles (what goes where)
 
