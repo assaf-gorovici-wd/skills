@@ -78,9 +78,9 @@ source ~/.config/paradox-skills/secrets.env
 | `app/.env.scripts` | `langfuse-download`, `prompt-optimization`, `label-contradiction`, … |
 | `environment_tests/.env` | `env-tests` |
 
-## Cursor MCP (prerequisites)
+## MCP prerequisites (Cursor + Claude Code)
 
-Skills install without MCP, but Olivia workflows need these servers enabled in Cursor (`~/.cursor/mcp.json` / MCP settings). Restart the agent chat after enabling.
+Skills install without MCP, but Olivia workflows need these servers in **each** agent app. Cursor and Claude Code do **not** share MCP config — enable the same servers in both.
 
 | MCP server | Required? | Used by |
 |------------|-----------|---------|
@@ -88,7 +88,14 @@ Skills install without MCP, but Olivia workflows need these servers enabled in C
 | `datadog` | Recommended | Future Olivia skills (logs / metrics / monitors); enable now so new skills work without another setup pass |
 | `conduit` | Recommended | Workday Conduit MCP (internal); enable for Conduit-backed tools / future skills |
 
-Merge these under `"mcpServers"` in `~/.cursor/mcp.json` (Cursor → Settings → MCP). Prefer `${env:…}` so keys are not stored in the JSON file. `npx` must be on `PATH` (or point `command` at your Node `npx` binary). Restart the agent chat after saving.
+| App | Config file | Where to paste |
+|-----|-------------|----------------|
+| **Cursor** | `~/.cursor/mcp.json` | Top-level `"mcpServers"` (Cursor → Settings → MCP) |
+| **Claude Code** | `~/.claude.json` | Top-level `"mcpServers"`, **or** per-project under `projects."<path>".mcpServers` |
+
+Prefer `${env:…}` so keys are not stored in the JSON. `npx` must be on `PATH` (or point `command` at your Node `npx` binary). Restart the Cursor agent chat / Claude Code session after saving.
+
+### Cursor (`~/.cursor/mcp.json`)
 
 ```json
 "jira-ghe-paradox": {
@@ -116,6 +123,41 @@ Merge these under `"mcpServers"` in `~/.cursor/mcp.json` (Cursor → Settings �
 "conduit": {
   "url": "https://conduit.workdayinternal.com/mcp",
   "headers": {}
+}
+```
+
+### Claude Code (`~/.claude.json`)
+
+Same servers; Claude expects an explicit `"type"`. Merge under top-level `"mcpServers"` (global) or a project’s `"mcpServers"`.
+
+```json
+"jira-ghe-paradox": {
+  "type": "stdio",
+  "command": "npx",
+  "args": ["-y", "@astra/jira-ghe-mcp"],
+  "timeout": 120000,
+  "env": {
+    "JIRA_EMAIL": "you@workday.com",
+    "JIRA_TOKEN": "${env:ATLASSIAN_API_TOKEN}",
+    "JIRA_API_PATH": "https://paradoxai.atlassian.net/rest/api/2/",
+    "GHE_API_PATH": "https://api.github.com/"
+  }
+},
+"datadog": {
+  "type": "stdio",
+  "command": "npx",
+  "args": ["-s", "-y", "@workday-mcp/workday-datadog-mcp@latest"],
+  "timeout": 60,
+  "env": {
+    "DATADOG_API_KEY": "${env:DATADOG_API_KEY}",
+    "DATADOG_APP_KEY": "${env:DATADOG_APP_KEY}",
+    "DATADOG_SITE": "app.datadoghq.com",
+    "npm_config_registry": "https://artifactory.workday.com/artifactory/api/npm/npm-sandbox/"
+  }
+},
+"conduit": {
+  "type": "http",
+  "url": "https://conduit.workdayinternal.com/mcp"
 }
 ```
 
