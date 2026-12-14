@@ -1,0 +1,16 @@
+Customer Name              AWG GROUP Limited ("Customer")
+
+HiredScore Data Center Location Germany
+
+Country(ies) United Kingdom
+
+HiredScore Project Scope Table
+Item in Scope Description
+Customer ATS Workday
+Customer CRM Workday
+Customer HCM Workday
+
+HiredScore Modules Project Scope Table
+Integration Integration ATS Integration ATS Integration: Workday is in scope.
+Integration Integration HCM Integration Workday is in scope.
+Workday Prospects Workday Prospects Enable WD Prospecting export into HiredScore as Fetch leads

@@ -1,0 +1,157 @@
+# Risk Rating Definitions
+
+## Risk Rating Categories
+
+The risk rating system evaluates threats across six dimensions, each rated on a scale of 1-5:
+
+- Assets Affected
+- Nature of Impact
+- Users Impacted
+- Exploitability
+- Attacker Motivation
+- Mitigation in Place
+
+---
+
+## 1. Assets Affected
+
+### Level 1
+- Individual laptops or non-essential servers on the corporate network
+- Low volume of Workday Confidential data such as a facility map for one of our offices
+
+### Level 2
+- Server on corporate network
+- High volume of Workday Confidential data such as a list of all of Workday's customers
+
+### Level 3
+- Infrastructure in the Production network not rated as critical
+- Low volume of Highly Confidential data such as a pricing plan for one customer
+
+### Level 4
+- Critical infrastructure such as the Production LDAP server
+- High volume of Highly Confidential data such as salary details for all Workday employees
+- Entire corporate network (e.g. Skypemageddon)
+
+### Level 5
+- External facing infrastructure that supports the Workday application such as the UI server
+- Restricted data such as Customer Data
+
+---
+
+## 2. Nature of Impact
+
+### Level 1
+- Leak of trivial information
+- Minor degradation of service for a few minutes
+
+### Level 2
+- Can gather specific information about a user
+- May indirectly contribute to somebody ultimately getting access to Customer Data
+- Minor degradation of service for a short period
+
+### Level 3
+- Leak of Highly Confidential information
+- Temporary unavailability of the service
+- Results in internal users being dissatisfied due to unavailability of a resource or being prevented to use an inefficient process
+
+### Level 4
+- SOC1/SOC2/ ISO27001 /PCI non-compliance
+- Access to limited fields of Customer Data
+- Severe degradation of the Workday service
+- Attacker gets user-level access
+
+### Level 5
+- Subvert the security system
+- Run as administrator
+- Download or upload content
+- Unavailability of the Workday service impacting SLAs
+- Access to all Customer tenants
+- Requires a breach notification
+- Can modify configuration files
+
+---
+
+## 3. Users Impacted
+
+### Level 1
+- Single internal user (with no privileged access or access to Customer Data)
+
+### Level 2
+- Low number of internal users
+
+### Level 3
+- Significant number of internal users
+- Senior executives
+- Single user from a customer
+
+### Level 4
+- One customer tenant
+- All or significant number of users with infrastructure privileged access to access to Customer Data such as the Env Ops team
+- Implementation partner with access to Customer Data
+- All internal users
+
+### Level 5
+- All or significant number of customer (e.g. all tenants in Ashburn DC)
+
+---
+
+## 4. Exploitability
+
+*Note: Specific exploitability level definitions were not visible in the provided screenshots*
+
+---
+
+## 5. Attacker Motivation
+
+### Level 1
+- No motive or gain
+
+### Level 2
+- No obvious motive or gain. Likely to be an opportunistic attack
+- By-product of another attack. Attacker may not even know who Workday is
+- No gain other than satisfying curiosity
+
+### Level 3
+- Disgruntled employee – opportunity for 'revenge' against company such as outage, embarrassment, etc.
+
+### Level 4
+- Direct access to sensitive information e.g. pricing data, target information, product plans, credentials which could be used to embarrass Workday
+- Commonly occurring but accidental error by user
+
+### Level 5
+- Direct access to Customer Data for a high-profile customer (could sell information or use for blackmail)
+- Access to Intellectual Property which could be sold to a competitor
+- Intentional step taken by a Workday user such as one that allows them to bypass time-consuming process
+
+---
+
+## 6. Mitigation in Place
+
+### Level 1
+- Several processes exist to both detect and block this attack (e.g. PAN, Fireye, firewall rules, appropriate patches applied). Processes are automated and have recently been validated to confirm that threat is detected and blocked
+
+### Level 2
+- Several processes exist to both detect and block this attack (e.g. PAN, Fireye, firewall rules, appropriate patches applied). Processes have recently been validated to confirm that threat is detected and blocked. However, some manual intervention is required to detect / block the threat
+
+### Level 3
+- One or more processes exist to detect threat but additional manual processes are required to block threat. Processes have not been validated recently
+
+### Level 4
+- A process exists that partially detects this threat in some but not all cases
+- There is an ad hoc process that is not consistently used to control this
+
+### Level 5
+- No processes exist to protect against this
+
+---
+
+## Risk Calculation
+
+**Final Score = Impact × Likelihood × Mitigation Factor**
+
+Where:
+- **Impact** is derived from Assets Affected, Nature of Impact, and Users Impacted
+- **Likelihood** is derived from Exploitability and Attacker Motivation
+- **Mitigation in Place** acts as a modifying factor
+
+Risk rankings typically include: Critical, High, Medium, Low, and Negligible

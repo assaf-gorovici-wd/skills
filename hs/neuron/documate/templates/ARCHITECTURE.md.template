@@ -1,0 +1,156 @@
+# ARCHITECTURE.md — {{SERVICE_NAME}}
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+## System Overview
+
+<!-- GENERATE: 1-2 paragraph description covering:
+  - What this service does (its purpose in the HiredScore platform)
+  - Primary technology stack (language, framework, server)
+  - Processing model (DAG-based, sequential pipeline, event-driven, etc.)
+  - What it produces and who consumes it
+-->
+
+## Component Diagram
+
+<!-- GENERATE: Mermaid graph TB diagram showing:
+  - Callers subgraph (who calls this service)
+  - Service subgraph (controllers, core processors, engines)
+  - Domain modules subgraph (enrichers, parsers, agents, etc.)
+  - External dependencies subgraph (databases, external services, LLM endpoints)
+  - Arrows showing data flow between components
+
+Example structure:
+```mermaid
+graph TB
+    subgraph clients [Callers]
+        ClientA[Service A]
+        ClientB[Service B]
+    end
+
+    subgraph service [{{SERVICE_NAME}} - {{FRAMEWORK}}]
+        Controllers[Controllers]
+        CoreProcessor[Core Processor]
+    end
+
+    subgraph modules [Domain Modules]
+        ModuleA[Module A]
+        ModuleB[Module B]
+    end
+
+    subgraph external [External Dependencies]
+        DB[(Database)]
+        ExtSvc[External Service]
+    end
+
+    ClientA --> Controllers
+    Controllers --> CoreProcessor
+    CoreProcessor --> ModuleA
+    CoreProcessor --> ModuleB
+    ModuleA --> DB
+    ModuleB --> ExtSvc
+```
+-->
+
+## Sequence Diagram — Primary Endpoint
+
+<!-- GENERATE: Mermaid sequenceDiagram for the repo's most important endpoint.
+Show the full request lifecycle: client -> controller -> processor -> sub-modules -> external calls -> response.
+Include caching, validation, error paths where relevant.
+
+Example structure:
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Controller
+    participant Processor
+    participant External
+
+    Client->>Controller: POST /endpoint
+    Controller->>Processor: process(data)
+    Processor->>External: fetch(id)
+    External-->>Processor: result
+    Processor-->>Controller: processed result
+    Controller-->>Client: JSON response
+```
+-->
+
+<!-- GENERATE: Add more sequence diagrams for other important endpoints if the service has multiple distinct flows. -->
+
+## Package Layering
+
+<!-- GENERATE: ASCII tree showing the package hierarchy with dependency direction.
+Rules: dependency flows top-down only — lower layers must not import from higher layers.
+
+Example:
+```
+service_layer/                  (HTTP controllers — request handling)
+    |
+    v
+core_logic/                     (Core processing logic)
+    module_a/                   (Sub-module A)
+    module_b/                   (Sub-module B)
+    |
+    v
+client_package/                 (HTTP client for other services)
+```
+
+Follow with explicit **Rules:** bullets stating import constraints:
+- Controllers import from core logic but never vice versa.
+- Sub-modules are independent; no cross-module imports.
+- Client package has no dependency on service internals.
+-->
+
+## Key Runtime Components
+
+<!-- GENERATE: Table mapping each runtime component to its technology and purpose.
+
+| Component | Technology | Purpose |
+|-----------|-----------|---------|
+| Web server | Flask + Gunicorn / FastAPI + Uvicorn | HTTP API serving |
+| Processing engine | Custom DAG / Sequential pipeline / LangGraph | ... |
+| Primary data store | MongoDB | ... |
+| Cache | Redis / DynamoDB / In-memory | ... |
+| Observability | REPORTER (StatsD), OpenTelemetry, JSON logging | ... |
+| ML models | hs_brainme model loader | ... (if applicable) |
+-->
+
+## Where to Change What
+
+<!-- GENERATE: Comprehensive table mapping every domain to its file/directory.
+This is the most useful section for agents navigating the codebase.
+
+| Domain | Directory / File |
+|--------|-----------------|
+| HTTP routes, request handling | `path/to/controllers/` |
+| App setup, middleware | `path/to/app.py` |
+| Core orchestration | `path/to/processor.py` |
+| Sub-module A | `path/to/module_a/` |
+| Tests | `tests/` |
+| CI config | `.circleci/config.yml` |
+| Docker build | `Dockerfile` |
+| Dependencies | `pyproject.toml` / `requirements.txt` |
+| Makefile targets | `Makefile` |
+-->
+
+## External Dependencies (Internal HiredScore Libraries)
+
+<!-- GENERATE: Table of internal HS packages used by this repo.
+Scan requirements.txt / pyproject.toml for hs-* packages.
+
+| Package | Purpose |
+|---------|---------|
+| `hs-gimme` | MongoDB facade, logging, env utils, context management |
+| `hs-brainme` | Brain resources and ML models |
+-->
+
+## Key Third-Party Dependencies
+
+<!-- GENERATE: Table of important third-party packages (not every dep — just the architecturally significant ones).
+
+| Package | Purpose |
+|---------|---------|
+| `flask` / `fastapi` | Web framework |
+| `pydantic` | Request/response validation |
+-->

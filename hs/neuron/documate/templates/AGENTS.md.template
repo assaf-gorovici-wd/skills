@@ -1,0 +1,65 @@
+# AGENTS.md — {{SERVICE_NAME}}
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+Short map for coding agents. Start here, follow pointers to deeper docs.
+
+## How to Navigate Docs
+
+| What | Where |
+|------|-------|
+| System architecture, diagrams, layering | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Backend runtime, config, deployment | [docs/BACKEND.md](docs/BACKEND.md) |
+| Design docs and core beliefs | [docs/DESIGN.md](docs/DESIGN.md) |
+| Product context and business rules | [docs/PRODUCT_SENSE.md](docs/PRODUCT_SENSE.md) |
+| Error handling, retries, observability | [docs/RELIABILITY.md](docs/RELIABILITY.md) |
+| Security and threat model | [docs/SECURITY.md](docs/SECURITY.md) |
+| Execution plans and templates | [docs/PLANS.md](docs/PLANS.md) |
+
+<!-- GENERATE: Add additional rows if the repo has extra top-level docs (e.g. FRONTEND.md) -->
+
+## Where to Start
+
+| Task | Start here |
+|------|-----------|
+| **Fix a bug** | <!-- GENERATE: Identify where bugs typically live (enrichers? controllers? parsers?) and how to find them. Reference relevant submodule AGENTS.md if available. End with "Run `make test`." --> |
+| **Add a new [primary feature unit]** | <!-- GENERATE: Describe how to add the repo's main extensibility point (enricher, agent, parser, endpoint, etc.). Link to relevant design doc. --> |
+| **Add a new endpoint** | <!-- GENERATE: Where to add controllers, how to register routes. --> |
+| **Run tests** | <!-- GENERATE: `make test` or equivalent. Mention specific test args if supported. --> |
+| **Debug locally** | <!-- GENERATE: Link to debug skill if available, or describe local dev setup. --> |
+| **Understand deployment** | [docs/BACKEND.md](docs/BACKEND.md) — <!-- GENERATE: one-line summary (e.g. "Flask/Gunicorn on ECS, Docker multi-stage build.") --> |
+| **Check CI** | `.circleci/config.yml` — <!-- GENERATE: summarize CI steps (build, lint, safety, pytest, etc.) --> |
+
+<!-- GENERATE: Add more rows for repo-specific tasks (modify topology, change LLM routing, etc.) -->
+
+## Golden Rules
+
+<!-- GENERATE: 8-12 numbered rules encoding this repo's key invariants. Derive from actual code patterns:
+  - Architecture constraints (e.g. "Always subclass BaseEnricher", "Pipeline is sequential: parse then enrich")
+  - Version/cache rules (e.g. "Bump LOGICAL_VERSION when processing logic changes")
+  - Wiring rules (e.g. "LRU-cached processors per account_id")
+  - Observability rules (e.g. "Always add REPORTER metrics on new processing paths")
+  - Error handling rules (e.g. "Use never_break_func only for non-critical paths")
+  - Guard clauses (e.g. "Handle missing job_listing gracefully")
+  - Layer rules (e.g. "Keep the controller layer thin")
+  - Package manager rules (e.g. "PDM is the package manager, use pdm add")
+  - CI rules (e.g. "Run make test before submitting")
+  - Doc rules ("Keep docs current — every docs/*.md must have Last reviewed: and Owner: headers")
+
+Each rule should be:
+  1. **Bold title** — imperative sentence
+  Followed by a brief explanation.
+-->
+
+1. **TODO: First rule.** Explanation.
+2. **TODO: Second rule.** Explanation.
+
+## Sub-Module AGENTS.md Files
+
+<!-- GENERATE: List links to subdirectory AGENTS.md files created in Phase 4.
+If none were created, remove this section entirely. -->
+
+Each major module has its own `AGENTS.md` with local context:
+
+- [`module/AGENTS.md`](path/to/module/AGENTS.md)

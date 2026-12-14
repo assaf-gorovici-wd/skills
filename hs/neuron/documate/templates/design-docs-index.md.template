@@ -1,0 +1,24 @@
+# Design Docs Index
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+## Documents
+
+| Document | Status | Description |
+|----------|--------|-------------|
+| [core-beliefs.md](core-beliefs.md) | Active | Foundational principles for evolving this codebase |
+
+<!-- GENERATE: Add rows for any additional design docs created for this repo. -->
+
+## How to Add a Design Doc
+
+1. Create a new `.md` file in this directory.
+2. Include `> Last reviewed: YYYY-MM-DD` and `> Owner: <team>` headers.
+3. Follow this structure:
+   - **Context** — what problem does this address?
+   - **Decision** — what was decided and why?
+   - **Alternatives considered** — what else was evaluated?
+   - **Consequences** — what trade-offs were accepted?
+4. Add an entry to the table above.
+5. Run `python scripts/lint_docs.py` to validate links and metadata.

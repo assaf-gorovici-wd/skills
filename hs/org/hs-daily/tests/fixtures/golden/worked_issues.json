@@ -1,0 +1,92 @@
+[
+  {
+    "key": "HSDEV-101",
+    "url": "https://jira2.workday.com/browse/HSDEV-101",
+    "summary": "Fix integration OOM rightsizing",
+    "issue_type": "Story",
+    "status": {"name": "In Progress", "category": "indeterminate", "color": "yellow"},
+    "assignee": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+    "labels": [],
+    "updated": "2026-06-29T16:00:00.000+0000",
+    "worklog": [
+      {
+        "author": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+        "started": "2026-06-29T09:00:00.000+0000",
+        "seconds": 5400
+      }
+    ],
+    "changelog": []
+  },
+  {
+    "key": "HSDEV-102",
+    "url": "https://jira2.workday.com/browse/HSDEV-102",
+    "summary": "Add dovah sidecar to integration chart",
+    "issue_type": "Task",
+    "status": {"name": "In Review", "category": "indeterminate", "color": "yellow"},
+    "assignee": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+    "labels": [],
+    "updated": "2026-06-29T14:00:00.000+0000",
+    "worklog": [],
+    "changelog": [
+      {
+        "author": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+        "created": "2026-06-29T14:00:00.000+0000",
+        "items": [{"field": "status", "from_string": "To Do", "to_string": "In Review"}]
+      }
+    ]
+  },
+  {
+    "key": "HSDEV-103",
+    "url": "https://jira2.workday.com/browse/HSDEV-103",
+    "summary": "Touched by someone else only",
+    "issue_type": "Story",
+    "status": {"name": "In Progress", "category": "indeterminate", "color": "yellow"},
+    "assignee": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+    "labels": [],
+    "updated": "2026-06-29T11:00:00.000+0000",
+    "worklog": [],
+    "changelog": [
+      {
+        "author": {"name": "jane.doe", "key": "jane.doe", "displayName": "Jane Doe", "emailAddress": "jane.doe@workday.com"},
+        "created": "2026-06-29T11:00:00.000+0000",
+        "items": [{"field": "status", "from_string": "To Do", "to_string": "In Progress"}]
+      }
+    ]
+  },
+  {
+    "key": "HSDEV-104",
+    "url": "https://jira2.workday.com/browse/HSDEV-104",
+    "summary": "Worklog outside the window",
+    "issue_type": "Story",
+    "status": {"name": "In Progress", "category": "indeterminate", "color": "yellow"},
+    "assignee": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+    "labels": [],
+    "updated": "2026-06-25T11:00:00.000+0000",
+    "worklog": [
+      {
+        "author": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+        "started": "2026-06-25T09:00:00.000+0000",
+        "seconds": 3600
+      }
+    ],
+    "changelog": []
+  },
+  {
+    "key": "HSDEV-105",
+    "url": "https://jira2.workday.com/browse/HSDEV-105",
+    "summary": "Blocked on platform-cloud keystore PR",
+    "issue_type": "Story",
+    "status": {"name": "Blocked", "category": "indeterminate", "color": "yellow"},
+    "assignee": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+    "labels": ["blocked"],
+    "updated": "2026-06-29T13:00:00.000+0000",
+    "worklog": [
+      {
+        "author": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+        "started": "2026-06-29T12:30:00.000+0000",
+        "seconds": 1800
+      }
+    ],
+    "changelog": []
+  }
+]

@@ -1,0 +1,50 @@
+# PRODUCT_SENSE.md — {{SERVICE_NAME}}
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+## What This Service Does
+
+<!-- GENERATE: 2-3 sentences explaining the service's role in the HiredScore platform
+from a product perspective. What problem does it solve for the end user? -->
+
+## Endpoints
+
+<!-- GENERATE: Table of REST endpoints with method, path, and purpose.
+Scan controllers for route decorators.
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| POST | `/process_application` | Enrich an application with derived features |
+| GET | `/health` | Health check |
+-->
+
+## Key Entities
+
+<!-- GENERATE: Table of domain entities this service operates on.
+
+| Entity | Description | Key Fields |
+|--------|-------------|------------|
+-->
+
+## Downstream Consumers
+
+<!-- GENERATE: Who uses this service's output?
+
+| Consumer | What It Uses |
+|----------|-------------|
+| Brain / Grading | Enriched application data for scoring |
+-->
+
+## Business Rules
+
+<!-- GENERATE: Numbered list of important business rules encoded in the service.
+Derive from code (guard clauses, validation logic, special cases).
+
+1. Applications must have a `job_listing` or `job_title` to be processed.
+2. ...
+-->
+
+## Product Specs
+
+See [product-specs/index.md](product-specs/index.md) for detailed product specifications.

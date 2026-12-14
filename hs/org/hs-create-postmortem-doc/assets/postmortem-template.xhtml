@@ -1,0 +1,61 @@
+<h3>References</h3>
+<table>
+  <tbody>
+    <tr><th>Source</th><th>Link</th></tr>
+    <tr><td><strong>Incident Ticket</strong></td><td>{{JIRA_LINK}}</td></tr>
+    <tr><td><strong>Slack thread</strong></td><td>{{SLACK_LINK}}</td></tr>
+    <tr><td><strong>Runbook / Dashboards</strong></td><td>{{EXTRA_LINKS}}</td></tr>
+  </tbody>
+</table>
+
+<p><strong>[Getting Ready For a Postmortem Session Pointers]</strong></p>
+<ul>
+  {{POINTERS_ITEMS}}
+</ul>
+
+<h3>KPIs</h3>
+<table>
+  <tbody>
+    <tr><th>Metric</th><th>Value</th></tr>
+    <tr><td><strong>Time to detect</strong></td><td>{{TIME_TO_DETECT}}</td></tr>
+    <tr><td><strong>Time to root cause</strong></td><td>{{TIME_TO_ROOT_CAUSE}}</td></tr>
+    <tr><td><strong>Time to resolution</strong></td><td>{{TIME_TO_RESOLUTION}}</td></tr>
+    <tr><td><strong>Impact on SLA</strong></td><td>{{SLA_IMPACT}}</td></tr>
+    <tr><td><strong>Repeat issues</strong></td><td>{{REPEAT_ISSUES}}</td></tr>
+    <tr><td><strong>Outstanding issues</strong></td><td>{{OUTSTANDING_ISSUES}}</td></tr>
+    <tr><td><strong>Unmonitored processes</strong></td><td>{{UNMONITORED_PROCESSES}}</td></tr>
+  </tbody>
+</table>
+
+<h3>Incident Overview</h3>
+<p><strong>Summary:</strong> {{SUMMARY}}</p>
+<p><strong>Impact:</strong> {{IMPACT}}</p>
+<p><strong>Detection:</strong> {{DETECTION}}</p>
+
+<h3>Technical Deep Dive</h3>
+<p><strong>Root Causes:</strong> {{ROOT_CAUSES}}</p>
+<p><strong>Trigger:</strong> {{TRIGGER}}</p>
+<p><strong>Resolution:</strong> {{RESOLUTION}}</p>
+
+<h3>Action Items</h3>
+<table>
+  <tbody>
+    <tr><th>Action Item</th><th>Type</th><th>Commit Date</th><th>Owner</th><th>JIRA</th></tr>
+    {{ACTION_ITEMS_ROWS}}
+  </tbody>
+</table>
+
+<h3>Timeline</h3>
+<table>
+  <tbody>
+    <tr><th>Time</th><th>Description</th></tr>
+    {{TIMELINE_ROWS}}
+  </tbody>
+</table>
+
+<h3>Lessons Learned</h3>
+<ul>
+  <li><strong>What went well:</strong> {{WENT_WELL}}</li>
+  <li><strong>What went wrong:</strong> {{WENT_WRONG}}</li>
+  <li><strong>Where we got lucky:</strong> {{GOT_LUCKY}}</li>
+</ul>

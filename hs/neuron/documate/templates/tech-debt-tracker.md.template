@@ -1,0 +1,25 @@
+# Tech Debt Tracker — {{SERVICE_NAME}}
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+## Known Tech Debt
+
+| ID | Description | Impact | Effort | Priority |
+|----|------------|--------|--------|----------|
+
+<!-- GENERATE: Seed with 2-5 tech debt items found during discovery.
+Scan for: TODO/FIXME comments, known workarounds, deprecated patterns,
+missing tests, hardcoded values, etc.
+
+Example:
+| TD-001 | Pydantic validation is warning-only — malformed input passes through | Correctness risk | Low | Medium |
+| TD-002 | No individual unit tests for sub-module X | Test coverage gap | Medium | High |
+-->
+
+## How to Add Items
+
+1. Assign the next `TD-XXX` ID.
+2. Describe the debt, its impact, effort to fix, and priority.
+3. If you plan to fix it, create an exec plan in `active/`.
+4. When fixed, remove the row and note the fix in the PR.

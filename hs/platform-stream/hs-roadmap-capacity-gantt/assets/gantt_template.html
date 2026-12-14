@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Release Roadmap</title>
+<style>
+  :root{
+    --ink:#12203a;
+    --paper:#f6f4ee;
+    --line:#d8d3c6;
+    --muted:#6b7488;
+    /* priority palette */
+    --p1:#1f6feb;   /* rank 1 - deep signal blue */
+    --p1b:#3b82f6;
+    --p2:#0f9d8c;   /* rank 2 - teal */
+    --p2b:#14b8a6;
+    --p3:#c98a1a;   /* rank 3 - amber */
+    --p3b:#e0a52e;
+    --grid:#e7e3d8;
+    --weekend:#efe9db;
+    --cols:13;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    padding:34px 30px 60px;
+  }
+  header{max-width:1180px;margin:0 auto 26px}
+  .eyebrow{
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;margin:0 0 6px;
+  }
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:34px;line-height:1.05;margin:0 0 8px;font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .sub{font-size:14px;color:var(--muted);margin:0;max-width:720px;line-height:1.5}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;margin:20px auto 0;max-width:1180px;align-items:center}
+  .legend .item{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+  .swatch{width:16px;height:16px;border-radius:4px;display:inline-block}
+  .cap{font-size:12px;color:var(--muted);margin-left:auto;font-weight:500}
+
+  .chart-wrap{max-width:1180px;margin:0 auto;overflow-x:auto}
+  .chart{min-width:960px}
+
+  /* header row of sprints */
+  .sprint-head{
+    display:grid;
+    grid-template-columns:270px repeat(var(--cols,13),1fr);
+    border-bottom:2px solid var(--ink);
+    position:sticky;top:0;background:var(--paper);z-index:3;
+  }
+  .sprint-head .corner{padding:8px 10px;font-size:11px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:flex-end}
+  .sp{
+    padding:7px 4px 8px;text-align:center;border-left:1px solid var(--grid);
+    font-size:11px;line-height:1.25;
+  }
+  .sp .num{font-weight:700;font-size:12px;display:block}
+  .sp .date{color:var(--muted);font-size:10px}
+
+  /* each initiative row */
+  .row{
+    display:grid;
+    grid-template-columns:270px repeat(var(--cols,13),1fr);
+    border-bottom:1px solid var(--grid);
+    position:relative;
+    min-height:52px;
+    align-items:center;
+  }
+  .row:hover{background:rgba(31,111,235,.04)}
+  .label{
+    padding:8px 12px 8px 14px;
+    border-right:2px solid var(--ink);
+    height:100%;display:flex;flex-direction:column;justify-content:center;gap:3px;
+  }
+  .label .name{font-size:13px;font-weight:700;line-height:1.2}
+  .label .meta{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+  .cell{border-left:1px solid var(--grid);height:100%}
+
+  /* the bar itself, absolutely positioned over the grid area */
+  .track{position:absolute;left:270px;right:0;top:0;bottom:0;pointer-events:none}
+  .bar{
+    position:absolute;height:26px;top:50%;transform:translateY(-50%);
+    border-radius:6px;pointer-events:auto;cursor:default;
+    display:flex;align-items:center;padding:0 9px;
+    font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;
+    box-shadow:0 1px 2px rgba(18,32,58,.18);
+    transition:filter .15s ease, transform .15s ease;
+  }
+  .bar:hover{filter:brightness(1.08);transform:translateY(-50%) scale(1.01);z-index:5}
+  .bar.p1{background:linear-gradient(180deg,var(--p1b),var(--p1))}
+  .bar.p2{background:linear-gradient(180deg,var(--p2b),var(--p2))}
+  .bar.p3{background:linear-gradient(180deg,var(--p3b),var(--p3))}
+
+  /* full-span ambient work - lighter, striped */
+  .bar.spread{
+    opacity:.92;
+    background-image:repeating-linear-gradient(45deg,
+      rgba(255,255,255,.22) 0 8px, rgba(255,255,255,0) 8px 16px),
+      linear-gradient(180deg,var(--p1b),var(--p1));
+    font-weight:600;
+  }
+  /* cross-team bars - hollow/outlined so they read as "shared, not owned" */
+  .bar.cross{
+    color:var(--ink);
+    box-shadow:inset 0 0 0 2px currentColor, 0 1px 2px rgba(18,32,58,.12);
+  }
+  .bar.cross.p1{background:rgba(31,111,235,.16);color:var(--p1)}
+  .bar.cross.p2{background:rgba(15,157,140,.16);color:var(--p2)}
+  .bar.cross.p3{background:rgba(201,138,26,.16);color:var(--p3)}
+
+  .section-break{
+    padding:18px 14px 10px;
+    border-top:2px solid var(--ink);
+    margin-top:6px;
+    background:var(--paper);
+  }
+
+  /* capacity strip */
+  .cap-strip{display:grid;grid-template-columns:270px 1fr;align-items:end}
+  .cap-label{font-size:11px;font-weight:700;color:var(--muted);padding:0 12px 6px 14px;
+    text-align:right;line-height:1.3;text-transform:uppercase;letter-spacing:.08em}
+  .cap-bars{display:grid;grid-template-columns:repeat(var(--cols,13),1fr);gap:4px;
+    height:120px;align-items:end;padding:0 2px;border-left:2px solid var(--ink)}
+  .cap-col{position:relative;height:100%;display:flex;flex-direction:column;
+    justify-content:flex-end;align-items:center;cursor:default}
+  .cap-fill{width:70%;background:linear-gradient(180deg,#5fa8d3,#2f6f9c);
+    border-radius:4px 4px 0 0;transition:filter .15s}
+  .cap-fill.low{background:linear-gradient(180deg,#e08a6a,#c25a3a)}
+  .cap-col:hover .cap-fill{filter:brightness(1.1)}
+  .cap-val{font-size:10.5px;font-weight:700;color:var(--ink);margin-bottom:3px}
+  /* early-research marker - small hatched marker, no text label */
+  .bar.poc{
+    height:16px;font-size:9px;font-weight:800;letter-spacing:.04em;
+    background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.28) 0 3px,transparent 3px 7px);
+    opacity:.97;padding:0 5px;color:#12203a;
+    text-shadow:0 1px 0 rgba(255,255,255,.35);
+  }
+  /* planned-demand marker line inside each capacity column */
+  .dem-line{position:absolute;left:8%;right:8%;height:3px;border-radius:2px;
+    background:#12203a;box-shadow:0 0 0 1px rgba(246,244,238,.7)}
+  .dem-line.over{background:#c0392b;height:4px}
+  .cap-legend{gap:18px;font-size:11px;color:var(--muted);font-weight:600;
+    padding-left:270px;display:flex;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .cap-legend span{display:inline-flex;align-items:center;gap:6px}
+  .cap-legend i{width:16px;height:10px;border-radius:2px;display:inline-block}
+  .cap-legend .k-cap{background:linear-gradient(180deg,#5fa8d3,#2f6f9c)}
+  .cap-legend .k-dem{height:3px;background:#12203a}
+  .cap-legend .k-poc{background-image:repeating-linear-gradient(45deg,#888 0 3px,#ccc 3px 7px)}
+
+  .footnote{max-width:1180px;margin:24px auto 0;font-size:12px;color:var(--muted);line-height:1.6}
+  .footnote strong{color:var(--ink)}
+  .qband{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">Worked example - regenerate with build_roadmap.py</p>
+  <h1>Release Roadmap</h1>
+  <p class="sub">Capacity across 13 two-week sprints, sequenced to fit per-sprint capacity. Initiatives over 1 MM carry a 0.2 MM early research phase in the prior sprint (hatched). Top: owned work; bottom: cross-team initiatives the team contributes to (hollow bars = team share only). The strip at the base compares net capacity against planned demand per sprint.</p>
+  <div class="legend">
+    <span class="item"><span class="swatch" style="background:linear-gradient(180deg,var(--p1b),var(--p1))"></span>Rank 1 · highest</span>
+    <span class="item"><span class="swatch" style="background:linear-gradient(180deg,var(--p2b),var(--p2))"></span>Rank 2</span>
+    <span class="item"><span class="swatch" style="background:linear-gradient(180deg,var(--p3b),var(--p3))"></span>Rank 3</span>
+    <span class="item"><span class="swatch" style="background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 5px,transparent 5px 10px),linear-gradient(180deg,var(--p1b),var(--p1))"></span>Spread / ambient</span>
+    <span class="item"><span class="swatch" style="background:rgba(31,111,235,.16);box-shadow:inset 0 0 0 2px var(--p1)"></span>Cross-team share</span>
+    <span class="cap">13.5 MM core + 1.0 MM research + 1.0 MM ambient + 4.0 MM cross-team = 19.5 MM planned vs 30.1 MM net capacity</span>
+  </div>
+</header>
+
+<div class="chart-wrap">
+<div class="chart" id="chart">
+<div class="sprint-head"><div class="corner">Initiative</div><div class="sp"><span class="num">S1</span><span class="date">Aug 3</span></div><div class="sp"><span class="num">S2</span><span class="date">Aug 17</span></div><div class="sp"><span class="num">S3</span><span class="date">Aug 31</span></div><div class="sp"><span class="num">S4</span><span class="date">Sep 14</span></div><div class="sp"><span class="num">S5</span><span class="date">Sep 28</span></div><div class="sp"><span class="num">S6</span><span class="date">Oct 12</span></div><div class="sp"><span class="num">S7</span><span class="date">Oct 26</span></div><div class="sp"><span class="num">S8</span><span class="date">Nov 9</span></div><div class="sp"><span class="num">S9</span><span class="date">Nov 23</span></div><div class="sp"><span class="num">S10</span><span class="date">Dec 7</span></div><div class="sp"><span class="num">S11</span><span class="date">Dec 21</span></div><div class="sp"><span class="num">S12</span><span class="date">Jan 4</span></div><div class="sp"><span class="num">S13</span><span class="date">Jan 18</span></div></div><div class="row"><div class="label"><span class="name">E2E Testing</span><span class="meta">0.5 MM · Rank 2</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p2" style="left:0.0000%;width:calc(7.6923% - 6px);margin-left:3px" title="E2E Testing: Build end-to-end test coverage for the platform stream flows. Effort 0.5 MM over 1 sprints (~0.50 MM/sprint), rank 2." aria-label="E2E Testing: Build end-to-end test coverage for the platform stream flows. Effort 0.5 MM over 1 sprints (~0.50 MM/sprint), rank 2.">0.5 MM</div></div></div><div class="row"><div class="label"><span class="name">RAAS to WQL</span><span class="meta">0.5 MM · Rank 2</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p2" style="left:0.0000%;width:calc(7.6923% - 6px);margin-left:3px" title="RAAS to WQL: Migrate RAAS data communication over to WQL. Effort 0.5 MM over 1 sprints (~0.50 MM/sprint), rank 2." aria-label="RAAS to WQL: Migrate RAAS data communication over to WQL. Effort 0.5 MM over 1 sprints (~0.50 MM/sprint), rank 2.">0.5 MM</div></div></div><div class="row"><div class="label"><span class="name">Version Upgrade</span><span class="meta">0.5 MM · blocked early, scheduled later · Rank 2</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p2" style="left:76.9231%;width:calc(15.3846% - 6px);margin-left:3px" title="Version Upgrade: Version upgrade of the relevant platform component. Effort 0.5 MM over 2 sprints (~0.25 MM/sprint), rank 2." aria-label="Version Upgrade: Version upgrade of the relevant platform component. Effort 0.5 MM over 2 sprints (~0.25 MM/sprint), rank 2.">0.5 MM</div></div></div><div class="row"><div class="label"><span class="name">Automatic Onboarding</span><span class="meta">1.5 MM · Rank 1</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p1 poc" style="left:0.0000%;width:calc(7.6923% - 6px);margin-left:3px" title="Automatic Onboarding · early research phase: 0.2 MM in sprint 1 (Aug 3) before the initiative ramps up." aria-label="Automatic Onboarding · early research phase: 0.2 MM in sprint 1 (Aug 3) before the initiative ramps up."></div><div class="bar p1" style="left:7.6923%;width:calc(30.7692% - 6px);margin-left:3px" title="Automatic Onboarding: Productize the on-the-fly account creation flow as the first stage of the tenant lifecycle (stateless &amp; stateful). Effort 1.5 MM over 4 sprints (~0.38 MM/sprint), rank 1." aria-label="Automatic Onboarding: Productize the on-the-fly account creation flow as the first stage of the tenant lifecycle (stateless &amp; stateful). Effort 1.5 MM over 4 sprints (~0.38 MM/sprint), rank 1.">1.5 MM</div></div></div><div class="row"><div class="label"><span class="name">Internal WQL Fetch GS</span><span class="meta">2.0 MM · Rank 1</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p1 poc" style="left:7.6923%;width:calc(7.6923% - 6px);margin-left:3px" title="Internal WQL Fetch GS · early research phase: 0.2 MM in sprint 2 (Aug 17) before the initiative ramps up." aria-label="Internal WQL Fetch GS · early research phase: 0.2 MM in sprint 2 (Aug 17) before the initiative ramps up."></div><div class="bar p1" style="left:15.3846%;width:calc(38.4615% - 6px);margin-left:3px" title="Internal WQL Fetch GS: Migrate Soap/External-WQL communication to Internal WQL to unlock plug-n-play Gold Standard onboarding. Effort 2.0 MM over 5 sprints (~0.40 MM/sprint), rank 1." aria-label="Internal WQL Fetch GS: Migrate Soap/External-WQL communication to Internal WQL to unlock plug-n-play Gold Standard onboarding. Effort 2.0 MM over 5 sprints (~0.40 MM/sprint), rank 1.">2.0 MM</div></div></div><div class="row"><div class="label"><span class="name">UTP Phase 2</span><span class="meta">1.5 MM · Rank 2</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p2 poc" style="left:38.4615%;width:calc(7.6923% - 6px);margin-left:3px" title="UTP Phase 2 · early research phase: 0.2 MM in sprint 6 (Oct 12) before the initiative ramps up." aria-label="UTP Phase 2 · early research phase: 0.2 MM in sprint 6 (Oct 12) before the initiative ramps up."></div><div class="bar p2" style="left:46.1538%;width:calc(30.7692% - 6px);margin-left:3px" title="UTP Phase 2: Complete provisioning APIs plus WMU, Phoenix, and CPS integrations. Effort 1.5 MM over 4 sprints (~0.38 MM/sprint), rank 2." aria-label="UTP Phase 2: Complete provisioning APIs plus WMU, Phoenix, and CPS integrations. Effort 1.5 MM over 4 sprints (~0.38 MM/sprint), rank 2.">1.5 MM</div></div></div><div class="row"><div class="label"><span class="name">Harden timeouts</span><span class="meta">1.0 MM · Rank 2</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p2" style="left:53.8462%;width:calc(15.3846% - 6px);margin-left:3px" title="Harden timeouts: Route heavy Celery tasks to dedicated queues with strict timeouts and a rescue DLQ, packaged as a reusable component. Effort 1.0 MM over 2 sprints (~0.50 MM/sprint), rank 2." aria-label="Harden timeouts: Route heavy Celery tasks to dedicated queues with strict timeouts and a rescue DLQ, packaged as a reusable component. Effort 1.0 MM over 2 sprints (~0.50 MM/sprint), rank 2.">1.0 MM</div></div></div><div class="row"><div class="label"><span class="name">Light-weight Fetch GS</span><span class="meta">2.0 MM · Rank 2</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p2 poc" style="left:7.6923%;width:calc(7.6923% - 6px);margin-left:3px" title="Light-weight Fetch GS · early research phase: 0.2 MM in sprint 2 (Aug 17) before the initiative ramps up." aria-label="Light-weight Fetch GS · early research phase: 0.2 MM in sprint 2 (Aug 17) before the initiative ramps up."></div><div class="bar p2" style="left:15.3846%;width:calc(53.8462% - 6px);margin-left:3px" title="Light-weight Fetch GS: Support an efficient light-weight Gold Standard integration with light-weight fetch recovery. Effort 2.0 MM over 7 sprints (~0.29 MM/sprint), rank 2." aria-label="Light-weight Fetch GS: Support an efficient light-weight Gold Standard integration with light-weight fetch recovery. Effort 2.0 MM over 7 sprints (~0.29 MM/sprint), rank 2.">2.0 MM</div></div></div><div class="row"><div class="label"><span class="name">Leverage self-service cell readiness</span><span class="meta">2.0 MM · Rank 2</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p2 poc" style="left:61.5385%;width:calc(7.6923% - 6px);margin-left:3px" title="Leverage self-service cell readiness · early research phase: 0.2 MM in sprint 9 (Nov 23) before the initiative ramps up." aria-label="Leverage self-service cell readiness · early research phase: 0.2 MM in sprint 9 (Nov 23) before the initiative ramps up."></div><div class="bar p2" style="left:69.2308%;width:calc(30.7692% - 6px);margin-left:3px" title="Leverage self-service cell readiness: Reuse already-tested self-service capabilities to validate cell readiness for any version. Effort 2.0 MM over 4 sprints (~0.50 MM/sprint), rank 2." aria-label="Leverage self-service cell readiness: Reuse already-tested self-service capabilities to validate cell readiness for any version. Effort 2.0 MM over 4 sprints (~0.50 MM/sprint), rank 2.">2.0 MM</div></div></div><div class="row"><div class="label"><span class="name">New Get Resume</span><span class="meta">1.0 MM · Rank 3</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p3" style="left:15.3846%;width:calc(23.0769% - 6px);margin-left:3px" title="New Get Resume: A new, efficient get-resume alternative that reduces sync delays (positive ROI). Effort 1.0 MM over 3 sprints (~0.33 MM/sprint), rank 3." aria-label="New Get Resume: A new, efficient get-resume alternative that reduces sync delays (positive ROI). Effort 1.0 MM over 3 sprints (~0.33 MM/sprint), rank 3.">1.0 MM</div></div></div><div class="row"><div class="label"><span class="name">Reduce KTLO non-WD</span><span class="meta">1.0 MM · Rank 3</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p3" style="left:84.6154%;width:calc(15.3846% - 6px);margin-left:3px" title="Reduce KTLO non-WD: Add proactive detection and cut developer effort from 3 weeks to 3 days. Effort 1.0 MM over 2 sprints (~0.50 MM/sprint), rank 3." aria-label="Reduce KTLO non-WD: Add proactive detection and cut developer effort from 3 weeks to 3 days. Effort 1.0 MM over 2 sprints (~0.50 MM/sprint), rank 3.">1.0 MM</div></div></div><div class="row"><div class="label"><span class="name">Self Service - Hypercare</span><span class="meta">1.0 MM · spread · Rank 1</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p1 spread" style="left:0.0000%;width:calc(100.0000% - 6px);margin-left:3px" title="Self Service - Hypercare: Ongoing operational support for newly onboarded self-service clients - 1 MM spread across the whole half. Effort 1.0 MM over 13 sprints (~0.08 MM/sprint), rank 1." aria-label="Self Service - Hypercare: Ongoing operational support for newly onboarded self-service clients - 1 MM spread across the whole half. Effort 1.0 MM over 13 sprints (~0.08 MM/sprint), rank 1.">1.0 MM spread across the half</div></div></div><div class="section-break"><span class="qband">Cross-team initiatives · team capacity contribution</span></div><div class="row"><div class="label"><span class="name">UPAS</span><span class="meta">0.5 MM · cross-team · Rank 1 · Applicative-led</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p1 cross" style="left:0.0000%;width:calc(15.3846% - 6px);margin-left:3px" title="UPAS: Team share: full production deployment and launch of the UPAS feature (total 2.0 MM, mostly Applicative). Effort 0.5 MM over 2 sprints (~0.25 MM/sprint), rank 1." aria-label="UPAS: Team share: full production deployment and launch of the UPAS feature (total 2.0 MM, mostly Applicative). Effort 0.5 MM over 2 sprints (~0.25 MM/sprint), rank 1.">0.5 MM</div></div></div><div class="row"><div class="label"><span class="name">Secrets per service</span><span class="meta">1.0 MM · cross-team · Rank 1 · Applicative-led</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p1 cross" style="left:38.4615%;width:calc(30.7692% - 6px);margin-left:3px" title="Secrets per service: Team share: enforce per-service secret declarations so each service reads only the AWS secrets it needs (total 3.5 MM). Effort 1.0 MM over 4 sprints (~0.25 MM/sprint), rank 1." aria-label="Secrets per service: Team share: enforce per-service secret declarations so each service reads only the AWS secrets it needs (total 3.5 MM). Effort 1.0 MM over 4 sprints (~0.25 MM/sprint), rank 1.">1.0 MM</div></div></div><div class="row"><div class="label"><span class="name">Employee Purge</span><span class="meta">0.5 MM · cross-team · Rank 1 · Data-led</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p1 cross" style="left:46.1538%;width:calc(15.3846% - 6px);margin-left:3px" title="Employee Purge: Team share: extend the Purge API to the Employee entity across Mongo, Postgres, Elastic (total 1.5 MM). Effort 0.5 MM over 2 sprints (~0.25 MM/sprint), rank 1." aria-label="Employee Purge: Team share: extend the Purge API to the Employee entity across Mongo, Postgres, Elastic (total 1.5 MM). Effort 0.5 MM over 2 sprints (~0.25 MM/sprint), rank 1.">0.5 MM</div></div></div><div class="row"><div class="label"><span class="name">Environment Parity</span><span class="meta">1.0 MM · cross-team · Rank 1 · Applicative-led</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p1 cross" style="left:46.1538%;width:calc(30.7692% - 6px);margin-left:3px" title="Environment Parity: Team share: bring Workday integration environments into parity (total 3.0 MM). Effort 1.0 MM over 4 sprints (~0.25 MM/sprint), rank 1." aria-label="Environment Parity: Team share: bring Workday integration environments into parity (total 3.0 MM). Effort 1.0 MM over 4 sprints (~0.25 MM/sprint), rank 1.">1.0 MM</div></div></div><div class="row"><div class="label"><span class="name">Expand devenv</span><span class="meta">0.5 MM · cross-team · Rank 2 · Cloud-led</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p2 cross" style="left:61.5385%;width:calc(15.3846% - 6px);margin-left:3px" title="Expand devenv: Team share: cut devenv onboarding from 3 days to 3 hours with stateless/Argo support (total 4.5 MM). Effort 0.5 MM over 2 sprints (~0.25 MM/sprint), rank 2." aria-label="Expand devenv: Team share: cut devenv onboarding from 3 days to 3 hours with stateless/Argo support (total 4.5 MM). Effort 0.5 MM over 2 sprints (~0.25 MM/sprint), rank 2.">0.5 MM</div></div></div><div class="row"><div class="label"><span class="name">Retire legacy infra</span><span class="meta">0.5 MM · cross-team · Rank 2 · Data-led</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="track"><div class="bar p2 cross" style="left:76.9231%;width:calc(15.3846% - 6px);margin-left:3px" title="Retire legacy infra: Team share: migrate off legacy DE/US infra to cut support cost and security risk (total 4.0 MM). Effort 0.5 MM over 2 sprints (~0.25 MM/sprint), rank 2." aria-label="Retire legacy infra: Team share: migrate off legacy DE/US infra to cut support cost and security risk (total 4.0 MM). Effort 0.5 MM over 2 sprints (~0.25 MM/sprint), rank 2.">0.5 MM</div></div></div><div class="section-break"><span class="qband">Capacity vs planned demand per sprint · net capacity (bars) after vacations, holidays &amp; KTLO &nbsp;·&nbsp; 30.1 MM capacity vs 19.5 MM planned</span></div><div class="cap-strip"><div class="cap-label">Net MM<br>cap / plan</div><div class="cap-bars"><div class="cap-col" title="Sprint 1 (Aug 3): capacity 1.77 MM, planned 1.53 MM. Full team." aria-label="Sprint 1, Aug 3: net capacity 1.77 man months, planned load 1.53. Full team."><span class="cap-val">1.8</span><span class="cap-fill low" style="height:64%"></span><span class="dem-line" style="bottom:55%"></span></div><div class="cap-col" title="Sprint 2 (Aug 17): capacity 1.42 MM, planned 1.10 MM. One engineer out." aria-label="Sprint 2, Aug 17: net capacity 1.42 man months, planned load 1.10. One engineer out."><span class="cap-val">1.4</span><span class="cap-fill low" style="height:51%"></span><span class="dem-line" style="bottom:40%"></span></div><div class="cap-col" title="Sprint 3 (Aug 31): capacity 2.22 MM, planned 1.47 MM. Rosh Hashanah." aria-label="Sprint 3, Aug 31: net capacity 2.22 man months, planned load 1.47. Rosh Hashanah."><span class="cap-val">2.2</span><span class="cap-fill" style="height:80%"></span><span class="dem-line" style="bottom:53%"></span></div><div class="cap-col" title="Sprint 4 (Sep 14): capacity 1.59 MM, planned 1.47 MM. Two engineers half; fast day." aria-label="Sprint 4, Sep 14: net capacity 1.59 man months, planned load 1.47. Two engineers half; fast day."><span class="cap-val">1.6</span><span class="cap-fill low" style="height:57%"></span><span class="dem-line" style="bottom:53%"></span></div><div class="cap-col" title="Sprint 5 (Sep 28): capacity 1.73 MM, planned 1.47 MM. Yom Kippur + Sukkot chol hamoed." aria-label="Sprint 5, Sep 28: net capacity 1.73 man months, planned load 1.47. Yom Kippur + Sukkot chol hamoed."><span class="cap-val">1.7</span><span class="cap-fill low" style="height:62%"></span><span class="dem-line" style="bottom:53%"></span></div><div class="cap-col" title="Sprint 6 (Oct 12): capacity 2.47 MM, planned 1.21 MM. TL on vacation (from mid-Oct)." aria-label="Sprint 6, Oct 12: net capacity 2.47 man months, planned load 1.21. TL on vacation (from mid-Oct)."><span class="cap-val">2.5</span><span class="cap-fill" style="height:89%"></span><span class="dem-line" style="bottom:44%"></span></div><div class="cap-col" title="Sprint 7 (Oct 26): capacity 2.42 MM, planned 1.89 MM. TL out; Simchat Torah." aria-label="Sprint 7, Oct 26: net capacity 2.42 man months, planned load 1.89. TL out; Simchat Torah."><span class="cap-val">2.4</span><span class="cap-fill" style="height:87%"></span><span class="dem-line" style="bottom:68%"></span></div><div class="cap-col" title="Sprint 8 (Nov 9): capacity 2.58 MM, planned 1.99 MM. One engineer back mid-Nov; TL back." aria-label="Sprint 8, Nov 9: net capacity 2.58 man months, planned load 1.99. One engineer back mid-Nov; TL back."><span class="cap-val">2.6</span><span class="cap-fill" style="height:93%"></span><span class="dem-line" style="bottom:71%"></span></div><div class="cap-col" title="Sprint 9 (Nov 23): capacity 2.78 MM, planned 2.19 MM. Full team." aria-label="Sprint 9, Nov 23: net capacity 2.78 man months, planned load 2.19. Full team."><span class="cap-val">2.8</span><span class="cap-fill" style="height:100%"></span><span class="dem-line" style="bottom:79%"></span></div><div class="cap-col" title="Sprint 10 (Dec 7): capacity 2.78 MM, planned 1.45 MM. Full team." aria-label="Sprint 10, Dec 7: net capacity 2.78 man months, planned load 1.45. Full team."><span class="cap-val">2.8</span><span class="cap-fill" style="height:100%"></span><span class="dem-line" style="bottom:52%"></span></div><div class="cap-col" title="Sprint 11 (Dec 21): capacity 2.78 MM, planned 1.08 MM. Full team." aria-label="Sprint 11, Dec 21: net capacity 2.78 man months, planned load 1.08. Full team."><span class="cap-val">2.8</span><span class="cap-fill" style="height:100%"></span><span class="dem-line" style="bottom:39%"></span></div><div class="cap-col" title="Sprint 12 (Jan 4): capacity 2.78 MM, planned 1.58 MM. Full team." aria-label="Sprint 12, Jan 4: net capacity 2.78 man months, planned load 1.58. Full team."><span class="cap-val">2.8</span><span class="cap-fill" style="height:100%"></span><span class="dem-line" style="bottom:57%"></span></div><div class="cap-col" title="Sprint 13 (Jan 18): capacity 2.78 MM, planned 1.08 MM. Full team." aria-label="Sprint 13, Jan 18: net capacity 2.78 man months, planned load 1.08. Full team."><span class="cap-val">2.8</span><span class="cap-fill" style="height:100%"></span><span class="dem-line" style="bottom:39%"></span></div></div></div><div class="cap-legend"><span><i class="k-cap"></i>Net capacity</span><span><i class="k-dem"></i>Planned demand</span><span><i class="k-poc"></i>Early research phase (0.2 MM)</span></div>
+</div>
+</div>
+
+<p class="footnote">
+<strong>How to read this:</strong> each bar spans the sprints an initiative occupies; per-sprint load = MM / span, so stretching an item over more sprints lowers its load. Hover any bar for its one-line description (also exposed as alt/title text for screen readers).
+<br><br>
+<strong>Note:</strong> this is a capacity-fitted plan, not a committed schedule - reorder as dependencies dictate. This file is generated by <code>build_roadmap.py</code>; edit the CONFIG block there and re-run rather than hand-editing the markup.
+</p>
+</body>
+</html>

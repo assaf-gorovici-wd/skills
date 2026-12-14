@@ -1,0 +1,113 @@
+{
+  "categories": [
+    "alpaca",
+    "artifactory",
+    "confluence",
+    "cps",
+    "deployment",
+    "development",
+    "documentation",
+    "dovah",
+    "galahad",
+    "git",
+    "git-workflow",
+    "gitops",
+    "infrastructure",
+    "jira",
+    "langsmith",
+    "meta",
+    "network",
+    "observability",
+    "opa",
+    "route 53",
+    "secrets",
+    "security",
+    "skills",
+    "sre",
+    "support",
+    "suv",
+    "terraform",
+    "terragrunt",
+    "testing",
+    "troubleshooting",
+    "venice",
+    "workday"
+  ],
+  "skills": [
+    {
+      "name": "olivia-ticket-sql",
+      "scope": "private",
+      "description": "Reads a Paradox/Olivia support Jira ticket, extracts its identifiers and symptoms, traces the relevant code path in olivia-core (and olivia frontend when needed) to uncover exact tables, guard conditions, feature flags, and enum values, and produces ordered, read-only MySQL queries labeled by target database (applydb vs highio). Use when the user shares a support ticket key or link and asks for SQL, queries, or help investigating a candidate, messaging, scheduling, status, workflow, job, or ATS integration issue in Olivia.",
+      "keywords": [
+        "olivia",
+        "paradox",
+        "support ticket",
+        "sql",
+        "applydb",
+        "highio",
+        "investigation"
+      ],
+      "category": "support",
+      "path": "skills/private/olivia-ticket-sql",
+      "creator": "assaf.gorovici",
+      "sme": []
+    },
+    {
+      "name": "olivia-ticket-sql-v2",
+      "scope": "private",
+      "description": "Reads a Paradox/Olivia support Jira ticket, searches relevant Paradox Confluence spaces (Database Glossary DTT, support/domain troubleshooting, and client spaces) for existing SQL patterns and known gotchas, traces the relevant code path in olivia-core (and olivia frontend when needed) to verify exact tables, guard conditions, feature flags, and enum values, and produces ordered, read-only MySQL queries labeled by target database (applydb vs highio). Use when the user shares a support ticket key or link and asks for SQL, queries, or help investigating a candidate, messaging, scheduling, status, workflow, job, or ATS integration issue in Olivia.",
+      "keywords": [
+        "olivia",
+        "paradox",
+        "support ticket",
+        "sql",
+        "applydb",
+        "highio",
+        "confluence",
+        "database glossary",
+        "investigation"
+      ],
+      "category": "support",
+      "path": "skills/private/olivia-ticket-sql-v2",
+      "creator": "assaf.gorovici",
+      "sme": []
+    },
+    {
+      "name": "olivia-support-investigate",
+      "scope": "private",
+      "description": "Investigate Paradox/Olivia support Jira tickets by interviewing the user through an investigation tree while searching the olivia-core and olivia repositories for code facts. Use when the user shares a support Jira ticket and wants interactive, step-by-step technical support investigation or root-cause analysis (rather than only generating SQL queries).",
+      "keywords": [
+        "olivia",
+        "olivia-core",
+        "paradox",
+        "support ticket",
+        "jira",
+        "investigation",
+        "troubleshooting"
+      ],
+      "category": "support",
+      "path": "skills/private/olivia-support-investigate",
+      "creator": "assaf.gorovici",
+      "sme": []
+    },
+    {
+      "name": "olivia-support-investigate-v2",
+      "scope": "private",
+      "description": "Investigate Paradox/Olivia support Jira tickets by interviewing the user through an investigation tree while searching the olivia-core and olivia repositories as the primary source of truth, with optional Jira MCP search for related Jira tickets and Confluence pages and optional read-only SQL query suggestions labeled by target database (applydb vs highio). Use when the user shares a support Jira ticket and wants interactive, step-by-step technical support investigation or root-cause analysis with related Jira/Confluence context and optional DB queries.",
+      "keywords": [
+        "olivia",
+        "olivia-core",
+        "paradox",
+        "support ticket",
+        "jira",
+        "confluence",
+        "investigation",
+        "troubleshooting"
+      ],
+      "category": "support",
+      "path": "skills/private/olivia-support-investigate-v2",
+      "creator": "assaf.gorovici",
+      "sme": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+# PLANS.md — {{SERVICE_NAME}}
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+## When to Use Plans
+
+| Situation | Plan type | Where to put it |
+|-----------|----------|----------------|
+| Quick task, < 1 day, low risk | No plan needed | Just do it |
+| Feature or change, 1-3 days, medium risk | Lightweight plan | Comment in PR description |
+| Large feature, refactor, or migration, > 3 days | Exec plan | `docs/exec-plans/active/` |
+| Tech debt cleanup | Tech debt item | `docs/exec-plans/tech-debt-tracker.md` |
+
+## Exec Plans
+
+For significant changes, create a formal execution plan using the template.
+
+### Directory Structure
+
+```
+docs/exec-plans/
+  active/         # Plans currently being worked on
+  completed/      # Finished plans (moved here after completion)
+  PLAN_TEMPLATE.md  # Template for new plans
+  tech-debt-tracker.md  # Known tech debt items
+```
+
+### Workflow
+
+1. Copy `PLAN_TEMPLATE.md` to `active/<descriptive-name>.md`.
+2. Fill in all sections.
+3. Get review from the team.
+4. Execute the plan, updating the checklist as you go.
+5. When complete, move to `completed/` with a completion date.
+
+### Template
+
+See [exec-plans/PLAN_TEMPLATE.md](exec-plans/PLAN_TEMPLATE.md).
+
+## Lightweight Plans
+
+For medium-risk changes, include in the PR description:
+
+```markdown
+## Plan
+- **Problem:** What needs to change and why
+- **Approach:** How you'll do it
+- **Testing:** How you'll verify it works
+- **Rollback:** How to undo if something goes wrong
+```

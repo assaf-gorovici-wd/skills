@@ -1,0 +1,67 @@
+# SECURITY.md — {{SERVICE_NAME}}
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+## Authentication Model
+
+<!-- GENERATE: Describe how the service authenticates callers.
+Common in HS: no app-level auth (network/gateway trust). State this explicitly. -->
+
+## Secrets Management
+
+<!-- GENERATE: Table of secrets used. Do NOT include actual values.
+
+| Secret | Storage | Rotation |
+|--------|---------|----------|
+| MongoDB password | Env var via Apono | ~8h automatic |
+| AWS credentials | IAM role / env | Automatic |
+-->
+
+## Threat Boundary
+
+<!-- GENERATE: ASCII diagram showing trust boundaries.
+
+```
+                    [VPC boundary]
+                         |
+    Internal Services --> | --> {{SERVICE_NAME}} --> MongoDB Atlas
+                         |                      --> External APIs
+                         |
+```
+-->
+
+## Input Validation
+
+<!-- GENERATE: Table of input validation applied.
+
+| Input | Validation | Strictness |
+|-------|-----------|------------|
+| Request body | Pydantic BaseModel | Warning / Strict |
+-->
+
+## Data at Rest
+
+<!-- GENERATE: What data does this service store and where?
+Encryption status, retention policies if known. -->
+
+## Data in Transit
+
+<!-- GENERATE: TLS/encryption for network calls.
+MongoDB Atlas TLS, HTTPS to external services, etc. -->
+
+## Security Tooling
+
+<!-- GENERATE: Security scanning tools configured.
+- `make safety` / `pip-audit` for dependency vulnerabilities
+- Static analysis tools
+-->
+
+## Known Gaps
+
+<!-- GENERATE: Honest assessment of security gaps.
+
+| Gap | Impact | Priority |
+|-----|--------|----------|
+| No app-level auth | Relies on network trust | Low (mitigated by VPC) |
+-->

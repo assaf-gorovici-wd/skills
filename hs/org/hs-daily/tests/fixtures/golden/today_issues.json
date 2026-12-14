@@ -1,0 +1,46 @@
+[
+  {
+    "key": "HSDEV-101",
+    "url": "https://jira2.workday.com/browse/HSDEV-101",
+    "summary": "Fix integration OOM rightsizing",
+    "issue_type": "Story",
+    "status": {"name": "In Progress", "category": "indeterminate", "color": "yellow"},
+    "assignee": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+    "labels": [],
+    "updated": "2026-06-29T16:00:00.000+0000",
+    "in_active_sprint": true
+  },
+  {
+    "key": "HSDEV-105",
+    "url": "https://jira2.workday.com/browse/HSDEV-105",
+    "summary": "Blocked on platform-cloud keystore PR",
+    "issue_type": "Story",
+    "status": {"name": "Blocked", "category": "indeterminate", "color": "yellow"},
+    "assignee": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+    "labels": ["blocked"],
+    "updated": "2026-06-29T13:00:00.000+0000",
+    "in_active_sprint": true
+  },
+  {
+    "key": "HSDEV-110",
+    "url": "https://jira2.workday.com/browse/HSDEV-110",
+    "summary": "Write PrometheusRule alerts for integration",
+    "issue_type": "Story",
+    "status": {"name": "To Do", "category": "new", "color": "blue-gray"},
+    "assignee": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+    "labels": [],
+    "updated": "2026-06-29T10:00:00.000+0000",
+    "in_active_sprint": true
+  },
+  {
+    "key": "HSDEV-120",
+    "url": "https://jira2.workday.com/browse/HSDEV-120",
+    "summary": "Already finished yesterday",
+    "issue_type": "Story",
+    "status": {"name": "Done", "category": "done", "color": "green"},
+    "assignee": {"name": "or.hasson", "key": "or.hasson", "displayName": "Or Hasson", "emailAddress": "or.hasson@workday.com"},
+    "labels": [],
+    "updated": "2026-06-29T17:00:00.000+0000",
+    "in_active_sprint": true
+  }
+]

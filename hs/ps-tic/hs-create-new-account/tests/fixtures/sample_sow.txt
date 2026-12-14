@@ -1,0 +1,23 @@
+Statement of Work — HiredScore Implementation
+
+Customer Name: Airbus SAS
+
+HiredScore Data Center Location: Germany
+
+Country(ies): France, Germany, Spain, United Kingdom
+
+HiredScore Project Scope Table
+Item in Scope Description
+Customer ATS Workday
+Customer CRM Workday
+Customer HCM Workday
+
+HiredScore Modules Project Scope Table
+
+Module                          In Scope
+ATS Integration                 Yes
+HCM Integration                 Yes
+Workday Prospects               Yes
+Reporting                       No
+
+Project timeline and other terms follow...

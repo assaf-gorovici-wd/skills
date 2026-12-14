@@ -1,0 +1,26 @@
+# DESIGN.md — {{SERVICE_NAME}}
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+## Architecture
+
+See [ARCHITECTURE.md](../ARCHITECTURE.md) for the full system diagram, component map, and package layering.
+
+## Design Documents
+
+See [design-docs/index.md](design-docs/index.md) for the registry of all design documents.
+
+## Key Design Principles
+
+<!-- GENERATE: 4-6 numbered principles that summarize the repo's architectural philosophy.
+Derive from code patterns, not generic software engineering. These should be a condensed
+version of the beliefs in core-beliefs.md.
+
+Example:
+1. **Enrichers are the unit of change.** Every new feature is an enricher subclassing BaseEnricher.
+2. **DAG determines execution order.** Declare prerequisites; don't hardcode ordering.
+3. **Factory wiring is the composition point.** All instantiation happens in the factory.
+4. **Observability is mandatory.** Every processing path reports timing metrics.
+5. **Thin controllers.** Controllers parse requests and return results; no business logic.
+-->

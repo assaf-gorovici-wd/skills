@@ -1,0 +1,83 @@
+# RELIABILITY.md — {{SERVICE_NAME}}
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+## Error Handling by Layer
+
+<!-- GENERATE: Table showing how exceptions are handled at each layer.
+Scan the codebase for try/except patterns, error handlers, middleware.
+
+| Layer | Behavior | Notes |
+|-------|----------|-------|
+| Controllers | Catch exceptions, return structured error response | Global exception handler as last resort |
+| Core processor | Propagate critical errors, swallow optional ones | `never_break_func` for non-critical paths |
+| External calls | Catch and wrap service errors | Timeouts, connection errors |
+-->
+
+## Retry Strategy
+
+<!-- GENERATE: Describe retry behavior. Common patterns in HS repos:
+- No in-service retries (callers retry)
+- Client-side retries with backoff
+- Idempotent operations
+
+If the service does retry, document the mechanism. -->
+
+## Idempotency
+
+<!-- GENERATE: Which operations are idempotent?
+
+| Operation | Idempotent? | Mechanism |
+|-----------|-------------|-----------|
+-->
+
+## Timeouts
+
+<!-- GENERATE: Document timeout configurations.
+
+| Component | Timeout | Source |
+|-----------|---------|--------|
+| Request timeout | 120s | Gunicorn / middleware |
+| External service calls | 30s | requests library |
+-->
+
+## Threading / Concurrency Model
+
+<!-- GENERATE: Describe the threading model:
+- Gunicorn workers (sync/async, count)
+- Internal threading (ThreadPoolExecutor, consumer threads)
+- Thread safety constraints
+-->
+
+## Logging
+
+<!-- GENERATE: Describe logging setup:
+- Library (structlog, stdlib logging, LoggingService)
+- Format (JSON, plain text)
+- Correlation ID propagation
+- Log levels used
+-->
+
+## Metrics
+
+<!-- GENERATE: What metrics are reported?
+
+| Metric | Type | Description |
+|--------|------|-------------|
+| `process_application.duration` | Timer | End-to-end processing time |
+-->
+
+## Tracing
+
+<!-- GENERATE: Describe distributed tracing setup (OpenTelemetry, etc.)
+If not present, note it as a gap. -->
+
+## Health Checks
+
+<!-- GENERATE: Document health check endpoint(s) and what they verify.
+
+| Endpoint | Checks |
+|----------|--------|
+| `GET /health` | Service is responsive |
+-->

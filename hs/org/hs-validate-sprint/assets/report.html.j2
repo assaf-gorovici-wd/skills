@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ report_title }}</title>
+{% include "_styles.css.j2" %}
+</head>
+<body>
+<a class="visually-hidden focusable" href="#main-content">Skip to main content</a>
+<header class="toolbar" role="banner">
+  <div class="toolbar-row">
+    <h1>Validate sprint</h1>
+    <a href="#capacity-heading" id="capacity-alert" class="capacity-alert" role="alert" hidden
+       title="Assignees whose remaining workload exceeds the {{ capacity_threshold }}h capacity threshold in the current scope. Click to view the breakdown.">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+        <path d="M8 2L14.5 13.5H1.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <line x1="8" y1="6.5" x2="8" y2="10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="8" cy="11.8" r="0.7" fill="currentColor"/>
+      </svg>
+      <span class="capacity-alert-text">
+        <strong id="capacity-alert-count">0</strong>
+        <span id="capacity-alert-unit">people</span>
+        over {{ capacity_threshold }}h capacity
+      </span>
+      <span class="capacity-alert-cta">View<span class="cta-arrow" aria-hidden="true">→</span></span>
+    </a>
+    <button type="button" class="reset-all" hidden aria-label="Reset all filters to defaults">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" width="12" height="12"><path d="M3 8a5 5 0 1 1 1.46 3.54L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 9V13h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Reset filters</span>
+    </button>
+  </div>
+  <div class="filter-cluster" role="group" aria-label="Filters">
+    <div class="filter-group">
+      <label for="group-filter">Group</label>
+      <select id="group-filter"{% if lock_group or groups|length == 1 %} disabled{% endif %}>
+        {% if not lock_group %}<option value="__all__"{% if default_group == '__all__' %} selected{% endif %}>All groups</option>{% endif %}
+        {% for g in groups %}
+        <option value="{{ g }}"{% if g == default_group %} selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+      </select>
+      {% if not lock_group %}<button type="button" class="clear-filter" data-target="group" aria-label="Clear group filter" hidden>×</button>{% endif %}
+    </div>
+    <div class="filter-group">
+      <label for="team-filter">Team</label>
+      <select id="team-filter"{% if lock_team %} disabled{% endif %}>
+        {% if not lock_team %}<option value="__all__">All teams</option>{% endif %}
+      </select>
+      {% if not lock_team %}<button type="button" class="clear-filter" data-target="team" aria-label="Clear team filter" hidden>×</button>{% endif %}
+    </div>
+    <div class="filter-group">
+      <label for="sprint-filter">Sprint</label>
+      <select id="sprint-filter">
+        <option value="__current__">Current sprint (all teams)</option>
+        <option value="__all__">All sprints (combined)</option>
+      </select>
+      <button type="button" class="clear-filter" data-target="sprint" aria-label="Clear sprint filter" hidden>×</button>
+    </div>
+    <div class="filter-group">
+      <label for="assignee-filter">Assignee</label>
+      <select id="assignee-filter">
+        <option value="__all__">All assignees</option>
+      </select>
+      <button type="button" class="clear-filter" data-target="assignee" aria-label="Clear assignee filter" hidden>×</button>
+    </div>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+
+<div id="empty-state" class="empty-state" hidden>
+  <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path d="M12 21V8M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/></svg>
+  <h2>Choose a group to begin</h2>
+  <p>Pick a <strong>group</strong> or <strong>team</strong> above to see compliance and capacity for that scope.</p>
+</div>
+
+<div class="section-head">
+  <h2>Summary</h2>
+</div>
+<div class="kpi-grid" role="group" aria-label="Compliance KPIs — click cards to filter; bucket cards multi-select with AND semantics; hygiene cards (no assignee / no estimate) layer additional AND filters">
+  {% for chip in BUCKET_CHIPS %}
+  <button type="button" class="kpi kpi-{{ chip.severity }} kpi-filter" data-bucket="{{ chip.key }}" data-severity="{{ chip.severity }}" aria-pressed="false" title="{{ chip.tooltip }} — click to filter (multi-select; combines with AND)">
+    <svg class="kpi-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 3h12l-4.5 6V13l-3-1.5V9z" fill="currentColor"/></svg>
+    <span class="kpi-action" aria-hidden="true">Filter</span>
+    <strong data-kpi="{{ chip.key }}">{{ initial_counts[chip.key] }}</strong>
+    <span class="kpi-label">{{ chip.label }}</span>
+  </button>
+  {% endfor %}
+  <button type="button" class="kpi kpi-neutral kpi-filter" data-row-filter="no-assignee" data-severity="neutral" aria-pressed="false" title="Tickets with no real assignee (unassigned or auto-assigned to the default svc account) — click to filter">
+    <svg class="kpi-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 14c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="3" y1="3" x2="13" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="kpi-action" aria-hidden="true">Filter</span>
+    <strong data-kpi="no_assignee">{{ initial_counts.no_assignee }}</strong>
+    <span class="kpi-label">No assignee</span>
+  </button>
+  <button type="button" class="kpi kpi-neutral kpi-filter" data-row-filter="no-estimate" data-severity="neutral" aria-pressed="false" title="Tickets with no Original or Remaining estimate — click to filter">
+    <svg class="kpi-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v3.7l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="kpi-action" aria-hidden="true">Filter</span>
+    <strong data-kpi="no_estimate">{{ initial_counts.no_estimate }}</strong>
+    <span class="kpi-label">No estimate</span>
+  </button>
+</div>
+
+<div class="section-head">
+  <h2>Tickets</h2>
+  <div id="filter-status" aria-live="polite" aria-atomic="true"></div>
+</div>
+<p id="bucket-and-hint" class="bucket-and-hint" hidden role="note">
+  No tickets match every selected chip at once. Chips combine with AND, so a ticket must satisfy <strong>all</strong> active chips. Some combinations are impossible by definition (e.g. <em>Compliant + No assignee</em>, since a strictly compliant ticket must have an assignee). Deselect a chip to broaden.
+</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+  {% for col in SORTABLE_COLUMNS %}
+  <th scope="col" data-sort-key="{{ col.key }}" tabindex="0" aria-sort="none">{{ col.label }} <span class="sort-glyph" aria-hidden="true"></span></th>
+  {% endfor %}
+</tr>
+</thead>
+<tbody>
+{% for row in ticket_rows %}
+<tr{% for k, v in row.attrs.items() %} {{ k }}="{{ v }}"{% endfor %}>
+  <td>
+    {% if row.sprint_url %}<a target="_blank" rel="noopener noreferrer" href="{{ row.sprint_url }}">{{ row.sprint_name }}</a>{% else %}{{ row.sprint_name }}{% endif %}
+  </td>
+  <td>
+    <div class="cell-stack">
+      <a class="mono key" target="_blank" rel="noopener noreferrer" href="{{ row.ticket.url }}">{{ row.ticket.key }}</a>
+      <span class="summary" title="{{ row.ticket.summary }}">{{ row.ticket.summary|truncate(80, True, '…') }}</span>
+    </div>
+  </td>
+  <td><span class="pill {{ status_pill_class(row.ticket.status.category, row.ticket.status.name) }}">{{ row.ticket.status.name or '—' }}</span></td>
+  <td>{{ row.assignee_name or '—' }}</td>
+  <td>
+    {% if row.ticket.epic %}
+      <div class="cell-stack">
+        <a class="mono key" target="_blank" rel="noopener noreferrer" href="{{ row.ticket.epic.url }}">{{ row.ticket.epic.key }}</a>
+        <span class="summary" title="{{ row.ticket.epic.summary }}">{{ row.ticket.epic.summary|truncate(60, True, '…') }}</span>
+      </div>
+    {% else %}—{% endif %}
+  </td>
+  <td class="mono">
+    {% if row.ticket.parent_link %}
+      <a target="_blank" rel="noopener noreferrer" href="{{ row.ticket.parent_link.url }}">{{ row.ticket.parent_link.key }}</a>
+      <span class="pill {{ parent_pill_class(row.ticket.parent_link) }}" title="{% if is_dnu_target(row.ticket.parent_link) %}{{ DNU_MARKER }} initiative (Do Not Use) — wrong initiative; re-link the Epic to the correct Investment{% elif row.ticket.parent_link.issue_type != INVESTMENT_TYPE %}Required: {{ INVESTMENT_TYPE }} (got {{ row.ticket.parent_link.issue_type }}){% else %}{{ INVESTMENT_TYPE }} — OK{% endif %}">{{ row.ticket.parent_link.issue_type }}{% if is_dnu_target(row.ticket.parent_link) %} · {{ DNU_MARKER }}{% elif row.ticket.parent_link.issue_type != INVESTMENT_TYPE %} ≠ {{ INVESTMENT_TYPE }}{% endif %}</span>
+    {% else %}<span class="pill bad" title="Epic has no Parent Link to an Investment">no investment</span>{% endif %}
+  </td>
+  <td class="mono">
+    {% if row.ticket.contained_in %}
+      {% for c in row.ticket.contained_in %}
+      <a target="_blank" rel="noopener noreferrer" href="{{ c.url }}">{{ c.key }}</a>
+      <span class="pill {{ contained_pill_class(c.issue_type) }}" title="{% if c.issue_type != NEW_FEATURE_TYPE %}Required: {{ NEW_FEATURE_TYPE }} (got {{ c.issue_type }}){% else %}{{ NEW_FEATURE_TYPE }} — OK{% endif %}">{{ c.issue_type }}</span>{% if not loop.last %}<br>{% endif %}
+      {% endfor %}
+    {% else %}<span class="pill bad" title="Epic has no inward Contains link to a New Feature">no new feature</span>{% endif %}
+  </td>
+  <td>
+    <div class="bucket-stack" title="{{ row.ticket.violations|join('\n') if row.ticket.violations else 'Compliant' }}">
+      {% for b in row.buckets %}<span class="pill {{ BUCKET_SEVERITY.get(b, 'bad') }}">{{ BUCKET_LABEL.get(b, b) }}</span>{% endfor %}
+    </div>
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+<section id="capacity-section" class="capacity-section" aria-labelledby="capacity-heading" hidden>
+  <div class="section-head">
+    <h2 id="capacity-heading">Capacity overload <span class="capacity-badge" id="capacity-badge" data-count="0">0</span></h2>
+    <p class="section-hint">Per-assignee workload &gt; {{ capacity_threshold }}h in scope · Done tickets excluded · Remaining hours if set, else Original</p>
+  </div>
+  <div id="capacity-empty" class="capacity-empty" hidden>No one over {{ capacity_threshold }}h in current scope — capacity looks healthy.</div>
+  <div id="capacity-list" class="capacity-list">
+  {% for row in capacity_rows %}
+    <details class="capacity-row" data-team-id="{{ row.team_id }}" data-group="{{ row.group }}" data-sprint-id="{{ row.sprint_id }}" data-sprint-current="{{ '1' if row.sprint_is_current else '0' }}" data-assignee-key="{{ row.assignee_key }}">
+      <summary>
+        <span class="capacity-name">{{ row.assignee_name }}</span>
+        <span class="capacity-hours">{{ '%.0f'|format(row.total_hours) }}h</span>
+        <span class="capacity-meta">{{ row.tickets|length }} ticket{{ 's' if row.tickets|length != 1 else '' }} · {{ row.team_name }} / {{ row.sprint_name }}</span>
+      </summary>
+      <ul class="capacity-tickets">
+        {% for t in row.tickets %}
+        <li>
+          <a class="mono key" target="_blank" rel="noopener noreferrer" href="{{ t.url }}">{{ t.key }}</a>
+          <span class="capacity-ticket-hours">{{ '%.0f'|format(t.hours) }}h</span>
+          <span class="capacity-ticket-summary" title="{{ t.summary }}">{{ t.summary|truncate(70, True, '…') }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+  </div>
+</section>
+
+</main>
+{% include "_filters.js.j2" %}
+{% include "_sort.js.j2" %}
+</body>
+</html>

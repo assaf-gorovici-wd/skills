@@ -1,0 +1,36 @@
+# Database Schema — {{SERVICE_NAME}}
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+## Overview
+
+<!-- GENERATE: Describe the databases this service uses.
+If no relational DB, say so explicitly (common in HS services). -->
+
+## Databases
+
+<!-- GENERATE: Table of databases and their usage.
+
+| Database | Technology | Usage |
+|----------|-----------|-------|
+| Primary data | MongoDB | Read/write application data via hs_gimme |
+| Cache | Redis | Profiling cache via @profile decorator |
+| Enricher cache | DynamoDB | Checksum-based enricher result caching |
+-->
+
+## Collections / Tables
+
+<!-- GENERATE: List key MongoDB collections or DB tables accessed.
+Only include collections this service reads from or writes to.
+
+| Collection / Table | DB | Access | Purpose |
+|-------------------|-----|--------|---------|
+-->
+
+## How to Update This Document
+
+When adding new database access:
+1. Add the collection/table to the table above.
+2. Note whether access is read-only or read-write.
+3. Run `python scripts/lint_docs.py` to validate.

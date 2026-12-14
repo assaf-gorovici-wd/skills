@@ -1,0 +1,61 @@
+# Plan: <Title>
+
+> Status: Active | Completed | Abandoned
+> Created: YYYY-MM-DD
+> Author: <name>
+> Completed: YYYY-MM-DD (fill when done)
+
+## Problem Statement
+
+What problem does this plan address? Why is it important now?
+
+## Constraints
+
+- What constraints exist (time, backward compatibility, dependencies, etc.)?
+- What is out of scope?
+
+## Approach Options Considered
+
+### Option A: <name>
+- **Description:** ...
+- **Pros:** ...
+- **Cons:** ...
+
+### Option B: <name>
+- **Description:** ...
+- **Pros:** ...
+- **Cons:** ...
+
+## Decision
+
+Which option was chosen and why?
+
+## Decision Log
+
+| Date | Decision | Rationale |
+|------|----------|-----------|
+| YYYY-MM-DD | ... | ... |
+
+## Rollout Plan
+
+1. Step 1 ...
+2. Step 2 ...
+3. Step 3 ...
+
+## Testing / Verification
+
+- [ ] Unit tests added/updated
+- [ ] Integration tests pass
+- [ ] Manual verification in preprod
+- [ ] Metrics/dashboards checked
+
+## Checklist
+
+- [ ] Code changes complete
+- [ ] Tests passing
+- [ ] PR reviewed and merged
+- [ ] Deployed to preprod
+- [ ] Verified in preprod
+- [ ] Deployed to production
+- [ ] Verified in production
+- [ ] Plan moved to `completed/`

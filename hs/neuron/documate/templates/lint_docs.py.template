@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""
+Documentation linter for {{SERVICE_NAME}}.
+
+Checks:
+  1. Required files exist (AGENTS.md, ARCHITECTURE.md, docs/ indexes, etc.)
+  2. Every docs/*.md contains "Last reviewed:" and "Owner:" headers
+  3. Cross-links are not broken (basic relative link validation)
+  4. Stale docs warning: "Last reviewed" older than 180 days -> fail
+  5. exec-plans active/completed structure exists
+
+Usage:
+  python scripts/lint_docs.py          # Run from repo root
+  python scripts/lint_docs.py --warn   # Stale docs emit warnings instead of errors
+
+Exit codes:
+  0 = all checks pass
+  1 = one or more checks failed
+"""
+
+import os
+import re
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+# <!-- GENERATE: Adjust this list to match the docs actually generated for this repo.
+#      Remove entries for docs that were intentionally skipped. -->
+REQUIRED_FILES = [
+    "AGENTS.md",
+    "ARCHITECTURE.md",
+    "docs/BACKEND.md",
+    "docs/DESIGN.md",
+    "docs/PLANS.md",
+    "docs/PRODUCT_SENSE.md",
+    "docs/RELIABILITY.md",
+    "docs/SECURITY.md",
+    "docs/design-docs/index.md",
+    "docs/design-docs/core-beliefs.md",
+    "docs/exec-plans/PLAN_TEMPLATE.md",
+    "docs/exec-plans/tech-debt-tracker.md",
+    "docs/generated/db-schema.md",
+    "docs/product-specs/index.md",
+]
+
+REQUIRED_DIRS = [
+    "docs/exec-plans/active",
+    "docs/exec-plans/completed",
+    "docs/design-docs",
+    "docs/generated",
+    "docs/product-specs",
+    "docs/references",
+]
+
+METADATA_REQUIRED_GLOBS = [
+    "docs/**/*.md",
+    "AGENTS.md",
+    "ARCHITECTURE.md",
+]
+
+METADATA_EXEMPT = {
+    "docs/exec-plans/PLAN_TEMPLATE.md",
+}
+
+STALENESS_DAYS = 180
+
+LAST_REVIEWED_RE = re.compile(r"Last reviewed:\s*(\d{4}-\d{2}-\d{2})", re.IGNORECASE)
+OWNER_RE = re.compile(r"Owner:\s*\S+", re.IGNORECASE)
+MD_LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+class LintResult:
+    def __init__(self):
+        self.errors = []
+        self.warnings = []
+
+    def error(self, msg):
+        self.errors.append(msg)
+
+    def warn(self, msg):
+        self.warnings.append(msg)
+
+    @property
+    def ok(self):
+        return len(self.errors) == 0
+
+
+def collect_md_files(patterns):
+    """Collect .md files matching glob patterns relative to REPO_ROOT."""
+    files = set()
+    for pattern in patterns:
+        for path in REPO_ROOT.glob(pattern):
+            if path.is_file():
+                files.add(path.relative_to(REPO_ROOT))
+    return sorted(files)
+
+
+# ---------------------------------------------------------------------------
+# Checks
+# ---------------------------------------------------------------------------
+
+def check_required_files(result):
+    for rel_path in REQUIRED_FILES:
+        full_path = REPO_ROOT / rel_path
+        if not full_path.exists():
+            result.error(f"Missing required file: {rel_path}")
+
+
+def check_required_dirs(result):
+    for rel_path in REQUIRED_DIRS:
+        full_path = REPO_ROOT / rel_path
+        if not full_path.is_dir():
+            result.error(f"Missing required directory: {rel_path}")
+
+
+def check_metadata(result, warn_only_stale=False):
+    md_files = collect_md_files(METADATA_REQUIRED_GLOBS)
+    now = datetime.now()
+    staleness_threshold = now - timedelta(days=STALENESS_DAYS)
+
+    for rel_path in md_files:
+        str_path = str(rel_path)
+
+        if str_path in METADATA_EXEMPT:
+            continue
+
+        full_path = REPO_ROOT / rel_path
+        try:
+            content = full_path.read_text(encoding="utf-8")
+        except Exception as e:
+            result.error(f"Cannot read {rel_path}: {e}")
+            continue
+
+        match = LAST_REVIEWED_RE.search(content)
+        if not match:
+            result.error(f"{rel_path}: missing 'Last reviewed: YYYY-MM-DD' header")
+        else:
+            try:
+                reviewed_date = datetime.strptime(match.group(1), "%Y-%m-%d")
+                if reviewed_date < staleness_threshold:
+                    msg = (
+                        f"{rel_path}: stale doc — last reviewed {match.group(1)} "
+                        f"(>{STALENESS_DAYS} days ago)"
+                    )
+                    if warn_only_stale:
+                        result.warn(msg)
+                    else:
+                        result.error(msg)
+            except ValueError:
+                result.error(
+                    f"{rel_path}: invalid date format in 'Last reviewed:': "
+                    f"{match.group(1)}"
+                )
+
+        if not OWNER_RE.search(content):
+            result.error(f"{rel_path}: missing 'Owner:' header")
+
+
+def check_cross_links(result):
+    md_files = collect_md_files(["docs/**/*.md", "AGENTS.md", "ARCHITECTURE.md"])
+
+    for rel_path in md_files:
+        full_path = REPO_ROOT / rel_path
+        try:
+            content = full_path.read_text(encoding="utf-8")
+        except Exception:
+            continue
+
+        parent_dir = full_path.parent
+
+        for match in MD_LINK_RE.finditer(content):
+            link_text = match.group(1)
+            link_target = match.group(2)
+
+            if link_target.startswith(("http://", "https://", "#", "mailto:")):
+                continue
+
+            link_path = link_target.split("#")[0]
+            if not link_path:
+                continue
+
+            resolved = (parent_dir / link_path).resolve()
+
+            if not resolved.exists():
+                try:
+                    display = resolved.relative_to(REPO_ROOT.resolve())
+                except ValueError:
+                    display = resolved
+                result.error(
+                    f"{rel_path}: broken link [{link_text}]({link_target}) "
+                    f"-> {display}"
+                )
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+def main():
+    warn_only_stale = "--warn" in sys.argv
+
+    result = LintResult()
+
+    print("=== Documentation Lint ===\n")
+
+    print("Checking required files...")
+    check_required_files(result)
+
+    print("Checking required directories...")
+    check_required_dirs(result)
+
+    print("Checking metadata (Last reviewed / Owner)...")
+    check_metadata(result, warn_only_stale=warn_only_stale)
+
+    print("Checking cross-links...")
+    check_cross_links(result)
+
+    print()
+
+    for warning in result.warnings:
+        print(f"  WARNING: {warning}")
+
+    for error in result.errors:
+        print(f"  ERROR: {error}")
+
+    if result.warnings:
+        print(f"\n{len(result.warnings)} warning(s)")
+
+    if result.ok:
+        print("\nAll documentation checks passed.")
+        return 0
+    else:
+        print(f"\n{len(result.errors)} error(s) found.")
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

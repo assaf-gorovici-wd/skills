@@ -1,0 +1,39 @@
+Category,Sub-category,Where / Source,Required
+NOTE,Reverse Fetch is a sub-tab,"No own ui_conf/applications or ui_conf/profile YAML. Enabled by adding a `_with_reverse_fetch` tab to a host profile (spotlight / talent_search / pipeline_leads / interactive_fetch / contingent_interactive_fetch). For Reverse Fetch, write 'N/A — sub-tab variant' in the Where/Source cell of: Columns, Filters, Sorting, Profile.Description sections, Profile.Insights, Profile.History tab, Profile.Attachments tab, Embedded.",N/A
+Things you must have,Data stores,"Mongo: <entity> collection; ES: <entity> index; S3: resumes bucket",Required
+Things you must have,Per-account YAML configs,"ui_conf/applications/<variant>.yml; ui_conf/profile/<variant>.yml (Reverse Fetch: host profile YAML(s) with `_with_reverse_fetch` tab instead)",Required
+Things you must have,External services (runtime),"Brain (or equivalent producer); ASS; DAS; App API; GeoNames; HS-DAS",Required
+Things you must have,Insights catalog,HSConfiguration/insights/*.yml + builders in gimme/hs_gimme/insights/insights_builders/,Required
+Things you must have,Dismiss reasons catalog,HSConfiguration/dismiss_reasons/*.yml,Required
+Optional additions,Outreach channels,"Email Service; Paradox; Randstad; RPA worker",Optional
+Optional additions,Email templates,HSConfiguration or per-account templates,Optional
+Pipeline engine config,Variant tuning,all_environments/config.yml > past_candidates.logical_settings.<variant>,Required
+Pipeline engine config,Fetch lifecycle,all_environments/config.yml > past_candidates (run_on_open/post/approve/internal_post),Required
+Feature Flags,Variant FF (shipped default),all_environments/config.yml > feature_flags.<variant>,Required
+Feature Flags,Variant FF (per-account override),per-account config.yml or feature_flags.yml,As needed
+Feature Flags,Code definitions,gimme/hs_gimme/constants/feature.py,Required
+Feature Flags,Outreach FFs (per channel),"EMAIL_SERVICE_OUTREACH / PARADOX_INTEGRATION / RANDSTAD_INTEGRATION / RPA_FETCH_OUTREACH",Optional
+Columns,Default,all_environments/ui_conf/applications/<variant>.yml > columns,Required
+Columns,Self-service pool,same file > self_service_columns_pool,Optional
+Columns,Sort,same file > default_sort_field,Required
+Columns,Export fields,same file > export_fields,Optional
+Filters,Default,all_environments/ui_conf/applications/<variant>.yml > filters,Required
+Filters,Self-service pool,same file > self_service_filters_pool,Optional
+Actions,Main,ui_conf/profile/<variant>.yml > main_actions,Required
+Actions,Menu,ui_conf/profile/<variant>.yml > menu_actions,Optional
+Actions,Bulk,all_environments/ui_conf/applications/<variant>.yml > bulk_actions,Required
+Actions,Outreach (per channel),main_actions + channel-specific mutations in screenit/screenit/gql/schema/mutations/,Optional
+Profile,Tabs strip,ui_conf/profile/<variant>.yml > tabs_block.tabs,Required
+Profile,Description sections,ui_conf/profile/<variant>.yml > profile_card_sections,Required
+Profile,Insights left-rail,ui_conf/profile/<variant>.yml > insights + self_service_insights_pool,Required
+Profile,History tab,application + req Mongo joins; hs_screenit/services/candidate_history/application_history.py,Required if shipping History
+Profile,Attachments tab,<entity>.attachments + S3 via screenit/services/resume_url_service.py,Required
+Insights,Definitions + titles,HSConfiguration/insights/*.yml,Required
+Dismiss reasons,Reasons list,ui_conf/profile/<variant>.yml > dismiss_reasons (fallback HSConfiguration/dismiss_reasons/*.yml),Required
+Sorting,Default sort field,ui_conf/applications/<variant>.yml > default_sort_field,Required
+Permissions,RBAC,domain_model permissions + role mappings + field-level security,Required
+BI / Data log,Postgres mirror,recommended_talent PG table,Optional (only if BI consumes)
+Cache,Redis,ASS Redis cache for ui_conf + config.yml resolutions,Automatic
+Embedded,Config files,ui_conf/applications/embedded_<variant>.yml + ui_conf/profile/embedded_<variant>.yml,Embedded-only
+Embedded,Action-set delta,fewer main_actions; bulk_actions trimmed,Embedded-only
+Embedded,FF,EMBEDDED_<variant>_FETCH + variant FF both ON,Embedded-only

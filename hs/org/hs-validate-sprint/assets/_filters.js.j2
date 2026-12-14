@@ -1,0 +1,362 @@
+<script type="application/json" id="filter-options-data">{{ filter_options_json|safe }}</script>
+<script>
+(function(){
+  var ALL = '__all__', CURRENT = '__current__';
+  var data = JSON.parse(document.getElementById('filter-options-data').textContent);
+
+  var groupSel    = document.getElementById('group-filter');
+  var teamSel     = document.getElementById('team-filter');
+  var sprintSel   = document.getElementById('sprint-filter');
+  var assigneeSel = document.getElementById('assignee-filter');
+  if (!groupSel || !teamSel || !sprintSel || !assigneeSel) return;
+
+  var toolbar   = document.querySelector('.toolbar');
+  var chips     = document.querySelectorAll('button.kpi-filter[data-bucket]');
+  var clears    = document.querySelectorAll('button.clear-filter');
+  var resetBtn  = document.querySelector('button.reset-all');
+  var statusEl  = document.getElementById('filter-status');
+  var bucketHint = document.getElementById('bucket-and-hint');
+  var rows      = document.querySelectorAll('tr[data-team-id]');
+  var emptyCard = document.getElementById('empty-state');
+
+  var capSection    = document.getElementById('capacity-section');
+  var capList       = document.getElementById('capacity-list');
+  var capEmpty      = document.getElementById('capacity-empty');
+  var capBadge      = document.getElementById('capacity-badge');
+  var capAlert      = document.getElementById('capacity-alert');
+  var capAlertCount = document.getElementById('capacity-alert-count');
+  var capAlertUnit  = document.getElementById('capacity-alert-unit');
+  var capRows       = capList ? capList.querySelectorAll('.capacity-row') : [];
+
+  var teamGroups = data.team_groups || {};
+  var KNOWN_BUCKETS = new Set(Array.from(chips).map(function(c){ return c.dataset.bucket; }));
+
+  var ROW_FILTERS = [
+    { key: 'no_assignee', hashKey: 'noassignee', attr: 'noAssignee', selector: 'no-assignee' },
+    { key: 'no_estimate', hashKey: 'noestimate', attr: 'noEstimate', selector: 'no-estimate' }
+  ];
+  ROW_FILTERS.forEach(function(f){
+    f.chip = document.querySelector('button.kpi-filter[data-row-filter="' + f.selector + '"]');
+    f.active = false;
+  });
+
+  var activeBuckets = new Set();
+
+  function syncToolbarH(){
+    if (toolbar) document.documentElement.style.setProperty('--toolbar-h', toolbar.offsetHeight + 'px');
+  }
+  syncToolbarH();
+  window.addEventListener('resize', syncToolbarH);
+
+  function safeDecode(s){
+    try { return decodeURIComponent(s || ''); } catch (e) { return ''; }
+  }
+  function hasOption(sel, value){
+    return [].some.call(sel.options, function(o){ return o.value === value; });
+  }
+  function fallbackValue(sel, preferred){
+    if (hasOption(sel, preferred)) return preferred;
+    return sel.options.length ? sel.options[0].value : preferred;
+  }
+  function setRowFilter(f, v){
+    f.active = !!v;
+    if (f.chip) f.chip.setAttribute('aria-pressed', String(f.active));
+  }
+  function anyRowFilterActive(){
+    return ROW_FILTERS.some(function(f){ return f.active; });
+  }
+  function activeFilterCount(){
+    var n = activeBuckets.size;
+    ROW_FILTERS.forEach(function(f){ if (f.active) n++; });
+    return n;
+  }
+  function fillSelect(sel, opts){
+    sel.innerHTML = '';
+    opts.forEach(function(o){
+      var el = document.createElement('option');
+      el.value = o.value;
+      el.textContent = o.label;
+      sel.appendChild(el);
+    });
+  }
+  function defaultSprintFor(t){
+    return data.current_sprint_by_team[t] || CURRENT;
+  }
+  function repopulateTeams(g){
+    fillSelect(teamSel, data.teams_by_group[g] || data.teams_by_group[ALL]);
+  }
+  function repopulateSprints(t){
+    fillSelect(sprintSel, data.sprints_by_team[t] || data.sprints_by_team[ALL]);
+    sprintSel.value = defaultSprintFor(t);
+  }
+  var ASSIGNEE_LABELS = (function(){
+    var map = {};
+    var groups = data.assignees_by_team || {};
+    Object.keys(groups).forEach(function(team){
+      (groups[team] || []).forEach(function(opt){
+        if (opt.value !== ALL) map[opt.value] = opt.label;
+      });
+    });
+    return map;
+  })();
+  function buildAssigneeOptionsForScope(g, t, s){
+    var seen = {};
+    rows.forEach(function(tr){
+      if (!rowInScope(tr, g, t, s)) return;
+      var k = tr.dataset.assigneeKey;
+      if (k) seen[k] = true;
+    });
+    var keys = Object.keys(seen).sort(function(a, b){
+      var la = (ASSIGNEE_LABELS[a] || a).toLowerCase();
+      var lb = (ASSIGNEE_LABELS[b] || b).toLowerCase();
+      if (la < lb) return -1;
+      if (la > lb) return 1;
+      return 0;
+    });
+    var opts = [{ value: ALL, label: 'All assignees' }];
+    keys.forEach(function(k){
+      opts.push({ value: k, label: ASSIGNEE_LABELS[k] || k });
+    });
+    return opts;
+  }
+  function refreshAssigneeOptions(g, t, s, desired){
+    var prev = desired != null ? desired : assigneeSel.value;
+    fillSelect(assigneeSel, buildAssigneeOptionsForScope(g, t, s));
+    assigneeSel.value = hasOption(assigneeSel, prev) ? prev : ALL;
+  }
+  function resetGroupAndTeam(group){
+    groupSel.value = group;
+    repopulateTeams(group);
+    teamSel.value = fallbackValue(teamSel, ALL);
+    repopulateSprints(teamSel.value);
+  }
+  function isAtDefault(sel){
+    if (sel === sprintSel) return sel.value === defaultSprintFor(teamSel.value);
+    if (sel === groupSel) return data.lock_group || sel.value === data.default_group;
+    if (sel === teamSel) return data.lock_team || sel.value === ALL;
+    if (sel === assigneeSel) return sel.value === ALL;
+    return sel.value === ALL;
+  }
+  function isEmptyState(){
+    return data.default_group === ALL && groupSel.value === ALL && teamSel.value === ALL;
+  }
+  function toggleClears(){
+    var empty = isEmptyState();
+    clears.forEach(function(b){
+      var sel = {
+        group: groupSel, team: teamSel, sprint: sprintSel, assignee: assigneeSel
+      }[b.dataset.target];
+      b.hidden = empty || isAtDefault(sel);
+    });
+    if (!resetBtn) return;
+    resetBtn.hidden = empty || (
+      isAtDefault(groupSel) && isAtDefault(teamSel) && isAtDefault(sprintSel)
+      && isAtDefault(assigneeSel)
+      && activeBuckets.size === 0 && !anyRowFilterActive()
+    );
+  }
+  function rowBuckets(tr){
+    return (tr.dataset.bucket || 'orphan').split(',');
+  }
+  function bucketMatch(buckets){
+    if (activeBuckets.size === 0) return true;
+    var ok = true;
+    activeBuckets.forEach(function(b){ if (buckets.indexOf(b) < 0) ok = false; });
+    return ok;
+  }
+  function rowFilterMatch(tr){
+    for (var i = 0; i < ROW_FILTERS.length; i++) {
+      var f = ROW_FILTERS[i];
+      if (f.active && tr.dataset[f.attr] !== '1') return false;
+    }
+    return true;
+  }
+  function rowInScope(el, g, t, s){
+    if (g !== ALL && el.dataset.group !== g) return false;
+    if (t !== ALL && el.dataset.teamId !== t) return false;
+    if (s === ALL) return true;
+    if (s === CURRENT) return el.dataset.sprintCurrent === '1';
+    return el.dataset.sprintId === s;
+  }
+  function assigneeMatch(el, a){
+    if (a === ALL) return true;
+    return el.dataset.assigneeKey === a;
+  }
+  function newCounts(){
+    var c = { total: 0 };
+    KNOWN_BUCKETS.forEach(function(b){ c[b] = 0; });
+    ROW_FILTERS.forEach(function(f){ c[f.key] = 0; });
+    return c;
+  }
+  function updateStatus(visible, total){
+    if (!statusEl) return;
+    var noun = total === 1 ? 'ticket' : 'tickets';
+    statusEl.textContent = visible === total
+      ? total + ' ' + noun
+      : 'Showing ' + visible + ' of ' + total + ' ' + noun;
+    var filtered = activeBuckets.size > 0 || anyRowFilterActive() || visible !== total;
+    statusEl.setAttribute('data-filtered', filtered ? '1' : '0');
+    if (bucketHint) bucketHint.hidden = !(visible === 0 && activeFilterCount() >= 2);
+  }
+  function tallyRow(tr, g, t, s, a, c){
+    var inScope = rowInScope(tr, g, t, s) && assigneeMatch(tr, a);
+    var buckets = rowBuckets(tr);
+    if (inScope) {
+      c.total++;
+      buckets.forEach(function(b){ if (KNOWN_BUCKETS.has(b)) c[b]++; });
+      ROW_FILTERS.forEach(function(f){ if (tr.dataset[f.attr] === '1') c[f.key]++; });
+    }
+    var show = inScope && bucketMatch(buckets) && rowFilterMatch(tr);
+    tr.style.display = show ? '' : 'none';
+    return show;
+  }
+  function tallyCounts(g, t, s, a){
+    var c = newCounts(), visible = 0;
+    rows.forEach(function(tr){ if (tallyRow(tr, g, t, s, a, c)) visible++; });
+    return { c: c, visible: visible };
+  }
+  function paintKpis(c){
+    document.querySelectorAll('[data-kpi]').forEach(function(el){
+      el.textContent = c[el.dataset.kpi] != null ? c[el.dataset.kpi] : '0';
+    });
+  }
+  function paintBucketChips(){
+    chips.forEach(function(ch){
+      ch.setAttribute('aria-pressed', String(activeBuckets.has(ch.dataset.bucket)));
+    });
+  }
+  function applyFilters(opts){
+    var g = groupSel.value, t = teamSel.value, s = sprintSel.value;
+    refreshAssigneeOptions(g, t, s, opts && opts.desiredAssignee);
+    var a = assigneeSel.value;
+    var r = tallyCounts(g, t, s, a);
+    paintKpis(r.c);
+    paintBucketChips();
+    updateStatus(r.visible, r.c.total);
+    applyCapacityScope(g, t, s, a);
+    applyEmptyState();
+    toggleClears();
+    updateHash();
+  }
+  function applyCapacityScope(g, t, s, a){
+    if (!capSection) return;
+    var shown = 0;
+    capRows.forEach(function(el){
+      var inScope = rowInScope(el, g, t, s) && assigneeMatch(el, a);
+      el.hidden = !inScope;
+      if (inScope) shown++;
+    });
+    capSection.hidden = capRows.length === 0;
+    if (capBadge) { capBadge.textContent = shown; capBadge.dataset.count = shown; }
+    if (capEmpty) capEmpty.hidden = shown > 0;
+    if (capList)  capList.hidden  = shown === 0;
+    if (capAlert) capAlert.hidden = shown === 0;
+    if (capAlertCount) capAlertCount.textContent = shown;
+    if (capAlertUnit) capAlertUnit.textContent = shown === 1 ? 'person' : 'people';
+  }
+  function applyEmptyState(){
+    var empty = isEmptyState();
+    document.body.dataset.empty = empty ? '1' : '0';
+    if (emptyCard) emptyCard.hidden = !empty;
+  }
+  function maybeAutoPromoteGroup(){
+    if (groupSel.value !== ALL || teamSel.value === ALL) return;
+    var grp = teamGroups[teamSel.value];
+    if (!grp || data.groups.indexOf(grp) < 0) return;
+    var prev = teamSel.value;
+    groupSel.value = grp;
+    repopulateTeams(grp);
+    teamSel.value = prev;
+  }
+  function updateHash(){
+    var p = [];
+    if (groupSel.value !== ALL) p.push('group=' + encodeURIComponent(groupSel.value));
+    if (teamSel.value !== ALL) p.push('team=' + encodeURIComponent(teamSel.value));
+    if (sprintSel.value !== defaultSprintFor(teamSel.value)) p.push('sprint=' + encodeURIComponent(sprintSel.value));
+    if (assigneeSel.value !== ALL) p.push('assignee=' + encodeURIComponent(assigneeSel.value));
+    if (activeBuckets.size) p.push('bucket=' + encodeURIComponent(Array.from(activeBuckets).sort().join(',')));
+    ROW_FILTERS.forEach(function(f){ if (f.active) p.push(f.hashKey + '=1'); });
+    var next = p.length ? '#' + p.join('&') : '';
+    if ((location.hash || '') !== next) history.replaceState(null, '', location.pathname + location.search + next);
+  }
+  function parseHash(){
+    var p = {};
+    (location.hash || '').replace(/^#/, '').split('&').forEach(function(seg){
+      var kv = seg.split('=');
+      if (kv[0]) p[kv[0]] = safeDecode(kv[1]);
+    });
+    return p;
+  }
+  function readHash(){
+    var params = parseHash();
+    var group = params.group && data.groups.indexOf(params.group) >= 0 ? params.group : data.default_group;
+    groupSel.value = group;
+    repopulateTeams(group);
+    teamSel.value = params.team && hasOption(teamSel, params.team) ? params.team : fallbackValue(teamSel, ALL);
+    maybeAutoPromoteGroup();
+    repopulateSprints(teamSel.value);
+    if (params.sprint && hasOption(sprintSel, params.sprint)) sprintSel.value = params.sprint;
+    activeBuckets = new Set((params.bucket || '').split(',').filter(function(b){ return KNOWN_BUCKETS.has(b); }));
+    ROW_FILTERS.forEach(function(f){ setRowFilter(f, params[f.hashKey] === '1'); });
+    applyFilters({ desiredAssignee: params.assignee });
+  }
+  groupSel.addEventListener('change', function(){
+    resetGroupAndTeam(groupSel.value);
+    applyFilters();
+  });
+  teamSel.addEventListener('change', function(){
+    maybeAutoPromoteGroup();
+    repopulateSprints(teamSel.value);
+    applyFilters();
+  });
+  sprintSel.addEventListener('change', applyFilters);
+  assigneeSel.addEventListener('change', applyFilters);
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      var b = ch.dataset.bucket;
+      if (activeBuckets.has(b)) activeBuckets.delete(b); else activeBuckets.add(b);
+      applyFilters();
+    });
+  });
+  ROW_FILTERS.forEach(function(f){
+    if (!f.chip) return;
+    f.chip.addEventListener('click', function(){
+      setRowFilter(f, !f.active);
+      applyFilters();
+    });
+  });
+  clears.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.dataset.target;
+      if (t === 'group') resetGroupAndTeam(data.default_group);
+      else if (t === 'team') {
+        teamSel.value = fallbackValue(teamSel, ALL);
+        repopulateSprints(teamSel.value);
+      }
+      else if (t === 'sprint') sprintSel.value = defaultSprintFor(teamSel.value);
+      else if (t === 'assignee') assigneeSel.value = ALL;
+      applyFilters();
+    });
+  });
+  if (resetBtn) resetBtn.addEventListener('click', function(){
+    resetGroupAndTeam(data.default_group);
+    assigneeSel.value = ALL;
+    activeBuckets.clear();
+    ROW_FILTERS.forEach(function(f){ setRowFilter(f, false); });
+    applyFilters();
+  });
+  window.addEventListener('hashchange', readHash);
+  document.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.length < 2) return;
+    var el = document.getElementById(href.slice(1));
+    if (!el) return;
+    ev.preventDefault();
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
+    if (typeof el.focus === 'function') { try { el.focus({ preventScroll: true }); } catch (e) {} }
+  });
+  readHash();
+})();
+</script>

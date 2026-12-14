@@ -1,0 +1,18 @@
+HiredScore Project Scope Table
+
+ HiredScore Modules                           AIRC
+ Customer ATS                                 Workday
+ Customer CRM                                 Workday
+ Customer HCM                                 Workday
+ Location of Customer ATS                     United States
+ HiredScore Instances                         Staging and Production Instances
+ Country(ies)                                 United States
+ HiredScore Data Center Location              United States
+(1) The data contained within the RS Data Sources is not considered Covered Data.
+
+HiredScore Modules Project Scope Table
+
+Module                          In Scope
+ATS Integration                 Yes
+HCM Integration                 Yes
+Workday Prospects               Yes

@@ -1,0 +1,21 @@
+tackrbot_version: '3.1'
+title: <replace me for the title> Threat Model
+diagrams:
+  - 'https://miro.com/app/board/uXjVJY6ojkk=/?share_link_id=995858023183'
+risks:
+  - id: <Agent Developer observe PII in production environment>
+    risk_description: <The Developers can go inside and observe data streaming to and from the Agent>
+    STRIDE: Information Disclosure
+    mechanism: <Log in the LangSmith and Get Data>
+    impact: Abuse Case
+    is_live_risk: 'Yes'
+    risk_rating: '||Assets Affected||Nature of Impact||Users Impacted||Exploitability||Attacker Motivation||Mitigation in Place||Impact||Likelihood||Final Score||Ranking|||1|1|1|1|1|1|3|3|4|Negligible|'
+    risk_treatment: Mitigate
+mitigations:
+  - id: <Enforce Access Authorization via SSO>
+    mitigation_description: <The user goes through authenticating via Okta for SSO>
+    related_risks:
+      - <Agent Developer observe PII in production environment>
+    criticality: GA_Mandatory
+    validator_determination: Pending
+    validator_role: Security Champion

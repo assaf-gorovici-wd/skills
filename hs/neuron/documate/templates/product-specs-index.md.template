@@ -1,0 +1,24 @@
+# Product Specs Index
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+## Specifications
+
+| Document | Status | Description |
+|----------|--------|-------------|
+
+<!-- GENERATE: Add rows for any product specs created for this repo.
+If no product specs yet, leave the table empty — the index still needs to exist. -->
+
+## How to Add a Product Spec
+
+1. Create a new `.md` file in this directory.
+2. Include `> Last reviewed: YYYY-MM-DD` and `> Owner: <team>` headers.
+3. Cover:
+   - **Caller need** — who calls this and why?
+   - **Inputs / Outputs** — request and response contracts
+   - **Edge cases** — error conditions, missing data, fallbacks
+   - **Acceptance criteria** — how to verify correctness
+4. Add an entry to the table above.
+5. Run `python scripts/lint_docs.py` to validate links and metadata.

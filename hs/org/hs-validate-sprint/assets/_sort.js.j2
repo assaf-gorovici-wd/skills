@@ -1,0 +1,55 @@
+<script>
+(function(){
+  var ths = document.querySelectorAll('th[data-sort-key]');
+  var tbody = document.querySelector('table tbody');
+  if (!ths.length || !tbody) return;
+  var rows = [].slice.call(tbody.querySelectorAll('tr[data-team-id]'));
+  var keys = Object.create(null), sorted = Object.create(null);
+  var DIR_CYCLE = { '0': 1, '1': -1, '-1': 0 };
+  var state = { key: null, dir: 0 };
+  function getKeys(k) {
+    if (keys[k]) return keys[k];
+    var a = 'sort' + k.charAt(0).toUpperCase() + k.slice(1), arr = new Array(rows.length);
+    for (var i = 0; i < rows.length; i++) arr[i] = rows[i].dataset[a] || '';
+    return (keys[k] = arr);
+  }
+  function getSorted(k) {
+    if (sorted[k]) return sorted[k];
+    var v = getKeys(k), n = rows.length, idx = new Array(n);
+    for (var i = 0; i < n; i++) idx[i] = i;
+    idx.sort(function(a, b){ var x = v[a], y = v[b]; return x < y ? -1 : x > y ? 1 : a - b; });
+    return (sorted[k] = idx.map(function(i){ return rows[i]; }));
+  }
+  function ordered() {
+    if (state.dir === 0) return rows;
+    var a = getSorted(state.key);
+    return state.dir === 1 ? a : a.slice().reverse();
+  }
+  function commit(ord) {
+    var parent = tbody.parentNode, next = tbody.nextSibling;
+    parent.removeChild(tbody);
+    for (var i = 0, n = ord.length; i < n; i++) tbody.appendChild(ord[i]);
+    next ? parent.insertBefore(tbody, next) : parent.appendChild(tbody);
+  }
+  function applySort(k) {
+    if (state.key === k) state.dir = DIR_CYCLE[state.dir];
+    else { state.key = k; state.dir = 1; }
+    if (state.dir === 0) state.key = null;
+    ths.forEach(function(th){
+      var active = th.dataset.sortKey === state.key && state.dir !== 0;
+      th.setAttribute('aria-sort', active ? (state.dir === 1 ? 'ascending' : 'descending') : 'none');
+    });
+    document.body.classList.add('sorting');
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        commit(ordered());
+        document.body.classList.remove('sorting');
+      });
+    });
+  }
+  ths.forEach(function(th){
+    th.addEventListener('click', function(){ applySort(th.dataset.sortKey); });
+    th.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); applySort(th.dataset.sortKey); } });
+  });
+})();
+</script>

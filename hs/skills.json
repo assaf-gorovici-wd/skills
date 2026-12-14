@@ -1,0 +1,2731 @@
+{
+  "skills": [
+    {
+      "name": "tic-audit",
+      "scope": "ps-tic",
+      "description": "All-in-one TIC config tool for Technical Integration Consultants. Supports two modes \u2014 (1) Full audit: compares a client's HSAccountSettings against contracted scope (PDF) and the TIC Playbook to surface missing config, anomalies, outdated blocks, and self-service gaps; (2) Focused diagnostic: interactively diagnoses a specific SSO/SAML, OAuth/API, or RaaS failure. Use for pre-go-live reviews, onboarding checks, or troubleshooting a specific integration error.",
+      "keywords": [
+        "tic audit",
+        "tic validator",
+        "scope audit",
+        "config audit",
+        "config check",
+        "contract vs config",
+        "missing scope",
+        "config anomaly",
+        "go-live check",
+        "outdated config",
+        "self-service check",
+        "onboarding audit",
+        "hsaccount settings",
+        "sso check",
+        "saml check",
+        "oauth config",
+        "config.yml validation",
+        "raas validation",
+        "sso troubleshoot",
+        "auth failure",
+        "config discrepancy",
+        "onboarding validation"
+      ],
+      "category": "workday",
+      "path": "skills/ps-tic/tic-audit",
+      "creator": "toby.azoulay",
+      "sme": []
+    },
+    {
+      "name": "hs-troubleshoot-hmta",
+      "scope": "solaris",
+      "description": "Answer HMTA product questions using Confluence knowledge base via MCP. Searches the HMTA Troubleshooting & Knowledge Base and the HMTA End-to-End Support Guide for answers. If no answer is found, directs the user to the Solaris team on Slack. Use when anyone asks a question about HMTA \u2014 features, errors, troubleshooting, hiring manager or collaborator flows, candidate status, or anything related to the HMTA product.",
+      "keywords": [
+        "hmta",
+        "hm-ta",
+        "ms-teams",
+        "troubleshooting",
+        "knowledge base",
+        "collaborator"
+      ],
+      "category": "troubleshooting",
+      "path": "skills/solaris/hs-troubleshoot-hmta",
+      "creator": "shai.kandleker",
+      "sme": []
+    },
+    {
+      "name": "hs-issg-validate",
+      "scope": "ps-tic",
+      "description": "Validate a client's Workday ISSG security export against the HiredScore template. Detects missing domain/business process entries and entries with wrong or missing operations. Use when asked to validate a Workday ISSG export, check client security permissions, or compare a client's ISSG file against the HiredScore template.",
+      "keywords": [
+        "issg",
+        "validate issg",
+        "workday security export",
+        "issg permissions",
+        "domain security policy",
+        "business process permissions",
+        "hiredscore template",
+        "client security export",
+        "missing permissions",
+        "issg comparison"
+      ],
+      "category": "workday",
+      "path": "skills/ps-tic/hs-issg-validate",
+      "creator": "osnat.orchan",
+      "sme": []
+    },
+    {
+      "name": "hs-onboard-new-service",
+      "scope": "default",
+      "description": "End-to-end guide for taking a new HiredScore service to production -- GitHub repo, AL2023 base image from Artifactory, ECR and webhook Argo workflows, the cicd build plus CD PR (metadata-multi.yaml and cd/), Workday Artifactory (Throg) repo onboarding, gitops ApplicationSet deployment, and a threat model -- plus a conditional Workday/Alpaca track covering the Alpaca Jira tickets (SPPR + CERT), the keystore terragrunt PR (applied by platform-cloud), the hs-service-metadata DynamoDB item, the alpaca-publisher instance PR, the Authorized Services allowlist, Dovah sidecar wiring, and CLM onboarding (PagerDuty + Backstage handled by platform-cloud). Use when a developer asks how to bring a new service to production, onboard a new microservice end to end, set up CI/CD and deployment for a new repo, or integrate a new service with Workday via Alpaca. Delegates to gitops-new-service-onboarding, alpaca-keystore-create, alpaca-publisher-register, dovah-sidecar, and hs-create-threat-model.",
+      "keywords": [
+        "new service",
+        "service onboarding",
+        "service to production",
+        "production readiness",
+        "ci/cd onboarding",
+        "gitops onboarding",
+        "alpaca onboarding",
+        "workday integration"
+      ],
+      "category": "deployment",
+      "path": "skills/default/hs-onboard-new-service",
+      "creator": "leonid.podolinskiy",
+      "sme": []
+    },
+    {
+      "name": "gitops-new-service-onboarding",
+      "scope": "platform-cloud",
+      "description": "Scaffold a brand-new service in the HiredScore gitops repo using ApplicationSet-from-day-1. Supports four variants -- regular (hsbackoffice), stateless-only cluster role (hs-event-mediator-gos), Blue-Green / BG (smith), and BG + Dovah sidecar (enrichment-service). Use when a developer wants to add a new service or repo to gitops, onboard a new microservice, create a fresh helm/, argo-application-set.yaml, and per-env values, ask \"how do I add my service to gitops?\", or set up a greenfield service deployment. Not for migrating existing per-cell services -- for that, use the `gitops-appset-migration` skill instead. Covers Dovah sidecar *wiring* only (Stage 3); if the service has never been provisioned/registered with Workday Alpaca, use `alpaca-dovah-onboarding` first for Stages 1-2.",
+      "keywords": [
+        "gitops",
+        "new service",
+        "onboarding",
+        "application-set",
+        "appset",
+        "helm",
+        "argocd",
+        "greenfield",
+        "stateless",
+        "blue-green",
+        "dovah"
+      ],
+      "category": "gitops",
+      "path": "skills/platform-cloud/gitops-new-service-onboarding",
+      "creator": "victor.swed",
+      "sme": []
+    },
+    {
+      "name": "integration-activate-workers",
+      "scope": "integration",
+      "description": "Start local Celery workers (hs_export, squid, hs_workflows) for the integration repo with correct environment variables and prerequisites. Use when the user wants to run integration workers locally, activate celery workers, test the export-adapt-workflow pipeline end-to-end, or debug integration tasks.",
+      "keywords": [
+        "celery workers",
+        "integration workers",
+        "hs_export",
+        "squid",
+        "hs_workflows",
+        "local workers",
+        "activate workers",
+        "start workers"
+      ],
+      "category": "development",
+      "path": "skills/integration/integration-activate-workers",
+      "creator": "yotam.manne",
+      "sme": []
+    },
+    {
+      "name": "integration-send-task",
+      "scope": "integration",
+      "description": "Send Celery tasks to integration workers (hs_export, squid) by editing and running agent scripts in the integration repo. Supports exporting entities by ID, by type, by date range, and triggering squid readaptation. Use when the user wants to export a req, application, or candidate, trigger an adaptation, send a task to the workers, or re-adapt entities.",
+      "keywords": [
+        "export entity",
+        "send task",
+        "celery task",
+        "hs_export",
+        "squid",
+        "adapt entities",
+        "readapt",
+        "export req",
+        "export application"
+      ],
+      "category": "development",
+      "path": "skills/integration/integration-send-task",
+      "creator": "yotam.manne",
+      "sme": []
+    },
+    {
+      "name": "integration-internal-apis-access-test",
+      "scope": "integration",
+      "description": "Reproduce the egress-proxy-request-tester experiment that validates a HiredScore hs_export worker can reach a Workday internal API (REST, SOAP, WQL, or Graph API) through the egress proxy using internal Alpaca JWT auth, minted from the pod-local dovah sidecar. Covers both remote dispatch (send the task to a deployed worker in dev/preprod/production and read results from Groundcover by task id) and the local dev flow (run the hs_export worker on the egress-proxy-request-tester branch, port-forward the super2 dovah sidecar, dispatch locally, read the worker terminal). Use when the user wants to test internal Workday API access, test the egress-proxy-request-tester task, validate Alpaca auth for Workday APIs, or check egress connectivity from a pod without kubectl exec.",
+      "keywords": [
+        "internal workday api",
+        "egress-proxy-request-tester",
+        "internal api access test",
+        "alpaca workday api access",
+        "test workday api",
+        "alpaca auth for workday api"
+      ],
+      "category": "development",
+      "path": "skills/integration/integration-internal-apis-access-test",
+      "creator": "yotam.manne",
+      "sme": []
+    },
+    {
+      "name": "integration-investigate",
+      "scope": "integration",
+      "description": "Guides investigation of integration issues by issue type, starting with a mandatory issue-type pick. Supports Entity Sync Delay, Unhealthy Application (locate degraded pods/workloads in a namespace via Groundcover and route to the right follow-up), and Out of Memory / Resources (delegates to validate-account-resources). Use when investigating entity sync delays, a degraded / unhealthy application or pod in an integration namespace, or suspected OOM / resource pressure on integration workloads.",
+      "keywords": [
+        "entity sync delay",
+        "integration investigate",
+        "sync lag",
+        "delayed sync",
+        "integration incident",
+        "investigate sync",
+        "ats sync",
+        "oom",
+        "out of memory",
+        "oomkilled",
+        "resource pressure",
+        "memory limit",
+        "cpu throttling",
+        "groundcover backend",
+        "unhealthy application",
+        "application degraded",
+        "degraded pod",
+        "crashloopbackoff",
+        "imagepullbackoff",
+        "readiness failure",
+        "namespace investigation",
+        "pod restarts"
+      ],
+      "category": "development",
+      "path": "skills/integration/integration-investigate",
+      "creator": "ahmad.lobany",
+      "sme": []
+    },
+    {
+      "name": "integration-set-workday-api-version",
+      "scope": "integration",
+      "description": "Enable or revert the Workday SOAP API version (v44.1 or v33.0) for one or more HiredScore accounts by editing operations_with_specific_api_version_workday in HSAccountSettings integration_config. Handles per-account and env-wide config.yml, the per-call-site Get_Candidates form (default v44.1 / by_req_id v33.0), the pinned Get_Questionnaires v44.1, and version-keyed export_config.application.path_overrides. Use when the user wants to enable v44.1, roll out or roll back the Workday API version upgrade, pin an account to v33.0, or set the Workday API version for an account, environment, or integration type (ats/crm/hcm).",
+      "keywords": [
+        "workday api version",
+        "v44.1",
+        "v33.0",
+        "enable v44.1",
+        "revert to v33.0",
+        "operations_with_specific_api_version_workday",
+        "workday version upgrade",
+        "roll back workday version",
+        "get_candidates version"
+      ],
+      "category": "workday",
+      "path": "skills/integration/integration-set-workday-api-version",
+      "creator": "yotam.manne",
+      "sme": []
+    },
+    {
+      "name": "hs-bump-package",
+      "scope": "org",
+      "description": "Bumps a Python package dependency in a target service repo with diff review, dependency conflict detection, impact assessment, and migration plan. For PDM projects prefers `pdm add` to refresh the lock for a single bumped dep instead of a full `make lock`. Use when bumping gimme, config-resolver, or any internal package in a service, or when upgrading PDM/pyproject pins.",
+      "keywords": [
+        "python",
+        "dependency",
+        "gimme",
+        "config-resolver",
+        "upgrade",
+        "package",
+        "pdm",
+        "pdm.lock",
+        "inner"
+      ],
+      "category": "development",
+      "path": "skills/org/hs-bump-package",
+      "creator": "noam.benyechiel",
+      "sme": []
+    },
+    {
+      "name": "hs-create-claude-skill",
+      "scope": "org",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
+      "keywords": [
+        "skill",
+        "create skill",
+        "eval",
+        "benchmark",
+        "description",
+        "cursor"
+      ],
+      "category": "skills",
+      "path": "skills/org/hs-create-claude-skill",
+      "creator": "claude",
+      "sme": []
+    },
+    {
+      "name": "hs-reduce-tokens",
+      "scope": "org",
+      "description": "Terse communication style mode with structured intensity levels and safety guardrails. Use only when user explicitly invokes `/hs-reduce-tokens`.",
+      "keywords": [
+        "reduce tokens",
+        "optimise tokens",
+        "save tokens",
+        "less tokens",
+        "caveman",
+        "caveman mode",
+        "terse",
+        "brief",
+        "token-efficient"
+      ],
+      "category": "meta",
+      "path": "skills/org/hs-reduce-tokens",
+      "creator": "heelee.amitai",
+      "sme": []
+    },
+    {
+      "name": "hs-commit-changes",
+      "scope": "default",
+      "description": "Commit the changed files from the current task with a conventional commit message prefixed by the Jira ticket ID. Use when the user asks to commit changes for the current work. Never commit without explicit user permission.",
+      "keywords": [
+        "commit",
+        "git",
+        "jira",
+        "conventional commits"
+      ],
+      "category": "git",
+      "path": "skills/default/hs-commit-changes",
+      "creator": "shai.katzir",
+      "sme": []
+    },
+    {
+      "name": "hs-create-changelog",
+      "scope": "default",
+      "description": "Creates a changelog for a breaking package version bump with diff analysis, version recommendation, migration guide, and Slack announcement draft. Use when releasing a new major version of an internal package.",
+      "keywords": [
+        "changelog",
+        "release",
+        "major version",
+        "slack",
+        "migration"
+      ],
+      "category": "documentation",
+      "path": "skills/default/hs-create-changelog",
+      "creator": "noam.benyechiel",
+      "sme": []
+    },
+    {
+      "name": "hs-create-design-document",
+      "scope": "org",
+      "description": "Create technical design documents with consistent structure, gap analysis, tradeoff tables, and implementation plans. Use when the user asks to write a design document, technical design, architecture design, solution design, or design doc for a feature or system change.",
+      "keywords": [
+        "architecture",
+        "design doc",
+        "gap analysis",
+        "implementation plan",
+        "solution design",
+        "technical design",
+        "tradeoffs"
+      ],
+      "category": "documentation",
+      "path": "skills/org/hs-create-design-document",
+      "creator": "noa.zemach",
+      "sme": []
+    },
+    {
+      "name": "hs-create-skill",
+      "scope": "default",
+      "description": "Create and improve skills for Cursor with HiredScore standards. Use when the user wants to create a skill, author a new skill, improve an existing skill, or asks about skill structure \u2014 for new skills, first check whether a similar skill already exists and suggest alternatives (expand, merge, differentiate, delegate, or proceed as new); confirm private vs shared; shared skills use skills/skills.json; private skills use skills/private/<name>/ and optional skills/private/skills.json (local index); then scope and category for shared skills before authoring; applies standardization, validation, and guardrails. Delegates to hs-create-claude-skill (full eval/iteration) or create-skill (Cursor structure) as appropriate.",
+      "keywords": [
+        "skill",
+        "hs-ai-knowledge",
+        "standard",
+        "validation",
+        "create skill",
+        "duplicate check"
+      ],
+      "category": "skills",
+      "path": "skills/default/hs-create-skill",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "hs-create-spec",
+      "scope": "org",
+      "description": "SDLC step 1 \u2014 refine a Jira ticket into an implementation-ready spec.",
+      "keywords": [
+        "spec",
+        "specification",
+        "feature spec",
+        "hs create-spec",
+        "hs create spec",
+        "ticket spec",
+        "acceptance criteria",
+        "sharpen ticket",
+        "jira spec",
+        "improve ticket"
+      ],
+      "category": "documentation",
+      "path": "skills/org/hs-create-spec",
+      "creator": "shai.katzir",
+      "sme": [],
+      "lifecycle": "sdlc",
+      "lifecycle_step": 1,
+      "lifecycle_purpose": "Write spec from ticket"
+    },
+    {
+      "name": "hs-start-ticket",
+      "scope": "org",
+      "description": "SDLC step 2 \u2014 create a feature branch for a Jira ticket and load its spec.",
+      "keywords": [
+        "hs start-ticket",
+        "start ticket",
+        "work on ticket",
+        "jira",
+        "branch",
+        "assigned",
+        "load spec",
+        "sdlc start"
+      ],
+      "category": "git-workflow",
+      "path": "skills/org/hs-start-ticket",
+      "creator": "shai.katzir",
+      "sme": [],
+      "lifecycle": "sdlc",
+      "lifecycle_step": 2,
+      "lifecycle_purpose": "Open branch + load spec"
+    },
+    {
+      "name": "hs-create-test",
+      "scope": "org",
+      "description": "SDLC step 3 \u2014 scaffold failing TDD tests from the approved spec.",
+      "keywords": [
+        "hs create test",
+        "scaffold tests",
+        "tdd",
+        "generate tests",
+        "test scaffolding",
+        "create test suite",
+        "failing tests",
+        "acceptance criteria tests"
+      ],
+      "category": "testing",
+      "path": "skills/org/hs-create-test",
+      "creator": "shai.katzir",
+      "sme": [],
+      "lifecycle": "sdlc",
+      "lifecycle_step": 3,
+      "lifecycle_purpose": "Scaffold failing tests"
+    },
+    {
+      "name": "hs-validate-impl",
+      "scope": "org",
+      "description": "SDLC step 4 \u2014 run the test suite and check the implementation against the spec.",
+      "keywords": [
+        "hs validate-impl",
+        "hs validate impl",
+        "validate implementation",
+        "run tests",
+        "spec compliance",
+        "check acceptance criteria",
+        "validation report",
+        "test results"
+      ],
+      "category": "testing",
+      "path": "skills/org/hs-validate-impl",
+      "creator": "shai.katzir",
+      "sme": [],
+      "lifecycle": "sdlc",
+      "lifecycle_step": 4,
+      "lifecycle_purpose": "Run tests vs spec"
+    },
+    {
+      "name": "hs-submit-pr",
+      "scope": "org",
+      "description": "SDLC step 5 \u2014 organize commits, push, and open or update the PR with CI monitoring.",
+      "keywords": [
+        "hs submit-pr",
+        "hs submit pr",
+        "pull request",
+        "create pr",
+        "update pr",
+        "open pr",
+        "submit pr",
+        "ci",
+        "rebase"
+      ],
+      "category": "git-workflow",
+      "path": "skills/org/hs-submit-pr",
+      "creator": "shai.katzir",
+      "sme": [],
+      "lifecycle": "sdlc",
+      "lifecycle_step": 5,
+      "lifecycle_purpose": "Open & push PR + CI"
+    },
+    {
+      "name": "hs-handle-comments",
+      "scope": "org",
+      "description": "SDLC step 6 \u2014 triage open PR comments, apply fixes, and post replies.",
+      "keywords": [
+        "hs handle-comments",
+        "pr comments",
+        "review feedback",
+        "address feedback",
+        "triage comments",
+        "respond to review",
+        "review threads"
+      ],
+      "category": "git-workflow",
+      "path": "skills/org/hs-handle-comments",
+      "creator": "shai.katzir",
+      "sme": [],
+      "lifecycle": "sdlc",
+      "lifecycle_step": 6,
+      "lifecycle_purpose": "Triage PR review"
+    },
+    {
+      "name": "hs-sdlc-autopilot",
+      "scope": "org",
+      "description": "SDLC orchestrator \u2014 turn a business-language Jira ticket into an Architect-approved local technical design and autonomously deliver coordinated PRs across every affected repository.",
+      "keywords": [
+        "hs sdlc-autopilot",
+        "hs sdlc autopilot",
+        "sdlc orchestrator",
+        "autonomous sdlc",
+        "autopilot ticket",
+        "goal loop",
+        "subagent sdlc",
+        "auto implement",
+        "run sdlc loop"
+      ],
+      "category": "git-workflow",
+      "path": "skills/org/hs-sdlc-autopilot",
+      "creator": "shai.katzir",
+      "sme": [],
+      "lifecycle": "sdlc",
+      "lifecycle_step": 7,
+      "lifecycle_purpose": "Autonomous end-to-end SDLC orchestration"
+    },
+    {
+      "name": "hs-create-grafana-dashboard",
+      "scope": "org",
+      "description": "Create Grafana dashboards programmatically via the Grafana MCP. Covers datasource discovery, Prometheus variable setup with the groundcover datasource convention, the Workday SRE monitoring pillars (Availability, Latency, Error Rate, Saturation, Throughput) that every service dashboard must cover, panel construction (time series, stat, table, gauge, heatmap), PromQL best practices, dashboard linking, annotations, transformations, alignment with hsvmrule PrometheusRule alerts (bundled groups, auto-injected labels, dashboard_url round-trip), and the update_dashboard workflow. Use when creating a new Grafana dashboard, adding panels, setting up dashboard variables, building dashboards via MCP, writing PromQL queries for panels, configuring thresholds, adding dashboard annotations, or aligning a dashboard with PrometheusRule alerts authored via hsvmrule.",
+      "keywords": [
+        "grafana",
+        "dashboard",
+        "prometheus",
+        "promql",
+        "groundcover",
+        "mcp",
+        "panels",
+        "thresholds",
+        "sre",
+        "sre-pillars",
+        "availability",
+        "latency",
+        "error-rate",
+        "saturation",
+        "throughput",
+        "alerts",
+        "hsvmrule",
+        "dashboard-url"
+      ],
+      "category": "observability",
+      "path": "skills/org/hs-create-grafana-dashboard",
+      "creator": "maor.paz",
+      "sme": []
+    },
+    {
+      "name": "hs-switch-groundcover-backend",
+      "scope": "default",
+      "description": "Select and set Groundcover MCP X-Backend-Id using bundled scripts (never hand-edit MCP config): check state lock, AskQuestion/AskUserQuestion for backend and switch approval, run switch script, post-switch integrity verify, analysis, then release lock (MCP config unchanged). Patches ~/.cursor/mcp.json (Cursor) and ~/.claude.json (Claude Code). State lock under ~/.config/hs-ai-knowledge/.groundcover-backend-state.json (auto-expires after 1 hour). Concurrent sessions and subagents coordinate via the lock. Use before any Groundcover MCP tools when the backend must be explicit.",
+      "keywords": [
+        "groundcover",
+        "MCP",
+        "backend",
+        "X-Backend-Id",
+        "observability",
+        "mcp.json",
+        "subagent",
+        "state lock"
+      ],
+      "category": "observability",
+      "path": "skills/default/hs-switch-groundcover-backend",
+      "creator": "benjamin.salcedoaven",
+      "sme": []
+    },
+    {
+      "name": "jira-quality",
+      "scope": "cerebro",
+      "description": "Use when asked to create, review, assess, or evaluate Jira tickets. Triggers on \"create ticket(s)\", \"write ticket(s)\", \"add to sprint\", \"is this ticket ready?\", \"review this ticket\", \"groom this sprint\", \"prepare for grooming\", or \"analyze the backlog\".",
+      "keywords": [
+        "create ticket",
+        "write ticket",
+        "groom sprint",
+        "sprint grooming",
+        "assess ticket",
+        "review ticket",
+        "ticket quality",
+        "backlog grooming",
+        "open ticket"
+      ],
+      "category": "jira",
+      "path": "skills/cerebro/jira-quality",
+      "creator": "shani.hollander",
+      "sme": []
+    },
+    {
+      "name": "add-ca-eval-example",
+      "scope": "cerebro",
+      "description": "Add CA Skill-Selection Eval Examples. Use this skill when adding or editing examples in the CA skill-selection evaluation dataset.",
+      "keywords": [
+        "add ca eval",
+        "ca skill selection eval",
+        "eval example",
+        "ca eval dataset",
+        "langsmith ca dataset",
+        "succession planning eval"
+      ],
+      "category": "testing",
+      "path": "skills/cerebro/add-ca-eval-example",
+      "creator": "dima.shulga",
+      "sme": []
+    },
+    {
+      "name": "add-convo-eval-example",
+      "scope": "cerebro",
+      "description": "Add Convo Agent Eval Examples. Use this skill when adding or editing examples in the Convo agent evaluation dataset.",
+      "keywords": [
+        "add convo eval",
+        "convo agent eval",
+        "eval example",
+        "convo eval dataset",
+        "langsmith convo dataset",
+        "routing eval"
+      ],
+      "category": "testing",
+      "path": "skills/cerebro/add-convo-eval-example",
+      "creator": "dima.shulga",
+      "sme": []
+    },
+    {
+      "name": "langsmith-traces",
+      "scope": "cerebro",
+      "description": "Fetch and analyze LangSmith traces and threads from cloud. Use when the user wants to investigate a LangSmith trace, debug an agent run, inspect a thread, fetch recent traces from a project, or analyze LLM performance in LangSmith.",
+      "keywords": [
+        "langsmith",
+        "trace",
+        "thread",
+        "agent",
+        "debug",
+        "runs",
+        "llm",
+        "langsmith-fetch"
+      ],
+      "category": "langsmith",
+      "path": "skills/cerebro/langsmith-traces",
+      "creator": "ariel.rojnikovski",
+      "sme": []
+    },
+    {
+      "name": "hs-investigate-alert",
+      "scope": "org",
+      "description": "Investigate critical alerts and incidents end-to-end: gather context from Slack and Jira, query Groundcover metrics, analyze logs/traces/events and K8s pod health, correlate with optional Sentry exceptions, review recent commits and dependency changes across workspace repos, map cross-repo dependencies, detect flaky alerts, and produce a root-cause report with clickable evidence links. Use when a critical alert fires, an incident is reported, the user asks to investigate or triage an alert, or on-call needs help diagnosing a production issue.",
+      "keywords": [
+        "sre",
+        "alert",
+        "incident",
+        "critical",
+        "on-call",
+        "oncall",
+        "copilot",
+        "investigation",
+        "groundcover",
+        "RCA",
+        "root cause",
+        "triage",
+        "sentry",
+        "observability",
+        "production",
+        "logs",
+        "traces",
+        "k8s"
+      ],
+      "category": "sre",
+      "path": "skills/org/hs-investigate-alert",
+      "creator": "ron.othnay",
+      "sme": []
+    },
+    {
+      "name": "hs-check-python-compatibility",
+      "scope": "org",
+      "description": "Analyse a repository for compatibility issues when upgrading Python or libraries. Supports any Python version upgrade or any library upgrade. Uses Context7 for changelogs, suggests fixes, generates a PR-style findings report. Use when migrating Python versions, upgrading dependencies, or checking compatibility \u2014 even if the user just says \"bump pydantic\" or \"migrate to Python 3.12\".",
+      "keywords": [
+        "python",
+        "migration",
+        "upgrade",
+        "compatibility",
+        "dependencies",
+        "pydantic",
+        "library",
+        "context7"
+      ],
+      "category": "development",
+      "path": "skills/org/hs-check-python-compatibility",
+      "creator": "heelee.amitai",
+      "sme": []
+    },
+    {
+      "name": "hs-review-code",
+      "scope": "neuron",
+      "description": "Performs strict, uncompromising code review enforcing clean code, SRP, DRY, micro-functions, and mandatory test coverage. Outputs defects-only findings in a fixed format.",
+      "keywords": [
+        "strict code review",
+        "review code",
+        "review_code",
+        "clean code review",
+        "code quality review",
+        "srp",
+        "dry",
+        "refactoring mandated"
+      ],
+      "category": "development",
+      "path": "skills/neuron/hs-review-code",
+      "creator": "ron.itzikovitch",
+      "sme": []
+    },
+    {
+      "name": "hs-review-pr",
+      "scope": "org",
+      "description": "Review a GitHub Pull Request for code quality",
+      "keywords": [
+        "pull request",
+        "code review",
+        "github",
+        "pr"
+      ],
+      "category": "git",
+      "path": "skills/org/hs-review-pr",
+      "creator": "leon.lantsman",
+      "sme": []
+    },
+    {
+      "name": "hs-create-threat-model",
+      "scope": "org",
+      "description": "Generate comprehensive TackrBot-format threat models in YAML using STRIDE, risk ratings, mitigations, and Groundcover MCP observability. Use when threat modeling, STRIDE analysis, TackrBot YAML, security architecture review, infrastructure risk assessment, or the user asks for a threat model, tackrbot, risk mitigations, attack vectors, or security architecture review.",
+      "keywords": [
+        "threat model",
+        "stride",
+        "tackrbot",
+        "security architecture",
+        "risk rating",
+        "groundcover",
+        "mitigation",
+        "yaml"
+      ],
+      "category": "security",
+      "path": "skills/org/hs-create-threat-model",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "hs-write-unit-tests",
+      "scope": "org",
+      "description": "Apply Python unit testing standards for test structure, parametrization, mocking, fixtures, and realistic exception coverage. Use when writing, reviewing, or refactoring unit tests, especially pytest-based tests.",
+      "keywords": [
+        "pytest",
+        "unit test",
+        "mock",
+        "fixtures",
+        "python"
+      ],
+      "category": "testing",
+      "path": "skills/org/hs-write-unit-tests",
+      "creator": "leon.lantsman",
+      "sme": []
+    },
+    {
+      "name": "hs-update-confluence",
+      "scope": "org",
+      "description": "Safely update Confluence pages while preserving inline comments. Use when editing Confluence page content, removing expand macros, updating tables, or making any changes to a Confluence page via REST API.",
+      "keywords": [
+        "confluence",
+        "rest api",
+        "wiki",
+        "comments"
+      ],
+      "category": "documentation",
+      "path": "skills/org/hs-update-confluence",
+      "creator": "",
+      "sme": []
+    },
+    {
+      "name": "hs-work-on-suv",
+      "scope": "org",
+      "description": "Interactive task-focused helper for working with Workday SUVs (Single User Validation). Walks the user through five common tasks \u2014 (1) create an SUV (pooled vs custom, `appqa` vs `Cloudflare-aws`, FQDN), (2) SSH-connect end-to-end (register pubkey, install cloudflared, ssh-add, ~/.ssh/config), (3) view Galahad logs at debug level, (4) Docker tooling on the SUV (ps, restart, exec, inspect, custom Galahad image), (5) configure CPS Core (namespace, `suv` config, ServiceSNI, restart Galahad). Each section asks 1\u20133 focusing questions (instance ID, account type, target SNI) and emits copy-paste snippets. Use when the user wants to bring up, SSH into, debug, or configure an SUV \u2014 e.g. \"how do I SSH to my SUV\", \"set debug logs in Galahad\", \"configure CPS on SUV\", \"restart Galahad\", \"create a Cloudflare SUV\", \"set up cloudflared\". Fast helper \u2014 for architecture, Venice flows, tiers, ingress, troubleshooting, full Confluence index see the `suv-assistance` skill.",
+      "keywords": [
+        "suv",
+        "single user validation",
+        "cloudflared",
+        "galahad",
+        "cps",
+        "ssh",
+        "workday",
+        "init-cps-suv",
+        "suv launcher"
+      ],
+      "category": "suv",
+      "path": "skills/org/hs-work-on-suv",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "hs-write-prometheus-rules",
+      "scope": "org",
+      "description": "Authors PrometheusRule alerts and recording rules for k8s_resources Helm charts. Enforces the five Workday SRE monitoring pillars (Availability, Latency, Error Rate, Saturation, Throughput) as the required alert coverage model, required annotations (summary, description, runbook_url, dashboard_url with var-cluster/var-namespace), human-friendly identifiers (cluster/cell/region/pod/namespace/service over raw instance IPs), non-null `labels.severity` (critical|warning|info) and `labels.owner` on every rule (infra group is always `owner: ops`; applicative group is owned by the service team), and the infra-vs-applicative group split (exporter availability + CPU + RAM + network always live in infra; data-content metrics like `rabbitmq_queue_messages` or `pg_stat_user_tables_*` live in applicative). Use when creating, editing, or reviewing any PrometheusRule, alerting rule, recording rule, alert annotations, or alertmanager-routed rule in this repo.",
+      "keywords": [
+        "prometheus",
+        "prometheusrule",
+        "alerting",
+        "alerts",
+        "recording rules",
+        "alertmanager",
+        "severity",
+        "owner",
+        "runbook",
+        "dashboard",
+        "dashboard-url",
+        "k8s_resources",
+        "helm",
+        "victoria-metrics",
+        "sre",
+        "sre-pillars",
+        "availability",
+        "latency",
+        "error-rate",
+        "saturation",
+        "throughput",
+        "hsvmrule"
+      ],
+      "category": "observability",
+      "path": "skills/org/hs-write-prometheus-rules",
+      "creator": "maor.paz",
+      "sme": []
+    },
+    {
+      "name": "hs-trigger-cell-events",
+      "scope": "default",
+      "description": "Trigger Argo workflows or Jenkins jobs via Capybara Cell Event Router MCP. Covers MCP setup (token generation, server config), environment routing (dev vs preprod/production), cell vs cplane targeting, legacy cell 0000 auto-rewrite, and Slack notification requirements. Use when triggering workflows, Jenkins jobs, or any cell event via Capybara MCP, or when setting up Capybara MCP access.",
+      "keywords": [
+        "capybara",
+        "cell event router",
+        "argo workflow",
+        "jenkins job",
+        "trigger event",
+        "cell routing"
+      ],
+      "category": "infrastructure",
+      "path": "skills/default/hs-trigger-cell-events",
+      "creator": "leonid.podolinskiy",
+      "sme": []
+    },
+    {
+      "name": "cps-configuration",
+      "scope": "platform-cloud",
+      "description": "Guide through Workday CPS (Configuration Propagation System) tasks including HiredScore HIREDSCORE-INGRESS namespace, schema design, metadata YAML, environment vs tenant-specific config, ServiceSNI (HiredScore Proxy), CRUD via REST API or WMU, hierarchical query filtering, SNI resolution, SUV setup, and troubleshooting. Use when the user mentions CPS, configuration propagation, CPS metadata, CPS schema, HiredscoreProxyTenantMappingConfiguration, HIREDSCORE-INGRESS, wd5-impl tenant override, WMU configuration, CPS SUV, or CPS troubleshooting.",
+      "keywords": [
+        "cps",
+        "configuration",
+        "tenant mapping",
+        "galahad",
+        "sni",
+        "wmu"
+      ],
+      "category": "cps",
+      "path": "skills/platform-cloud/cps-configuration",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "dynamodb-4-proxy-runbook",
+      "scope": "platform-cloud",
+      "description": "Runbook for DynamoDB tenant mapping issues affecting WD Envoy proxies (ingress/egress): verify tables, fix or republish mappings, run DynamoDB\u2192CPS sync (/update-cps) per environment tier and region, sync CPS when needed, and roll proxies or tenant-mapping-reader so caches reinitialize from DynamoDB gracefully. Use when TENANT_NOT_FOUND, CACHE_LOAD_FAILED, DATA_CENTER_NOT_FOUND, SERVICE_NOT_FOUND, or after mapping changes that require consumers to refresh.",
+      "keywords": [
+        "dynamodb",
+        "tenant mapping",
+        "proxy",
+        "wd-gateway-proxy",
+        "wd-reverse-proxy",
+        "runbook",
+        "redeploy",
+        "CACHE_LOAD_FAILED",
+        "update-cps",
+        "tier"
+      ],
+      "category": "network",
+      "path": "skills/platform-cloud/dynamodb-4-proxy-runbook",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "execute-tenant-mapping-dynamodb-updater",
+      "scope": "platform-cloud",
+      "description": "Triggers the tenant-mapping-ddb-updater Argo workflow with built-in environment parameters (execute_mode and dplane_account_id). Use when the user asks to run tenant mapping DDB updater, execute the tenant-mapping-ddb-updater WorkflowTemplate, or run wf-tenant-mapping-ddb-updater in dev, preprod, or production.",
+      "keywords": [
+        "tenant-mapping-ddb-updater",
+        "argo workflow",
+        "dynamodb updater",
+        "capybara",
+        "dplane",
+        "execute_mode",
+        "wf-tenant-mapping-ddb-updater",
+        "cell event router"
+      ],
+      "category": "network",
+      "path": "skills/platform-cloud/execute-tenant-mapping-dynamodb-updater",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "galahad-transports",
+      "scope": "platform-cloud",
+      "description": "Reference for Workday's Galahad API gateway: transport architecture, tenant header system (x-tenant, wd-tenant, x-wd-tenant), per-transport tenant resolution rules, and HiredScore transport behavior in depth (CPS endpoint resolution, SUV x-forwarded-server, error codes). Use when working with Galahad transports, debugging tenant header issues on incoming Workday requests, understanding how HiredScore receives proxied traffic, or choosing the correct tenant header for a given backend service.",
+      "keywords": [
+        "galahad",
+        "transport",
+        "tenant",
+        "x-tenant",
+        "wd-tenant",
+        "hiredscore transport",
+        "oms",
+        "scylla",
+        "ingress header"
+      ],
+      "category": "galahad",
+      "path": "skills/platform-cloud/galahad-transports",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "dovah-sidecar",
+      "scope": "platform-cloud",
+      "description": "Guide through Dovah Sidecar configuration, Docker image pull, Artifactory login (encrypted password), Alpaca authentication, authorized services allowlist, certificate lifecycle management, certificate expiry metrics (service_cert_expiry_millis), feature toggles, JVM heap tuning, and AWS Secrets Manager ARN setup for HiredScore/WD Reverse Proxy. Covers Alpaca Publisher two-layer rotation architecture (ARN stays fixed, only secret value changes), weekly renewal schedule, sidecar re-fetch interval, and how to verify rotation. Use when the user mentions Dovah, Dovah Sidecar, Alpaca, Alpaca Publisher, sidecar configuration, authorized.services, keystore, truststore, service_cert_expiry_millis, Workday Artifactory Docker login, certificate rotation, ARN change, publisher rotation, wd.max.heap, or integrating services with Workday authentication.",
+      "keywords": [
+        "dovah",
+        "sidecar",
+        "alpaca",
+        "reverse proxy",
+        "certificates"
+      ],
+      "category": "dovah",
+      "path": "skills/platform-cloud/dovah-sidecar",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "envoy-egress-proxy-oncaller",
+      "scope": "platform-cloud",
+      "description": "SRE triage for the WD Envoy Egress Proxy (wd-gateway-proxy): correlate Grafana dashboards and Groundcover logs with the DevOps handoff runbook \u2014 alerts, dashboards, procedures, escalation. Use when investigating latency, 5xx, WASM, tenant-mapping/DynamoDB, TENANT_NOT_FOUND, DATA_CENTER_NOT_FOUND, CACHE_LOAD_FAILED, or egress capacity/DDoS patterns for Envoy egress.",
+      "keywords": [
+        "envoy",
+        "egress",
+        "wd-gateway-proxy",
+        "grafana",
+        "groundcover",
+        "on-call",
+        "triage"
+      ],
+      "category": "network",
+      "path": "skills/platform-cloud/envoy-egress-proxy-oncaller",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "envoy-ingress-proxy-oncaller",
+      "scope": "platform-cloud",
+      "description": "SRE triage for the WD Envoy Ingress Proxy (wd-reverse-proxy): correlate Grafana dashboards and Groundcover logs with the DevOps handoff runbook \u2014 alerts, dashboards, procedures, escalation. Covers Venice vs K8s AZ layout (us-east-1), shared-network PrivateLink to legacy one-service, and cross-AZ expectations. Use when investigating latency, 5xx, WASM, tenant-mapping/DynamoDB, TENANT_NOT_FOUND, CACHE_LOAD_FAILED, ingress capacity/DDoS, or Venice/shared-network networking questions for Envoy ingress.",
+      "keywords": [
+        "envoy",
+        "ingress",
+        "wd-reverse-proxy",
+        "venice",
+        "privatelink",
+        "shared network",
+        "cross-az",
+        "one-service",
+        "grafana",
+        "groundcover",
+        "on-call",
+        "triage"
+      ],
+      "category": "network",
+      "path": "skills/platform-cloud/envoy-ingress-proxy-oncaller",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "eng-council",
+      "scope": "platform-group",
+      "description": "Run any engineering decision through a council of 5 advisors who independently analyze it, peer-review each other anonymously, and synthesize a final verdict. MANDATORY TRIGGERS: 'eng-council this', 'council this design', 'war room this', 'pressure-test this approach', 'stress-test this design'. STRONG TRIGGERS (use when combined with a real engineering decision or tradeoff): 'should I use X or Y', 'which approach', 'is this the right architecture', 'validate this design', 'I can't decide between', 'I'm torn between'. Do NOT trigger on: bug fix requests, code generation tasks, factual lookups, or simple how-to questions. DO trigger when the user presents a genuine engineering decision with real tradeoffs \u2014 architecture choices, tech stack decisions, scaling strategies, refactor vs rewrite, build vs buy.",
+      "keywords": [
+        "eng-council",
+        "council this",
+        "engineering decision",
+        "architecture decision",
+        "pressure-test",
+        "war room",
+        "tech tradeoff",
+        "refactor vs rewrite",
+        "build vs buy",
+        "architecture review",
+        "which approach",
+        "stress-test"
+      ],
+      "category": "development",
+      "path": "skills/platform-group/eng-council",
+      "creator": "ofir.reuven",
+      "sme": []
+    },
+    {
+      "name": "hs-create-failure-mode-analysis",
+      "scope": "org",
+      "description": "Generate a Resilience Failure Mode Analysis (FMA) document for a service using Groundcover MCP observability data, Sentry MCP error intelligence, interactive questionnaire, and mermaid dependency diagrams. Use when the user asks for a failure mode analysis, FMA, resilience assessment, service assessment, or self-service assessment.",
+      "keywords": [
+        "failure mode analysis",
+        "fma",
+        "resilience",
+        "service assessment",
+        "groundcover",
+        "sentry",
+        "mermaid",
+        "dependencies",
+        "self-service assessment"
+      ],
+      "category": "observability",
+      "path": "skills/org/hs-create-failure-mode-analysis",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "hs-create-postmortem-doc",
+      "scope": "org",
+      "description": "Generate a HiredScore-format postmortem Confluence page from a Slack incident thread and (optionally) the incident Jira ticket. Pulls the Slack thread (URL \u2192 channel + thread_ts \u2192 all replies via slack_archive_search, or parses a pasted thread) and the Jira ticket (fields, comments, links, transitions), then runs an investigation pass to reconstruct the incident: merged timeline, T0/Tack/Trc/Tmitig/Tres milestones, root cause, trigger, contributing factors, and gaps. Asks the user once to fill any remaining gaps, fills the canonical HSDEV postmortem template (References, KPIs, Incident Overview, Technical Deep Dive, Action Items, Timeline, Lessons Learned), then creates the page under HSDEV via the Confluence MCP. Use when the user asks to create a postmortem, write a postmortem doc, post-mortem an incident, draft a postmortem from Slack and a Jira ticket, or generate a HSDEV incident retro page.",
+      "keywords": [
+        "postmortem",
+        "post-mortem",
+        "incident retro",
+        "incident review",
+        "rca",
+        "root cause analysis",
+        "lessons learned",
+        "slack to confluence",
+        "jira to confluence",
+        "hsdev postmortem",
+        "create postmortem",
+        "incident reconstruction"
+      ],
+      "category": "documentation",
+      "path": "skills/org/hs-create-postmortem-doc",
+      "creator": "shai.katzir",
+      "sme": []
+    },
+    {
+      "name": "gitops-check-secrets",
+      "scope": "platform-cloud",
+      "description": "Validates AWS Secrets Manager secrets referenced in GitOps service values files. Checks that every secret exists across all regions, is not empty, and has a consistent format (txt or json). Use when verifying secrets in a gitops repo, auditing secret health, or before deploying a service that uses AWS Secrets Manager.",
+      "keywords": [
+        "secrets manager",
+        "gitops",
+        "aws",
+        "audit"
+      ],
+      "category": "security",
+      "path": "skills/platform-cloud/gitops-check-secrets",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "jenkins-to-ops-workflow-migration",
+      "scope": "platform-cloud",
+      "description": "Migrate a HiredScore Jenkins job to an Argo Workflow in the ops-workflows repo. Given a Jenkins job URL, fetches the job definition across all Jenkins servers (jenkins-ng/US, EU preprod, EU production, dev) to determine repo/branch, scheduler type (cron vs manual), and target environments; finds or creates a Jira migration ticket; then orchestrates scaffolding workflows/<job> (Chart.yaml, CronWorkflow, dev-values, ops-wf-toolbox/AL2023 images), disabling the Jenkins agent, applying the ApplicationSet with manual gates, and triggering/validating runs via Groundcover logs. Use when the user wants to migrate a Jenkins job or pipeline to Argo Workflows, convert Jenkins to ops-workflows, or mentions Jenkins-to-Argo migration.",
+      "keywords": [
+        "jenkins",
+        "ops-workflows",
+        "argo",
+        "argo workflows",
+        "migration",
+        "cronworkflow",
+        "jenkinsfile",
+        "jenkins-ng",
+        "applicationset",
+        "workflow migration"
+      ],
+      "category": "infrastructure",
+      "path": "skills/platform-cloud/jenkins-to-ops-workflow-migration",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "jenkins-job-deprecation-msg",
+      "scope": "platform-cloud",
+      "description": "Deprecate Jenkins jobs during Jenkins-to-ops-workflows migration: set a red HTML banner on empty job descriptions and disable jobs across Jenkins servers. Dry-run by default; pass --apply to mutate. Use when deprecating Jenkins jobs, adding migration shutdown notices, or batch-disabling legacy Jenkins jobs.",
+      "keywords": [
+        "jenkins deprecation",
+        "deprecate jenkins job",
+        "jenkins disable",
+        "jenkins migration",
+        "ops-workflows migration",
+        "jenkins banner",
+        "jenkins shutdown"
+      ],
+      "category": "deployment",
+      "path": "skills/platform-cloud/jenkins-job-deprecation-msg",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "jenkins-confluence-care",
+      "scope": "platform-cloud",
+      "description": "Jenkins job deprecation hygiene: search Confluence for pages mentioning deprecated Jenkins jobs, update legacy job URLs to the replacement doc, run jenkins_deprecate_job.py to banner/disable jobs across servers, collect users who triggered the job, and draft Slack/email notification text. Use when deprecating a Jenkins job, cleaning up Integration Jenkins docs, or as a comms step after jenkins-to-ops-workflow-migration.",
+      "keywords": [
+        "jenkins deprecation",
+        "confluence jenkins",
+        "deprecate jenkins job",
+        "integration jenkins jobs",
+        "jenkins-ng",
+        "notify users",
+        "jenkins confluence care"
+      ],
+      "category": "infrastructure",
+      "path": "skills/platform-cloud/jenkins-confluence-care",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "trigger-infra-resources-refresher",
+      "scope": "platform-cloud",
+      "description": "Triggers the infra-resources-refresher Argo workflow (Argo CD Application hard refresh or ExternalSecret force-sync) via Capybara Cell Event Router, for one cell, listed cells, or all active cells in an environment. Use when the user asks to refresh an Argo CD app, hard refresh an Application, force-sync an ExternalSecret, run infra-resources-refresher, infra-resources-refresher-workflows, or wf-infra-resources-refresher in dev, preprod, or production.",
+      "keywords": [
+        "infra-resources-refresher",
+        "argo workflow",
+        "argocd",
+        "external secrets",
+        "eso",
+        "force-sync",
+        "hard refresh",
+        "capybara",
+        "cell event router"
+      ],
+      "category": "infrastructure",
+      "path": "skills/platform-cloud/trigger-infra-resources-refresher",
+      "creator": "leonid.podolinskiy",
+      "sme": []
+    },
+    {
+      "name": "hs-schedule-platform-weekend-shifts",
+      "scope": "platform-group",
+      "description": "Assign and sync weekend on-call for Platform Applicative and Platform Data PagerDuty schedules \u2014 same person covers both schedules each weekend, 14-person fixed rotation, per-weekend approval before creating overrides, and Slack-ready summary. Activate via `/hs-schedule-platform-weekend-shifts`. Use when scheduling platform weekend shifts, fixing Applicative/Data on-call mismatches, or planning Friday\u2013Sunday platform group coverage.",
+      "keywords": [
+        "pagerduty",
+        "on-call",
+        "weekend",
+        "platform applicative",
+        "platform data",
+        "weekend shifts",
+        "schedule override",
+        "platform group"
+      ],
+      "category": "sre",
+      "path": "skills/platform-group/hs-schedule-platform-weekend-shifts",
+      "creator": "shai.katzir",
+      "sme": []
+    },
+    {
+      "name": "pharos-metrics",
+      "scope": "platform-cloud",
+      "description": "Pharos metrics and synthetic monitoring \u2014 PPS (Ping Service) and Mimir-based metrics architecture, ingestion format and naming best practices, API surfaces, Pharos Authentication Gateway (OAuth client credentials to /token, JWT for remote_write and Metrics APIs), and AWS onboarding via Venice (ingress, VPC endpoint, Route 53, linkage destinations to Pharos services). Use when the user mentions Pharos, Pharos Metrics, wdpharos.io, PPS, Ping Service, synthetic monitoring, metrics ingestion, Mimir, Pharos Auth, JWT, or Venice linkage to Pharos.",
+      "keywords": [
+        "pharos",
+        "metrics",
+        "mimir",
+        "venice",
+        "wdpharos",
+        "pps",
+        "synthetic monitoring",
+        "ingestion"
+      ],
+      "category": "observability",
+      "path": "skills/platform-cloud/pharos-metrics",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "egress-proxy-architecture",
+      "scope": "platform-cloud",
+      "description": "Explain the WD Envoy Egress Proxy (wd-gateway-proxy) architecture end-to-end: request flow through the WASM analyzer and Lua cluster specifier, tenant mapping cache lifecycle, SUV dynamic DNS routing, Envoy static/dynamic cluster configuration, and the Kubernetes Helm chart that wires it all together in k8s_resources. Use when someone asks how the egress proxy works, how requests are routed to Workday data centers, how tenant resolution happens, how SUV routing works, how the WASM filter loads its cache, how the Envoy clusters are configured per environment, or any architecture question about wd-gateway-proxy or infra-references/egress-proxy.",
+      "keywords": [
+        "egress proxy",
+        "wd-gateway-proxy",
+        "wasm",
+        "envoy",
+        "tenant mapping",
+        "cluster specifier",
+        "lua",
+        "k8s_resources",
+        "architecture",
+        "egress"
+      ],
+      "category": "network",
+      "path": "skills/platform-cloud/egress-proxy-architecture",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "ingress-proxy-architecture",
+      "scope": "platform-cloud",
+      "description": "Explain the WD Envoy Ingress Proxy (wd-reverse-proxy) architecture end-to-end: request flow from Workday through Galahad/Venice into the WASM analyzer and Lua cluster specifier, dual-cache tenant + service resolution, DNS template rendering, cell-based routing to HiredScore ALBs, MCP route handling, SUV detection in dev, and the Kubernetes Helm chart that wires it all together in k8s_resources. Use when someone asks how the ingress proxy works, how Workday requests reach HiredScore services, how tenant and service resolution happens, how cell routing works, how the WASM filter loads its caches, how the Envoy clusters are configured per environment, or any architecture question about wd-reverse-proxy or infra-references/ingress-proxy.",
+      "keywords": [
+        "ingress proxy",
+        "wd-reverse-proxy",
+        "wasm",
+        "envoy",
+        "tenant mapping",
+        "cluster specifier",
+        "lua",
+        "k8s_resources",
+        "architecture",
+        "ingress",
+        "galahad",
+        "venice"
+      ],
+      "category": "network",
+      "path": "skills/platform-cloud/ingress-proxy-architecture",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "suv-assistance",
+      "scope": "platform-cloud",
+      "description": "Guides through creating, configuring, and using Workday SUVs (Single User Validation) with CPS Core, Alpaca, and Galahad. Use when creating an SUV, configuring SUV for CPS, SUV Launcher, Proteus SUV pools, Venice SUV connectivity, SUV confidence level, SUV tier classification, SUV environment constraints, OPA policy for SUV, PrivateLink SUV, integrating services with Workday SUV environments, Cloudflare SUV, prd.workdaysuv.com DNS, cloudflared SSH, FQDN SUV, SUV TLS errors via egress-proxy, CERTIFICATE_VERIFY_FAILED verify SAN list on workdaysuv.com, Cloudflare cert propagation lag, ssl.fail_verify_san on suv-dynamic-forward-proxy, SUV context persisted in Job MetaData by JobID, last-hop service re-injects x-suv-gateway-url header, Celery SQS Kafka producer includes SUV URL in payload, SUV lost callback debugging, SUV vs SVT dev routing.",
+      "keywords": [
+        "suv",
+        "single user validation",
+        "alpaca",
+        "galahad",
+        "workday",
+        "confidence level",
+        "venice mesh",
+        "tier classification",
+        "opa policy",
+        "venice linkage suv",
+        "privatelink",
+        "vpce",
+        "dns resolution",
+        "venice linkage architecture"
+      ],
+      "category": "suv",
+      "path": "skills/platform-cloud/suv-assistance",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "venice-linkage",
+      "scope": "platform-cloud",
+      "description": "Guide through creating Venice Linkages between HiredScore and Workday services, querying Venice API (services/linkages/ingresses by SNI or tags), obtaining API tokens via venice-cli (Okta) or WD Vault, creating OPA policies, writing Terragrunt/Terraform IaC, and auditing wd_data_center_metadata gaps (HSAccountSettings vs region.hcl) with compare_wd_data_centers.py. Use when the user mentions Venice, linkage, service mesh, SNI, consuming WD services, OPA policies for Venice, connecting HiredScore to Workday, Galahad SNI, Venice token, venice-cli, venice-api-opa-policies, wd_data_center_metadata, or proxy DC metadata gaps.",
+      "keywords": [
+        "venice",
+        "linkage",
+        "venice-cli",
+        "opa",
+        "terraform",
+        "terragrunt",
+        "service mesh"
+      ],
+      "category": "venice",
+      "path": "skills/platform-cloud/venice-linkage",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "hs-alpaca",
+      "scope": "platform-cloud",
+      "description": "HiredScore Alpaca authoritative reference \u2014 Workday Alpaca keystores and truststores across all 4 AWS accounts (dev 703671905811, preprod 273354670651, production 992382387429, legacy 749425658711); the granularity model (truststore per account x env x region; keystore per service x env x region); the Terragrunt `modules/aws/alpaca` flags (`create_keystore`, `create_truststore`, `name_override`); per-tier and legacy layouts; Workday `alpaca-publisher` `platsec_config` manifests; the Dovah-sidecar consumption contract; and a bundled AWS CLI script for manually provisioning legacy-account truststores. Use when creating or troubleshooting Alpaca keystores or truststores, onboarding a service to Workday Alpaca, backfilling the legacy account, registering ARNs in `sppr/alpaca-publisher`, or when the user mentions Alpaca, alpaca keystore, alpaca truststore, alpaca-publisher, hiredscore-legacy-preprod-eu-central-1, KMS encryption-context, or the Dovah sidecar JWT flow.",
+      "keywords": [
+        "alpaca",
+        "alpaca keystore",
+        "alpaca truststore",
+        "alpaca-publisher",
+        "platsec_config",
+        "dovah sidecar",
+        "kms",
+        "secrets manager",
+        "legacy account",
+        "hiredscore-legacy",
+        "encryption-context"
+      ],
+      "category": "alpaca",
+      "path": "skills/platform-cloud/hs-alpaca",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "alpaca-keystore-onboarding",
+      "scope": "platform-cloud",
+      "description": "End-to-end knowledge map for onboarding a HiredScore service to Workday Alpaca via the terragrunt repo \u2014 what each of the four Alpaca skills in `hiredscore/git/terragrunt/.cursor/skills/` does (`alpaca-truststore-create`, `alpaca-keystore-create`, `alpaca-publisher-register-truststore`, `alpaca-publisher-register`), how keystores and truststores are structured (per-tier vs legacy accounts, granularity, naming conventions, KMS+Secrets Manager resources), and the full step-by-step flow including the Workday `sppr/alpaca-publisher` PR that wires the freshly applied ARNs into `platsec_config/{eng,prod}/{services,truststore}.yml`. Use when onboarding a new service to Alpaca, when bringing up a new (account x env x region) endpoint, when asked \"how do I add an alpaca keystore end to end\", \"what's the alpaca publisher PR for\", \"which terragrunt alpaca skill do I use first\", or when navigating between the keystore/truststore terragrunt skills and the alpaca-publisher repo PR.",
+      "keywords": [
+        "alpaca onboarding",
+        "alpaca keystore",
+        "alpaca truststore",
+        "alpaca-publisher",
+        "terragrunt alpaca",
+        "platsec_config",
+        "service onboarding",
+        "workday alpaca"
+      ],
+      "category": "alpaca",
+      "path": "skills/platform-cloud/alpaca-keystore-onboarding",
+      "creator": "yossi.cohn",
+      "sme": []
+    },
+    {
+      "name": "alpaca-dovah-onboarding",
+      "scope": "platform-cloud",
+      "description": "Active end-to-end orchestrator that operationalizes the canonical runbook for onboarding a service to Workday Alpaca via the Dovah sidecar, driving all three stages. Stage 1 (registration and identity) files the SPPR/CERT prerequisite tickets, provisions the per-service keystore + shared truststore in terragrunt (modules/aws/alpaca), registers ARNs via a fork PR to sppr/alpaca-publisher, and requests PagerDuty + Backstage from platform-cloud. Stage 2 (authorized services) tracks the CERT ticket that updates the Workday alpaca_services/services.json allowlist. Stage 3 wires the sidecar in gitops (onechart dovahSidecar + update-alpaca-dovah-values) and verifies the JWT exchange. Invokes the existing doer-skills, runs register scripts dry-run then real, pausing before each PR. Use when onboarding a NEW service to Alpaca/Dovah end to end, or when the user says \"onboard <service> to alpaca/dovah\" or \"add dovah sidecar\". For architecture use hs-alpaca; for sidecar config use dovah-sidecar.",
+      "keywords": [
+        "alpaca dovah onboarding",
+        "onboard service to dovah",
+        "dovah sidecar",
+        "alpaca keystore",
+        "alpaca truststore",
+        "gitops dovah values",
+        "end to end onboarding",
+        "workday alpaca"
+      ],
+      "category": "alpaca",
+      "path": "skills/platform-cloud/alpaca-dovah-onboarding",
+      "creator": "doron.brand",
+      "sme": []
+    },
+    {
+      "name": "ecg-troubleshooting",
+      "scope": "talentino",
+      "description": "Troubleshoot ECG (Employee Career Guide) products \u2014 starting with Internal Mobility \u2014 for TIC, IM, Support, and Dev teams. Covers enablement, configuration impact, common issues, and investigation playbooks. Use when the user needs help with ECG information, ECG technical support, or ECG troubleshooting.",
+      "keywords": [
+        "ecg",
+        "ecg troubleshooting",
+        "ecg enablement",
+        "ecg configuration",
+        "ecg support"
+      ],
+      "category": "troubleshooting",
+      "path": "skills/talentino/ecg-troubleshooting",
+      "creator": "itay.bardugo",
+      "sme": []
+    },
+    {
+      "name": "embedded-fetch-suv-testing",
+      "scope": "talentino",
+      "description": "Test Embedded Fetch UI changes on a Workday SUV by publishing the web_components bundle to Artifactory, bumping hs-web-components-bundle in embedded-fetch-wrapper, and patching or live-developing against the SUV via Qbit. Use when testing web_components on SUV, embedded fetch SUV testing, hs-web-components-bundle, suv patch, yarn start --suv, or following the HSCG Embedded Fetch SUV guide.",
+      "keywords": [
+        "embedded fetch",
+        "embedded fetch suv",
+        "web components",
+        "hs-web-components-bundle",
+        "suv patch",
+        "qbit",
+        "suv testing",
+        "artifactory bundle"
+      ],
+      "category": "development",
+      "path": "skills/talentino/embedded-fetch-suv-testing",
+      "creator": "gabrielle.simon",
+      "sme": []
+    },
+    {
+      "name": "design-review",
+      "scope": "talentino",
+      "description": "Review technical design documents for completeness, consistency, and quality against the HiredScore / HS Infrastructure design template. Use when the user asks for a design review, design doc review, architecture review, uses /design-review, or provides a Confluence URL, attached file, repo path, or pasted design doc for feedback before implementation, or asks to add a team learning from a past design review.",
+      "keywords": [
+        "design review",
+        "design doc review",
+        "technical design",
+        "architecture review",
+        "gap analysis",
+        "tradeoffs",
+        "design document",
+        "/design-review",
+        "confluence design doc",
+        "team learnings",
+        "design lesson"
+      ],
+      "category": "documentation",
+      "path": "skills/talentino/design-review",
+      "creator": "gabrielle.simon",
+      "sme": []
+    },
+    {
+      "name": "standalone-fetch-requirements",
+      "scope": "talentino",
+      "description": "Produce two \"Standalone Fetch\" deliverables for any Fetch product (Passive Fetch, Embedded Passive Fetch, Reverse Fetch, Internal Fetch, Embedded Internal Fetch, Dynamic / Interactive Fetch, or Contingent Passive Fetch): (1) a comprehensive Confluence-ready markdown requirements document, and (2) a short 4-column CSV one-pager summarising the same checklist. Captures everything needed to ship the SKU standalone: data contract Brain must produce, Mongo collections, ES indices, configuration YAMLs (including all_environments/config.yml engine block), feature flags, columns, filters, actions, profile sections (Insights / Description / History / Attachments), embedded variant deltas, outreach integrations (Email Service / Paradox / Randstad / RPA), and the Reverse-Fetch sub-tab special case. Use when the user asks to document Standalone Fetch requirements, write a Fetch product spec, prepare a Confluence page for any Fetch variant, or list \"what we need for standalone X fetch\"",
+      "keywords": [
+        "standalone fetch",
+        "fetch requirements",
+        "fetch confluence",
+        "passive fetch",
+        "reverse fetch",
+        "internal fetch",
+        "dynamic fetch"
+      ],
+      "category": "documentation",
+      "path": "skills/talentino/standalone-fetch-requirements",
+      "creator": "mor.yagel",
+      "sme": []
+    },
+    {
+      "name": "sprint-metrics",
+      "scope": "talentino",
+      "description": "Generate a single-file HTML sprint metrics report from Jira — breakdown meter, cycle time (time-in-status per issue plus a bug vs task split), velocity, and sprint goal completion, each with a green/red verdict against the team's targets and an arrow comparing it to the previous sprint. Team defaults (board, placeholder label, sprint-goal label, targets, done and tracked statuses, issue types) live in config/teams.json, so a configured team such as Talentino runs with just --team and answers nothing; a team with no entry gets a short guided intake and a ready-to-commit config block. A closed sprint is reported as of its close date, rebuilt from the Jira changelog, so it reproduces the report generated on closing day instead of drifting as tickets keep moving. Use when the user asks for sprint metrics, a sprint metrics report, sprint KPIs, cycle time, lead time, velocity, breakdown meter, or sprint goal completion for a Jira sprint. Not for epic/investment hierarchy audits — use hs-validate-sprint.",
+      "keywords": [
+        "sprint metrics",
+        "sprint metrics report",
+        "sprint kpi"
+      ],
+      "category": "jira",
+      "path": "skills/talentino/sprint-metrics",
+      "creator": "mor.yagel",
+      "sme": []
+    },
+    {
+      "name": "mongodb-data-sync",
+      "scope": "data-platform",
+      "description": "Sync MongoDB data from production, preprod, production-QA (US), or production-DE legacy / EU cells (EU) to ephemeral mongo or production-QA via Capybara MCP. Triggers Argo workflows (mongo-provisioning, mongo-subset-export, mongo-subset-import-workflows) individually or as a full flow. Export supports sync_mode applicative (sync_anonymized_data) or raw (sync_raw_adaptation_data, Workday-only). Step 1 asks US vs EU region, then the same step-by-step flow as before. Use when the user wants to import mongo data, sync mongo data, export mongo data to S3, provision ephemeral MongoDB for local usage, raw re-adapt subset export, or import from S3 into production-QA or ephemeral mongo.",
+      "keywords": [
+        "mongodb",
+        "mongo",
+        "data import",
+        "data sync",
+        "data export",
+        "raw sync",
+        "sync_mode",
+        "re-adapt",
+        "ephemeral mongo",
+        "production-qa",
+        "mongo-subset-export",
+        "mongo-subset-import",
+        "mongo-provisioning",
+        "mongo data sync"
+      ],
+      "category": "infrastructure",
+      "path": "skills/data-platform/mongodb-data-sync",
+      "creator": "sara.hayun",
+      "sme": []
+    },
+    {
+      "name": "answer-ask-stream",
+      "scope": "platform-stream",
+      "description": "Draft an answer to a question posted in the #hs-ask-platform-stream Slack channel, starting from a Slack message permalink. Fetches the message and its thread from the Slack archive, classifies the topic (long-running workflow questions \u2014 setup_integration, historical_export, readapt \u2014 or integration incidents that need the integration-investigate skill: entity sync delay, unhealthy application, OOM / resource pressure), mines Argo/Groundcover/CircleCI/Jira links for evidence, and loads the matching playbook (integration_long_running_jobs KB, or integration-investigate). Produces a draft reply in chat with cited evidence, next steps, and any info gaps \u2014 never posts to Slack. Use when the user pastes a Slack permalink from the ask channel and wants help triaging or answering the question.",
+      "keywords": [
+        "hs-ask-platform-stream",
+        "ask channel",
+        "question triage",
+        "argo workflows",
+        "slack permalink",
+        "integration-investigate",
+        "entity sync delay",
+        "integration incident"
+      ],
+      "category": "support",
+      "path": "skills/platform-stream/answer-ask-stream",
+      "creator": "ofir.reuven",
+      "sme": []
+    },
+    {
+      "name": "hs-roadmap-capacity-gantt",
+      "scope": "platform-stream",
+      "description": "Build an interactive HTML Gantt / roadmap chart for an engineering team's release period: schedule initiatives across fixed-length sprints, size each by man-month (MM) effort, color by priority, split owned vs cross-team work, and prove the plan fits real per-sprint capacity after vacations, public holidays, and a KTLO reserve. Use whenever the user pastes a roadmap or initiative list (often a spreadsheet copy-paste) and wants a sprint timeline, or talks about sprint capacity, man-months, team availability, vacations/holidays affecting a plan, KTLO cuts, or \"will this fit.\" Also trigger on bare asks like \"help me plan my team's next release\" or \"I need a sprint roadmap\" - the skill then runs a short guided intake (initiatives, sprint range, team capacity, KTLO, vacations) so any engineering manager can use it with zero prep. Relevant for HiredScore / Platform Stream release planning (e.g. \"27R1 roadmap\").",
+      "keywords": [
+        "roadmap gantt",
+        "sprint capacity",
+        "man-months",
+        "release planning",
+        "capacity planning",
+        "sprint roadmap",
+        "team availability",
+        "ktlo",
+        "vacation planning",
+        "27R1"
+      ],
+      "category": "documentation",
+      "path": "skills/platform-stream/hs-roadmap-capacity-gantt",
+      "creator": "noam.elyashiv",
+      "sme": []
+    },
+    {
+      "name": "retro-document",
+      "scope": "platform-stream",
+      "description": "Create a Sprint Retro document on Confluence for the Stream Team. Use when the user asks to create a retro doc, retro page, or sprint retrospective.",
+      "keywords": [
+        "retro",
+        "sprint retro",
+        "retro doc",
+        "retrospective",
+        "stream team",
+        "confluence retro"
+      ],
+      "category": "confluence",
+      "path": "skills/platform-stream/retro-document",
+      "creator": "ofir.reuven",
+      "sme": []
+    },
+    {
+      "name": "integration-workflows",
+      "scope": "platform-stream",
+      "description": "Load context for the integration long-running workflows codebase before working on, debugging, or answering questions about it. Use when the task involves readapt, historical export / historical-export, setup integration / setup-integration, spotlight grades, long running workflow / long_running_workflow, integration workflow, or any related steps, factories, prerequisites, aggregation handlers, or Argo templates in the integration_long_running_jobs repo (and its ops-workflows Argo orchestration). Reads a small always-on index plus only the topic files relevant to the task (progressive disclosure) so context stays small.",
+      "keywords": [
+        "integration workflow",
+        "long running workflow",
+        "long_running_workflow",
+        "integration_long_running_jobs",
+        "readapt",
+        "historical export",
+        "setup integration",
+        "spotlight grades",
+        "argo templates",
+        "aggregation handler",
+        "knowledge base"
+      ],
+      "category": "development",
+      "path": "skills/platform-stream/integration-workflows",
+      "creator": "ofir.reuven",
+      "sme": []
+    },
+    {
+      "name": "gitops-appset-migration",
+      "scope": "platform-cloud",
+      "description": "Migrate a gitops service from per-cell argo-application.yaml files to a single argo-application-set.yaml using a safe 3-PR zero-downtime approach. Use when migrating a service to ApplicationSet, creating an AppSet for a service, consolidating per-cell ArgoCD Applications, or the user mentions AppSet migration, ApplicationSet migration, or cell-to-appset conversion.",
+      "keywords": [
+        "appset",
+        "applicationset",
+        "argocd",
+        "migration",
+        "gitops",
+        "onechart",
+        "argo-application",
+        "cell migration",
+        "tpl",
+        "values layering"
+      ],
+      "category": "gitops",
+      "path": "skills/platform-cloud/gitops-appset-migration",
+      "creator": "victor.swed",
+      "sme": []
+    },
+    {
+      "name": "documate",
+      "scope": "neuron",
+      "description": "Generate a structured, agent-optimized documentation suite for a HiredScore repository. Use when the user wants to create repo documentation from scratch, reorganize existing docs into the standard structure, or mentions documate/documentation generation.",
+      "keywords": [
+        "documentation",
+        "documate",
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "repo docs",
+        "documentation generation",
+        "agent-first docs",
+        "knowledge base"
+      ],
+      "category": "documentation",
+      "path": "skills/neuron/documate",
+      "creator": "daniel.starobinski",
+      "sme": []
+    },
+    {
+      "name": "jira-ticket-quality-checker",
+      "scope": "neuron",
+      "description": "Validate a Jira ticket against HiredScore support/bug guidelines and post a comment listing missing or incomplete fields. Use when the user asks to check a ticket, validate ticket quality, review a bug report, or ensure a ticket follows guidelines.",
+      "keywords": [
+        "jira ticket quality",
+        "ticket checker",
+        "ticket guidelines",
+        "check ticket",
+        "validate ticket",
+        "ticket quality comment",
+        "missing fields",
+        "ticket review"
+      ],
+      "category": "jira",
+      "path": "skills/neuron/jira-ticket-quality-checker",
+      "creator": "daniel.starobinski",
+      "sme": []
+    },
+    {
+      "name": "hs-wd-skills-backfill",
+      "scope": "neuron",
+      "description": "Run and track WD Skills historical enrichment backfills end-to-end. Use when explicitly triggered to start a new backfill, check backfill status, or update the Confluence runbook. Agent drives the conversation: presents Jenkins URL, collects inputs, monitors progress via Groundcover, and updates the runbook.",
+      "keywords": [
+        "wd-skills-backfill"
+      ],
+      "category": "support",
+      "path": "skills/neuron/hs-wd-skills-backfill",
+      "creator": "lior.tamary",
+      "sme": []
+    },
+    {
+      "name": "hs-check-open-source-repo",
+      "scope": "default",
+      "description": "Decide whether a third-party open source library is approved for use at HiredScore by checking its repository against the HSDEV \"Selecting an Open Source Library\" Confluence policy. Resolves a github.com / pypi / npm / crates.io / pkg.go.dev URL to its source repo, gathers license, security advisories, freshness, contributors, stars, tests, hosting, and dependency signals, applies hard thresholds, and returns a final APPROVED or REJECTED verdict with a per-criterion breakdown. Use when the user shares a repo or package URL and asks \"is this library approved?\", \"can we use this open source repo?\", \"vet this dependency\", \"check if we can use this package\", or asks about the HiredScore open source policy.",
+      "keywords": [
+        "open source",
+        "vet library",
+        "approve library",
+        "third-party",
+        "dependency policy",
+        "license check",
+        "open source policy",
+        "github repo review"
+      ],
+      "category": "security",
+      "path": "skills/default/hs-check-open-source-repo",
+      "creator": "lidor.jacobshtamm",
+      "sme": []
+    },
+    {
+      "name": "psdev-oncall",
+      "scope": "ps-dev",
+      "description": "PS Dev on-call checkpoint and Slack alert triage tool. Fetches alerts from public channels (#ps_dev_errors, #ps_dev_critical, etc.) to generate a grouped incident report tracking FIRING/RESOLVED states per client. Includes interactive options to create selected Jira tickets and hand off investigation via copy-paste for a new chat or optional inline skill chaining (hs-investigate-alert, integration-investigate, validate-account-resources). Use when the user types psdev-oncall, wants an on-call checkpoint, or needs a triage summary.",
+      "keywords": [
+        "psdev",
+        "on-call",
+        "oncall",
+        "checkpoint",
+        "alert triage",
+        "slack alerts",
+        "critical alerts",
+        "integration alerts",
+        "firing resolved",
+        "incident summary",
+        "shift checkpoint",
+        "active incidents",
+        "shift report"
+      ],
+      "category": "support",
+      "path": "skills/ps-dev/psdev-oncall",
+      "creator": "lidor.eliyahushelef",
+      "sme": []
+    },
+    {
+      "name": "client-tickets",
+      "scope": "ps-dev",
+      "description": "Allows browsing client tickets using the local HSAccountSettings information and the Jira MCP. Provide a client and an environment and the skill will fetch all potential matches (the provided client name will be matched against both the account_id and the account name and aliases), if found it will then reach out to Jira and collect all relevant ps-dev tickets as well as support and dev tickets and display them along with a breakdown of the ticket reporter and assignee. Issues that match Jira only outside summary/description, or mention the client only as a negative reference (e.g. unable to replicate on that tenant), are listed under an optional Potential Matches section at the end instead of the main tables.",
+      "keywords": [
+        "ps-dev",
+        "jira",
+        "client",
+        "client tickets",
+        "codename",
+        "environment",
+        "preprod",
+        "staging",
+        "read-only",
+        "implementation",
+        "integration activation",
+        "export",
+        "adaptation",
+        "rpa",
+        "implementers",
+        "assignee",
+        "implementation manager",
+        "all tickets",
+        "epic",
+        "HSDLV",
+        "HSSPT",
+        "HSDEV",
+        "BP",
+        "business process",
+        "flagged",
+        "impediment",
+        "potential matches",
+        "false positive",
+        "negative reference",
+        "unable to replicate"
+      ],
+      "category": "jira",
+      "path": "skills/ps-dev/client-tickets",
+      "creator": "yuli.tsypin",
+      "sme": []
+    },
+    {
+      "name": "connect-team-retro",
+      "scope": "connect-team",
+      "description": "Facilitate HS Core Connect team sprint retros: create the next Confluence page under HSCG Sprint Retro from the team template, carry forward New Action Items from the previous retro into Previous Action Items, guide the facilitator section-by-section via AskQuestion, and publish updates via Confluence MCP. Jira-dependent sections stay empty for manual fill (v1). Use when the user invokes /connect-team-retro, asks to start a sprint retro, or prepare the Connect team retro doc.",
+      "keywords": [
+        "sprint retro",
+        "retrospective",
+        "connect team",
+        "core connect",
+        "HSCG",
+        "confluence retro",
+        "action items",
+        "connect-team-retro",
+        "/connect-team-retro"
+      ],
+      "category": "confluence",
+      "path": "skills/connect-team/connect-team-retro",
+      "creator": "yotam.manne",
+      "sme": [
+        "yotam.manne"
+      ]
+    },
+    {
+      "name": "connect-team-sprint-planning",
+      "scope": "connect-team",
+      "description": "End-to-end sprint planning for the HS Core Connect Jira team: reads a local team config, calculates capacity from days-off input, fetches and quick-grooms the backlog, guides interactive ticket selection with a live capacity counter, creates the sprint in Jira, clones standing placeholder tickets, and moves everything in. Use when the user invokes /connect-team-sprint-planning, says \"plan sprint\", \"sprint planning\", \"plan the next sprint\", \"prepare sprint\", \"create sprint for\", or \"fill the sprint\".",
+      "keywords": [
+        "sprint planning",
+        "plan sprint",
+        "create sprint",
+        "sprint capacity",
+        "backlog grooming",
+        "connect team",
+        "core connect",
+        "HSDEV sprint",
+        "connect-team-sprint-planning",
+        "/connect-team-sprint-planning"
+      ],
+      "category": "jira",
+      "path": "skills/connect-team/connect-team-sprint-planning",
+      "creator": "tal.tzfira",
+      "sme": [
+        "tal.tzfira"
+      ],
+      "jira": "HSDEV-47446"
+    },
+    {
+      "name": "hs-bump-artifactory-tag",
+      "scope": "default",
+      "description": "Bump or promote an image tag in Workday Artifactory. Use when the user asks to bump an artifactory docker image tag, promote an image tag, or run devops-artifactory-bump-tag.",
+      "keywords": [
+        "artifactory bump tag",
+        "bump image tag",
+        "promote image tag",
+        "devops-artifactory-bump-tag",
+        "artifactory tag promotion",
+        "bump artifactory",
+        "artifactory image promote"
+      ],
+      "category": "artifactory",
+      "path": "skills/default/hs-bump-artifactory-tag",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "hs-search-artifactory-docker",
+      "scope": "default",
+      "description": "Search for Docker image tags in Workday Artifactory using JFrog CLI. Use when the user asks to find available image versions, check if a Docker image tag exists in Artifactory, or needs to pick an image version from the registry.",
+      "keywords": [
+        "artifactory docker search",
+        "find docker image tag",
+        "list image versions",
+        "jfrog cli search",
+        "check tag exists",
+        "list.manifest.json",
+        "jf rt s"
+      ],
+      "category": "artifactory",
+      "path": "skills/default/hs-search-artifactory-docker",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "psdev-oncall-tracker",
+      "scope": "ps-dev",
+      "description": "Scan Groundcover logs for integration task errors (hs_export, squid, hs_workflows, ats_actions) over the last 24h across preprod and production in US and EU, group by client/account, classify severity, categorize issue types, and produce a tracked issue table with per-row Jira create links or buttons. Use when starting an oncall shift, reviewing integration health, or generating a shift handoff report.",
+      "keywords": [
+        "oncall",
+        "psdev",
+        "integration issues",
+        "hs_export",
+        "squid",
+        "hs_workflows",
+        "ats_actions",
+        "issue tracker",
+        "shift report",
+        "groundcover"
+      ],
+      "category": "troubleshooting",
+      "path": "skills/ps-dev/psdev-oncall-tracker",
+      "creator": "benjamin.salcedoaven",
+      "sme": []
+    },
+    {
+      "name": "validate-account-resources",
+      "scope": "ps-dev",
+      "description": "Groundcover MCP: analyze workload CPU/memory and OOMs, recommend GitOps resource changes (raise, lower, or hold). Requires workload and environment; if cluster cannot be inferred from Groundcover, ask for cluster (cell, environment, region). Default 5-day window. Apply YAML only when the integration GitOps repo is on gitops_master (clone folder name may vary); else guide the user and put suggestions in output. Use for OOM investigation, rightsizing, or validating account resources vs usage.",
+      "keywords": [
+        "groundcover",
+        "gitops",
+        "resources",
+        "oom",
+        "rightsizing",
+        "workload"
+      ],
+      "category": "observability",
+      "path": "skills/ps-dev/validate-account-resources",
+      "creator": "benjamin.salcedoaven",
+      "sme": []
+    },
+    {
+      "name": "hs-validate-sprint",
+      "scope": "org",
+      "description": "Activate via `/validate-sprint`. HTML audit of HSDEV teams' current sprint + N previous (max 12). Strict Compliant = Epic linked to Investment + New Feature, ticket has real assignee + non-zero estimate. Buckets: Compliant, missing Epic, Epic missing Investment, Epic missing New Feature, DNU initiative (\"DNU\" in Investment summary, case-sensitive); plus No-assignee / No-estimate pills. Chained Group \u2192 Team \u2192 Sprint \u2192 Assignee dropdowns + multi-select bucket chips + hygiene toggles, all AND-combined; `svc-hs-defassignee` = unassigned. Sticky capacity alert flags humans over 55h of remaining work (Done/bot excluded). Unscoped invocations auto-detect the caller's team from Jira and confirm the sprint via `AskQuestion`; passing any scope flag stays fully non-interactive. Scope via `--group` / `--team` / `--board-id`; depth via `--previous-sprints`. Use for sprint compliance audits, epic hierarchy checks, per-assignee workload reviews, or hunting orphan / DNU-initiative tickets. Don't use for non-HSDEV projects.",
+      "keywords": [
+        "validate sprint",
+        "sprint compliance audit",
+        "investment hierarchy",
+        "missing parent link",
+        "capacity overload",
+        "orphan tickets",
+        "no assignee",
+        "per-assignee filter",
+        "auto-detect team"
+      ],
+      "category": "jira",
+      "path": "skills/org/hs-validate-sprint",
+      "creator": "or.hasson",
+      "sme": []
+    },
+    {
+      "name": "hs-daily",
+      "scope": "org",
+      "description": "Activate via `/hs-daily`. Builds one person's daily stand-up brief in plain Markdown \u2014 what you did yesterday (Jira worklogs, status changes, issues you touched), what you'll do today (open active-sprint issues plus carryover), blockers, and the critical Slack messages you were in. Deterministic output; Slack is optional and degrades gracefully. Defaults to the Jira token owner, or pass `--user` / `--email`; Sunday rolls the window back over the weekend. Use for `/hs-daily`, \"what did I do yesterday\", \"prep my standup\", \"my daily scrum\", or \"daily for <user>\". Not a team-wide sprint dashboard \u2014 use the sprint-status or validate-sprint skills for that.",
+      "keywords": [
+        "daily",
+        "daily scrum",
+        "standup",
+        "stand-up",
+        "what did i do yesterday",
+        "what i will do today",
+        "my daily",
+        "daily update",
+        "jira worklog",
+        "my tickets",
+        "slack mentions",
+        "standup prep",
+        "per user",
+        "per team"
+      ],
+      "category": "jira",
+      "path": "skills/org/hs-daily",
+      "creator": "or.hasson",
+      "sme": []
+    },
+    {
+      "name": "hs-get-workday-test-data",
+      "scope": "ps-tic",
+      "description": "Fetch 3 candidates (with job applications), 3 requisition IDs, and 3 employee Workday IDs from a Workday implementation tenant for testing. Prompts for client name and cell ID; environment is always preprod. Uses application_updates for candidates/reqs and req_association (HiredScore_Requisition_Association) for employee IDs via OAuth2. Use when setting up test data for a new client or debugging HiredScore Workday integration.",
+      "keywords": [
+        "workday",
+        "test data",
+        "requisitions",
+        "candidates",
+        "employees",
+        "workers",
+        "managers",
+        "recruiters",
+        "raas",
+        "implementation tenant",
+        "preprod"
+      ],
+      "category": "workday",
+      "path": "skills/ps-tic/hs-get-workday-test-data",
+      "creator": "osnat.orchan",
+      "sme": []
+    },
+    {
+      "name": "hs-manage-dev-env",
+      "scope": "org",
+      "description": "Create, redeploy, and delete HiredScore development environments via the Dev Env API (FastAPI + ArgoCD). Use when the user wants to spin up a dev env, deploy a service branch, configure databases or message brokers, authenticate to an env, or troubleshoot dev env issues.",
+      "keywords": [
+        "create dev env",
+        "deploy dev environment",
+        "dev-env api",
+        "argocd environment",
+        "delete dev env",
+        "redeploy environment",
+        "port forward dev env",
+        "dev env ttl"
+      ],
+      "category": "deployment",
+      "path": "skills/org/hs-manage-dev-env",
+      "creator": "uri.fridland",
+      "sme": []
+    },
+    {
+      "name": "hs-clone-demo-account-settings",
+      "scope": "org",
+      "description": "Clone all HSAccountSettings and integration gitops configuration from a source account to a target account (typically for demo/trial tenant onboarding), applying identity-key preservation, secret-path rewriting, and tenant/datacenter substitutions. Creates PRs in HSAccountSettings and integration gitops. Use when onboarding a new demo or production tenant by copying config from an existing one.",
+      "keywords": [
+        "clone account",
+        "account settings",
+        "tenant clone",
+        "copy account config",
+        "onboard tenant",
+        "hsa clone",
+        "account migration",
+        "demo account"
+      ],
+      "category": "support",
+      "path": "skills/org/hs-clone-demo-account-settings",
+      "creator": "uri.fridland",
+      "sme": []
+    },
+    {
+      "name": "integration-workflows-pin-branch",
+      "scope": "platform-stream",
+      "description": "Set up a two-branch test harness for integration-long-running-workflows changes in ops-workflows. Creates a changes branch (image tag bump for Python repo changes, or direct Argo/Helm edits) and a pin branch that overrides one dev cell to track the changes branch, then commits, pushes, and opens a PR on the pin branch. Use when testing ops-workflows or integration_long_running_jobs changes before merging to master.",
+      "keywords": [
+        "test branch",
+        "pin branch",
+        "argo pin",
+        "ops-workflows test",
+        "image tag bump",
+        "dev environment pin"
+      ],
+      "category": "deployment",
+      "path": "skills/platform-stream/integration-workflows-pin-branch",
+      "creator": "ofir.reuven",
+      "sme": []
+    },
+    {
+      "name": "integration-gitops-master-pin-branch",
+      "scope": "platform-stream",
+      "description": "Set up a two-branch test harness for changes to the integration repo (gitops_master branch). Creates a changes branch (pushed immediately even if empty) and a pin branch that overrides the targetRevision of a specific client's ArgoCD Application YAML in argocd/<cell>/ to point at the changes branch, then commits, pushes, and opens a PR on the pin branch targeting gitops_master. Use when testing a new integration_tag, chart config, or argocd/infra changes on a specific client or env before merging to gitops_master.",
+      "keywords": [
+        "integration test branch",
+        "integration pin branch",
+        "integration_tag",
+        "gitops_master pin",
+        "argocd targetRevision",
+        "client pin",
+        "env pin",
+        "integration image tag"
+      ],
+      "category": "deployment",
+      "path": "skills/platform-stream/integration-gitops-master-pin-branch",
+      "creator": "ofir.reuven",
+      "sme": []
+    },
+    {
+      "name": "hs-apply-wd-docker-standard",
+      "scope": "org",
+      "description": "Migrate a Dockerfile to Workday's Docker standards: rebase onto the RBVM-approved Amazon Linux 2023 base from Artifactory (docker-dev-artifactory.workday.com/ambt/amazonlinux-2023-multiarch), apply Docker Security Standard hardening (non-root UID 10001, no SSH or secrets, dnf cache hygiene, Workday Root CA, multi-stage builder/final), and route third-party images through DRDRE / docker-public-artifactory. Use when the user wants to make a Dockerfile Workday or RBVM compliant, migrate a base image to Amazon Linux 2023 (AL2023), harden a container to the Workday Docker Security Standard, or convert a Debian, Alpine, Ubuntu, or ECR Dockerfile to approved Artifactory base images. Not for a plain FROM registry remap - use dockerfile-image-migration for that.",
+      "keywords": [
+        "dockerfile",
+        "workday docker standard",
+        "amazon linux 2023",
+        "al2023",
+        "rbvm",
+        "drdre",
+        "docker security standard",
+        "harden container",
+        "artifactory base image",
+        "non-root user",
+        "migrate dockerfile",
+        "amazonlinux-2023-multiarch"
+      ],
+      "category": "artifactory",
+      "path": "skills/org/hs-apply-wd-docker-standard",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "hs-create-new-account",
+      "scope": "ps-tic",
+      "description": "Create a HiredScore Customer Tenant Provisioning Jira ticket in HSDLV by gathering required fields interactively or pre-filling from a Statement of Work (SOW) PDF when provided, validating inputs, and creating the ticket. Optionally moves the ticket to Selected for Development to trigger automated provisioning. Use when onboarding a new customer account.",
+      "keywords": [
+        "account creation",
+        "customer tenant",
+        "provisioning",
+        "jira",
+        "hsdlv",
+        "new account",
+        "onboarding",
+        "workday tenant",
+        "statement of work",
+        "sow"
+      ],
+      "category": "workday",
+      "path": "skills/ps-tic/hs-create-new-account",
+      "creator": "osnat.orchan",
+      "sme": []
+    },
+    {
+      "name": "hs-generate-endpoints",
+      "scope": "ps-tic",
+      "description": "Generate a PDF listing all client-specific URL endpoints (Integration Endpoints, SSO Entity ID/SP/ACS/Logout, and optionally HM<>TA) for both Staging and Production, saved by default to ~/Downloads/<client-name>-url-endpoints.pdf. Takes a client name as input. Use when onboarding a new client and you need to hand off SSO/integration directions, or whenever asked to generate, create, or export a client's URL endpoints as a PDF.",
+      "keywords": [
+        "endpoints",
+        "client urls",
+        "sso urls",
+        "integration events",
+        "account creation",
+        "hm<>ta",
+        "pdf"
+      ],
+      "category": "workday",
+      "path": "skills/ps-tic/hs-generate-endpoints",
+      "creator": "osnat.orchan",
+      "sme": []
+    },
+    {
+      "name": "initiative-tracker-manager",
+      "scope": "platform-stream",
+      "description": "Create and maintain a Stream initiative's Confluence Initiative Tracker (per the Stream Initiative Lifecycle). On first run it creates the tracker from the Initiative Tracker Template and fills the Initiative Details, Quick Links and Project Content (milestones/KPIs). On later runs it syncs the tracker's Tasks List from the initiative's Jira epic \u2014 adds new tickets and refreshes statuses. Use when the user wants to start tracking a Stream initiative, or update/sync an existing initiative tracker's tickets and statuses.",
+      "keywords": [
+        "initiative tracker",
+        "project management",
+        "jira epic sync",
+        "milestones",
+        "stream initiative",
+        "tracker update"
+      ],
+      "category": "confluence",
+      "path": "skills/platform-stream/initiative-tracker-manager",
+      "creator": "ofir.reuven",
+      "sme": []
+    },
+    {
+      "name": "initiative-spec-and-design",
+      "scope": "platform-stream",
+      "description": "Create a Tech Spec or a Design document for a Stream initiative (per the Stream Initiative Lifecycle). Asks which document to create, brainstorms and plans the content with the user first, then creates the page under the Stream Team Space \u2014 a Tech Spec from the Tech Spec Template, a Design as a free-form doc \u2014 and links it back into that initiative's Initiative Tracker Quick Links. Use when the user wants to write/create a tech spec or a design for a Stream initiative.",
+      "keywords": [
+        "tech spec",
+        "design doc",
+        "initiative doc",
+        "tech spec template",
+        "stream initiative",
+        "confluence"
+      ],
+      "category": "confluence",
+      "path": "skills/platform-stream/initiative-spec-and-design",
+      "creator": "ofir.reuven",
+      "sme": []
+    },
+    {
+      "name": "initiative-ticket-breakdown",
+      "scope": "platform-stream",
+      "description": "Brainstorm a Stream initiative's approved Design into a set of well-scoped Jira tickets \u2014 for each, a title, a short description, and a short Definition of Done. It does NOT create Jira tickets; it produces ready-to-file ticket definitions in chat that the user creates via Marvin on Slack. Use when the user wants to break an initiative/design down into tickets, or draft ticket titles/descriptions/DoDs for an epic.",
+      "keywords": [
+        "ticket breakdown",
+        "jira tickets",
+        "definition of done",
+        "dod",
+        "epic breakdown",
+        "marvin"
+      ],
+      "category": "jira",
+      "path": "skills/platform-stream/initiative-ticket-breakdown",
+      "creator": "ofir.reuven",
+      "sme": []
+    },
+    {
+      "name": "devops-image-enforce-30d",
+      "scope": "platform-cloud",
+      "description": "Diagnose why an RBVM 30-day image rebuild did not refresh the published Artifactory branch tag (usually `:master`) even when image-build-push built and RELEASE-promoted the SHA. Covers the SHA vs branch-tag split, `cicd/repository-meta-data/<repo>/metadata-multi.yaml` `postProcess.tag`, Groundcover logs on production-cicd/image-build-push, `[build]` retrigger, and skopeo verification. Use when image-tag-tracker rebuilt a Dockerfile but `:master` is still old, RBVM image age is stale, a `[build]` retrigger did not move the branch tag, or postProcess/metadata-multi.yaml tagging is in question.",
+      "keywords": [
+        "30-day image rebuild",
+        "image-tag-tracker",
+        "postProcess.tag",
+        "metadata-multi.yaml",
+        "image-build-push",
+        "master tag not updated",
+        "RBVM image age",
+        "[build] retrigger"
+      ],
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-image-enforce-30d",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-argo-apps-health",
+      "scope": "platform-cloud",
+      "description": "Daily oncall health check for ArgoCD Applications, ApplicationSets, and the argocd-application-controller across one or more regions/cplane clusters. Orchestrates three sub-skills (argo-health-app-rca, argo-health-appset-render, argo-health-controller) that write deterministic JSON findings to /tmp/argo-health/<cluster>/, then runs disk-level jq/grep filtering to load only P0/P1 critical findings into context before producing a prioritized remediation report. Use when running the daily ArgoCD health oncall, triaging ArgoCD sync/health issues across clusters, or asked to check ArgoCD Applications/ApplicationSets/controller health for a region or cluster list.",
+      "keywords": [
+        "argocd",
+        "oncall",
+        "argo apps health",
+        "applicationset",
+        "application controller",
+        "sync failure",
+        "cplane",
+        "rca",
+        "triage"
+      ],
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-argo-apps-health",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "argo-health-app-rca",
+      "scope": "platform-cloud",
+      "description": "Sub-skill of devops-oncall-argo-apps-health that runs deterministic kubectl/jq scripts against ArgoCD Applications on a single cplane cluster context, classifies OutOfSync/Unhealthy Applications into P2 (unready resource, missing Git ref) or P3 (Kyverno/mutating-webhook expected diff), traces app-of-apps/appset parents to their failing children, and writes strict JSON findings to /tmp/argo-health/<cluster>/app_health.json. Use only when invoked by the router as a lightweight sub-agent for one context - do not run standalone unless explicitly asked to check a single cluster's Application health.",
+      "keywords": [
+        "argocd application",
+        "outofsync",
+        "unhealthy application",
+        "kyverno diff",
+        "app-of-apps",
+        "root cause analysis",
+        "argo health sub-skill"
+      ],
+      "category": "sre",
+      "path": "skills/platform-cloud/argo-health-app-rca",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "argo-health-appset-render",
+      "scope": "platform-cloud",
+      "description": "Sub-skill of devops-oncall-argo-apps-health that runs a deterministic kubectl/jq script against ArgoCD ApplicationSets on a single cplane cluster context, classifies rendering failures (missing generator variables, Go template syntax errors, cluster-generator API connection errors) as P1, and writes strict JSON findings to /tmp/argo-health/<cluster>/appset_health.json. Use only when invoked by the router as a lightweight sub-agent for one context - do not run standalone unless explicitly asked to check a single cluster's ApplicationSet health.",
+      "keywords": [
+        "applicationset",
+        "appset rendering",
+        "generator error",
+        "go template error",
+        "cluster generator",
+        "argo health sub-skill"
+      ],
+      "category": "sre",
+      "path": "skills/platform-cloud/argo-health-appset-render",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "argo-health-controller",
+      "scope": "platform-cloud",
+      "description": "Sub-skill of devops-oncall-argo-apps-health that runs a deterministic kubectl/jq script against the argocd-application-controller pods on a single cplane cluster context, detecting restarts/CrashLoopBackOff, OOMKilled events, and resource starvation (CPU throttling risk, Pending/unschedulable pods) - all classified P0 since a controller outage blocks all syncs cluster-wide. Writes strict JSON findings to /tmp/argo-health/<cluster>/controller_health.json. Use only when invoked by the router as a lightweight sub-agent for one context - do not run standalone unless explicitly asked to check a single cluster's ArgoCD controller health.",
+      "keywords": [
+        "argocd controller",
+        "application-controller",
+        "crashloopbackoff",
+        "oomkilled",
+        "resource starvation",
+        "argo health sub-skill"
+      ],
+      "category": "sre",
+      "path": "skills/platform-cloud/argo-health-controller",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "devops-oncaller-es-cluster",
+      "scope": "platform-cloud",
+      "description": "Daily oncall health sweep for every AWS OpenSearch domain (pipeline, typeahead, brain, logging families) across dev/preprod/production. Orchestrates three sub-skills (es-health-cluster-state, es-health-throttle-errors, es-health-config-drift) that write deterministic JSON findings to /tmp/es-health/<domain>/, then runs disk-level jq filtering to load only P0/P1 critical findings into context before producing a prioritized remediation report. Use when running the daily OpenSearch cluster health oncall, proactively checking for shard-headroom/JVM/config-drift issues before they page, or asked to check OpenSearch domain health for an env/region/family list.",
+      "keywords": [
+        "opensearch",
+        "elasticsearch",
+        "oncall",
+        "es cluster health",
+        "cluster status yellow",
+        "shard headroom",
+        "iam throttle",
+        "config drift",
+        "daily sweep"
+      ],
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncaller-es-cluster",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "es-health-cluster-state",
+      "scope": "platform-cloud",
+      "description": "Sub-skill of devops-oncaller-es-cluster that runs a deterministic aws/awscurl/jq script against a single AWS OpenSearch domain, checking CloudWatch cluster-status/node/disk/JVM/snapshot metrics plus live SigV4 shard-headroom (active primaries vs max_shards_per_node) to classify P0 (red, node loss, disk exhaustion, snapshot failure) and P1 (sustained yellow, JVM pressure, shard headroom, CPU) findings, and writes strict JSON to /tmp/es-health/<domain>/cluster_state.json. Use only when invoked by the router as a lightweight sub-agent for one domain - do not run standalone unless explicitly asked to check a single OpenSearch domain's cluster-state health.",
+      "keywords": [
+        "opensearch cluster health",
+        "cluster status red",
+        "jvm memory pressure",
+        "shard headroom",
+        "max_shards_per_node",
+        "es health sub-skill"
+      ],
+      "category": "sre",
+      "path": "skills/platform-cloud/es-health-cluster-state",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "es-health-throttle-errors",
+      "scope": "platform-cloud",
+      "description": "Sub-skill of devops-oncaller-es-cluster that runs a deterministic aws/jq script against a single AWS OpenSearch domain, checking CloudWatch 4xx/5xx/threadpool-rejection/latency metrics against baseline thresholds to classify P0 (5xx, threadpool rejections, high 4xx rate) and P1 (sustained 4xx above baseline - the IAM concurrent-identity throttle signature, high search latency) findings, and writes strict JSON to /tmp/es-health/<domain>/throttle_health.json. Use only when invoked by the router as a lightweight sub-agent for one domain - do not run standalone unless explicitly asked to check a single OpenSearch domain's request-layer health.",
+      "keywords": [
+        "opensearch throttling",
+        "iam concurrent identity",
+        "4xx rate",
+        "threadpool rejected",
+        "search latency",
+        "es health sub-skill"
+      ],
+      "category": "sre",
+      "path": "skills/platform-cloud/es-health-throttle-errors",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "es-health-config-drift",
+      "scope": "platform-cloud",
+      "description": "Sub-skill of devops-oncaller-es-cluster that runs a deterministic aws/jq script comparing a single AWS OpenSearch domain's live describe-domain config (dedicated masters, node count, EBS size/throughput, engine version) against its sibling cells in the same env/region/family, classifying capacity-reducing drift (missing dedicated masters, fewer nodes, smaller EBS than siblings) as P1 and pending maintenance/config-change state as P2, and writes strict JSON to /tmp/es-health/<domain>/config_drift.json. Use only when invoked by the router as a lightweight sub-agent for one domain - do not run standalone unless explicitly asked to check a single OpenSearch domain's config drift against its siblings.",
+      "keywords": [
+        "opensearch config drift",
+        "dedicated master",
+        "sibling cell comparison",
+        "ebs sizing",
+        "terragrunt drift",
+        "es health sub-skill"
+      ],
+      "category": "sre",
+      "path": "skills/platform-cloud/es-health-config-drift",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-opensearch",
+      "scope": "platform-cloud",
+      "description": "SRE oncall triage for OpenSearch typeahead PagerDuty alerts \u2014 parse alert labels, generate a self-contained CloudWatch diagnostic shell script, and provide RCA verdict with terragrunt config path. Use when a PagerDuty alert fires for OpenSearch typeahead (red/yellow status, free storage, CPU, search latency).",
+      "keywords": [
+        "opensearch",
+        "typeahead",
+        "pagerduty",
+        "cluster status red",
+        "search latency",
+        "rca"
+      ],
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-opensearch",
+      "creator": "valeriy.soloviov",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-external-dns",
+      "scope": "platform-cloud",
+      "description": "Oncall health check for the ExternalDNS controllers (external-dns writing to Route53, external-dns-cf writing to Cloudflare) across one or more cluster contexts. Runs a deterministic kubectl/curl/jq script per cluster that checks controller pod health, scrapes external_dns_controller_last_sync_timestamp_seconds and external_dns_registry_errors_total/external_dns_source_errors_total from /metrics, and greps logs for throttling/auth/TXT-ownership errors, writing findings to /tmp/external-dns-health/<cluster>/ with P0-P3 severity before filtering on disk. Use when triaging ExternalDNSCloudflareNoRecentSync or ExternalDNSRegistryErrors alerts, running an ExternalDNS oncall sweep across clusters, or investigating stale/failed DNS record sync to Cloudflare or Route53.",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-external-dns",
+      "keywords": [
+        "external-dns",
+        "cloudflare",
+        "route53",
+        "dns sync",
+        "registry txt record",
+        "dns oncall",
+        "karpenter eviction",
+        "dns controller"
+      ],
+      "creator": "ai-agent",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-wiz-sensor",
+      "scope": "platform-cloud",
+      "description": "Oncall health check for the Wiz security-sensor DaemonSet's node coverage on EKS clusters, reproducing the WizSensorMissingOnNode PromQL rule (Ready node with no Running wiz-sensor-* pod for 30m+) via deterministic kubectl/jq scripts that write JSON findings to /tmp/wiz-sensor-health/<cluster>/, then filter on disk before loading only P0/P1 findings into context. Use when investigating or triaging a WizSensorMissingOnNode alert, checking Wiz security sensor coverage across nodes/clusters, or asked to verify the wiz-sensor DaemonSet is running on every node in a region or cluster list.",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-wiz-sensor",
+      "keywords": [
+        "wiz",
+        "wiz sensor",
+        "security sensor",
+        "daemonset",
+        "node coverage",
+        "security oncall",
+        "coverage gap",
+        "wizsensormissingonnode"
+      ],
+      "creator": "ai-agent",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-argo-workflows",
+      "scope": "platform-cloud",
+      "description": "Oncall triage for the Argo Workflows workflow-controller (namespace \"argo\" on the legacy services-qa/services-preprod/services-production-big/services-production-de/production-cicd clusters) - responds to the ArgoWorkflowsControllerError alert (argo_workflows_error_count{cause=\"OperationPanic\"}). Runs a deterministic kubectl/jq script per cluster that checks controller pod health (CrashLoopBackOff, OOMKilled, Pending), greps logs for the OperationPanic stack trace, leader-election churn, and Postgres archive errors, and samples workqueue_depth_gauge - writing severity-classified JSON findings to /tmp/argo-workflows-health/<cluster>/findings.json, then filters on disk before loading only P0/P1 into context. Use when triaging an ArgoWorkflowsControllerError alert or checking Argo Workflows controller health - distinct from devops-oncall-argo-apps-health, which covers ArgoCD's argocd-application-controller (a different component entirely).",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-argo-workflows",
+      "keywords": [
+        "argo workflows",
+        "workflow-controller",
+        "ops-workflows",
+        "workflow errors",
+        "operationpanic",
+        "argo oncall",
+        "controller panic",
+        "workqueue depth"
+      ],
+      "creator": "ai-agent",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-capybara-platform",
+      "scope": "platform-cloud",
+      "description": "Oncall triage for the Capybara platform's cell/tenant-mapping producer-side health: cell account capacity (CellAccountsCritical), the CER status SQS consumer (CerStatusConsumerDown), the tenant-mapping-ddb-updater Argo Workflow's own failures (TenantMappingDdbUpdaterWorkflowFailed), and the tenant-mapping-reader service's DynamoDB/HTTP health (TenantMappingReaderDynamoDBThrottling, TenantMappingReaderHTTP5xxErrors). Runs deterministic kubectl/curl/jq scripts per alert type, writes JSON findings to /tmp/capybara-platform-health/<cluster>/, filters to P0/P1 before loading into context, then produces a prioritized remediation report. Use when triaging any of these five alert types, running a Capybara platform oncall health check, or diagnosing why the tenant-mapping DDB updater workflow failed (for re-triggering it, delegate to execute-tenant-mapping-dynamodb-updater; for WD Envoy proxy consumer-side symptoms like TENANT_NOT_FOUND/CACHE_LOAD_FAILED, delegate to dynamodb-4-proxy-runbook).",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-capybara-platform",
+      "keywords": [
+        "capybara",
+        "tenant-mapping",
+        "cell capacity",
+        "cer status consumer",
+        "dynamodb throttling",
+        "argo workflow failure",
+        "tenant-mapping-reader",
+        "cell expansion"
+      ],
+      "creator": "ai-agent",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-alertmanager",
+      "scope": "platform-cloud",
+      "description": "Oncall health check for the vmalertmanager-victoria-metrics HA cluster (VictoriaMetrics Alertmanager) itself \u2014 the alerting/delivery pipeline that pages on-call for everything else. Runs deterministic kubectl/curl checks directly against each pod's own Alertmanager HTTP API and /metrics (never via the PromQL/Groundcover pipeline it is diagnosing, to avoid circular dependency), classifies findings by severity, writes them to disk under /tmp/alertmanager-health/<cell>/findings.json, then filters on disk before loading only critical findings into context. Use when triaging AlertmanagerClusterDown, AlertmanagerClusterFailedToSendAlerts, or AlertmanagerMembersInconsistent alerts, checking whether a cell's Alertmanager gossip cluster is split, or confirming notification delivery (e.g. Slack) is healthy for a production/preprod cell.",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-alertmanager",
+      "keywords": [
+        "alertmanager",
+        "vmalertmanager",
+        "victoria-metrics",
+        "gossip cluster",
+        "alert delivery",
+        "meta-monitoring",
+        "notification failure",
+        "oncall"
+      ],
+      "creator": "ai-agent",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-certificates",
+      "scope": "platform-cloud",
+      "description": "Oncall triage for cluster certificate health \u2014 cert-manager controller/webhook/cainjector state, individual Certificate/CertificateRequest resources, and blackbox-exporter SSL endpoint expiry probes. Runs deterministic kubectl/openssl/jq scripts, writes findings to /tmp/certificates-health/<cluster>/, then filters on disk to load only P0/P1 findings before producing a prioritized remediation report. Use when triaging CertManagerAbsent, CertManagerCertNotReady, CertificateExpiry, CertManagerWebhookCAExpiry, or CriticalBlackboxSSLCertExpiry alerts, or when asked to check cert-manager/TLS cert health for a cluster. Not for Workday Alpaca certificate rotation (see dovah-sidecar/hs-alpaca) or Cloudflare AOP/ACM leaf-cert coverage (AopLeafCoverageDrop \u2014 a separate ACM/YACE-based mechanism, out of scope here).",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-certificates",
+      "keywords": [
+        "cert-manager",
+        "certificate expiry",
+        "blackbox ssl probe",
+        "oncall",
+        "tls certificate",
+        "webhook ca expiry",
+        "certificate request",
+        "sre triage"
+      ],
+      "creator": "ai-agent",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-typeahead-alb",
+      "scope": "platform-cloud",
+      "description": "SRE oncall triage for typeahead-service's ALB target-group health (ALBUnhealthyHostsHigh/Critical) and per-route HTTP 5xx error rate (Service5xxErrorRatePerRouteHigh). Orchestrates deterministic aws-cli/kubectl scripts \u2014 never model inference \u2014 that discover typeahead's ALB target groups, check live target health, correlate unhealthy targets to pods, and check ALB-level + per-route 5xx rates; findings are written to /tmp/typeahead-alb-health/<cell>/ and filtered on disk before loading into context. Use when a PagerDuty/Slack alert fires for ALBUnhealthyHostsHigh[Critical] or Service5xxErrorRatePerRouteHigh on typeahead-service, or when triaging typeahead-service ALB/target-group or per-route error-rate health across one or more production cells.",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-typeahead-alb",
+      "keywords": [
+        "typeahead-service",
+        "alb",
+        "target-group health",
+        "unhealthy hosts",
+        "5xx error rate",
+        "per-route errors",
+        "oncall",
+        "sre"
+      ],
+      "creator": "ai-agent",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-amazonmq",
+      "scope": "platform-cloud",
+      "description": "Oncall triage for the ExporterAvailability alert (infrastructure.rules, owner devops) \u2014 one or more Amazon MQ for RabbitMQ Prometheus scrape jobs (job=~\"rabbitmq-aws-.*\") failing for a rabbitmq_cluster. Resolves the affected broker(s) from the k8s_resources rabbitmq-aws-scraping Helm values, then runs deterministic aws-cli (mq describe-broker, pending maintenance actions) and kubectl/curl checks (ArgoCD app health, ExternalSecret sync, direct TLS probe of the broker's :16001-16003 metrics ports) \u2014 writing JSON findings to /tmp/amazonmq-health/<rabbitmq_cluster>/ and filtering to P0/P1 on disk before loading into context. Use when triaging an ExporterAvailability or RabbitAvailability alert, checking Amazon MQ (RabbitMQ) broker/exporter scrape health, or investigating why a rabbitmq_cluster's metrics scrape is down.",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-amazonmq",
+      "keywords": [
+        "amazonmq",
+        "rabbitmq",
+        "exporteravailability",
+        "rabbitavailability",
+        "broker health",
+        "prometheus scrape",
+        "vmscrapeconfig",
+        "oncall"
+      ],
+      "creator": "ai-agent",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-vmagent-queue",
+      "scope": "platform-cloud",
+      "description": "Oncall triage for VictoriaMetrics vmagent's on-disk persistent (remote-write) queue -- the buffer used when a remote-write destination is slow or unreachable. Runs deterministic kubectl/curl/jq scripts to check queue-drop counters, pending bytes, and disk usage on the vmagent-victoria-metrics pod, writes findings to disk, then filters before loading into context. Use when responding to a PersistentQueueIsDroppingData or PersistentQueueRunsOutOfSpaceIn4Hours alert, or when asked to check vmagent/VictoriaMetrics remote-write queue health, backpressure, or disk usage.",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-vmagent-queue",
+      "keywords": [
+        "vmagent",
+        "victoriametrics",
+        "persistent queue",
+        "remote write",
+        "backpressure",
+        "metrics pipeline",
+        "queue dropping data",
+        "disk exhaustion"
+      ],
+      "creator": "ai-agent",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-kyverno",
+      "scope": "platform-cloud",
+      "description": "Oncall health check for the Kyverno admission-policy controller (KyvernoDown, KyvernoPodNotReady alerts) across one or more kube-contexts. Runs deterministic kubectl/jq scripts against the kyverno-admission-controller Deployment/pods and the cluster-scoped ValidatingWebhookConfiguration/MutatingWebhookConfiguration objects, writes findings to /tmp/kyverno-health/<cluster>/, then filters on disk before loading only P0/P1 into context. Kyverno's admission webhooks default to failurePolicy=Fail, so a fully-down controller can block ALL matched admission requests (e.g. Pod scheduling) cluster-wide - always P0. Use when running the Kyverno oncall health check, triaging a KyvernoDown/KyvernoPodNotReady/KyvernoWebhookCallFailures alert, or asked whether Kyverno's admission controller/webhooks are healthy on a cluster. Not for ArgoCD's own Kyverno-mutating-webhook sync-diff noise (see devops-oncall-argo-apps-health) - this skill checks Kyverno's own controller/webhook availability.",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-kyverno",
+      "keywords": [
+        "kyverno",
+        "admission controller",
+        "webhook health",
+        "failurepolicy",
+        "kyvernodown",
+        "kyvernopodnotready",
+        "oncall",
+        "policy engine"
+      ],
+      "creator": "ai-agent",
+      "sme": []
+    },
+    {
+      "name": "devops-oncall-argo-events",
+      "scope": "platform-cloud",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-argo-events",
+      "keywords": [
+        "argo-events",
+        "eventbus",
+        "jetstream",
+        "nats",
+        "argoEventsBusDown",
+        "sensors",
+        "eventsources",
+        "oncall"
+      ],
+      "creator": "ai-agent",
+      "sme": [],
+      "description": "Oncall triage for the argoEventsBusDown alert on Argo Events EventBus (a JetStream-backed NATS messaging bus that Sensors/EventSources depend on to trigger Argo Workflows \u2014 distinct from the Argo Workflows workflow-controller and ArgoCD's application-controller). Runs deterministic kubectl/jq scripts against the eventbus-<name> StatefulSet/Pods/PVCs and the NATS JetStream monitor endpoint on a single cluster context, classifies findings as P0 (no ready replicas, CrashLoopBackOff, unbound PVC, JetStream /healthz failing) or P1 (degraded replica count, pod Pending), writes JSON to /tmp/argo-events-health/<cluster>/<namespace>/<eventbus>/, then filters before loading into context. Use when triaging an argoEventsBusDown page or asked to check Argo Events EventBus/NATS/JetStream health."
+    },
+    {
+      "name": "devops-oncall-coredns",
+      "scope": "platform-cloud",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-coredns",
+      "keywords": [
+        "coredns",
+        "oncall",
+        "coredns down",
+        "dns resolution",
+        "kube-dns",
+        "readiness gap",
+        "servfail",
+        "in-cluster dns"
+      ],
+      "creator": "ai-agent",
+      "sme": [],
+      "description": "Oncall health check for CoreDNS, the cluster's in-cluster DNS resolver (CoreDNSDown alert), across one or more kube-contexts. Runs a deterministic kubectl/jq script against the kube-system coredns Deployment/pods (CrashLoopBackOff, OOMKilled, Pending, non-Ready, plus a best-effort SERVFAIL-ratio metrics snapshot) and a second script that launches a throwaway kubectl run --rm debug pod to live-test in-cluster and external DNS resolution, writes findings to /tmp/coredns-health/<cluster>/, then filters on disk before loading only P0/P1 into context. CoreDNS has no per-namespace fallback, so a full outage or a Ready-but-SERVFAILing pod (readiness gap) blocks Service-name resolution cluster-wide - always treat as high urgency. Use when running the CoreDNS oncall health check, triaging a CoreDNSDown alert, or asked whether in-cluster DNS resolution is healthy on a cluster."
+    },
+    {
+      "name": "devops-oncall-flagger",
+      "scope": "platform-cloud",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-flagger",
+      "keywords": [
+        "flagger",
+        "canary",
+        "progressive delivery",
+        "flaggermetricsmissing",
+        "servicemonitor",
+        "victoriametrics",
+        "oncall",
+        "controller health"
+      ],
+      "creator": "ai-agent",
+      "sme": [],
+      "description": "Oncall triage for the FlaggerMetricsMissing alert (namespace=flagger, alertgroup=flagger-5m.rules) - the Flagger canary/progressive-delivery controller's own flagger_info metric is absent from Prometheus/VictoriaMetrics. Runs a deterministic kubectl/jq script that checks the flagger controller pod health (CrashLoopBackOff/OOMKilled/Pending), the ServiceMonitor/Service scrape config, the pod's own /metrics endpoint for flagger_info, and lists Canary rollout status across the cluster, writing JSON findings to disk so only P0/P1 root-cause findings are loaded into context. Use when responding to a FlaggerMetricsMissing Slack/PagerDuty alert, or asked to check Flagger controller health or Canary rollout status on a production/preprod/dev cell cluster."
+    },
+    {
+      "name": "devops-oncall-karpenter",
+      "scope": "platform-cloud",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-karpenter",
+      "keywords": [
+        "karpenter",
+        "node autoscaling",
+        "node provisioning",
+        "nodeclaim",
+        "nodepool",
+        "karpenterControllerDown",
+        "oncall",
+        "kube-system"
+      ],
+      "creator": "ai-agent",
+      "sme": [],
+      "description": "Oncall triage for the Karpenter node-autoscaling/provisioning controller's own health on EKS clusters \u2014 detects and diagnoses karpenterControllerDown alerts (no healthy Karpenter controller scrape targets in kube-system for 5+ minutes). Runs deterministic kubectl/jq scripts (check-controller-health.sh, check-nodeclaims.sh) to inspect the karpenter Deployment/pod status, controller logs for panics and IAM/permission errors, and NodePool/EC2NodeClass/NodeClaim readiness and provisioning latency; findings are written to disk as JSON and filtered to P0/P1 before being loaded into context. Use when triaging a karpenterControllerDown alert, checking whether Karpenter is provisioning nodes, or investigating why new nodes aren't appearing. Distinct from devops-oncall-pod-scheduling (generic Pending-pod triage across all causes) \u2014 this skill covers only the Karpenter controller's own availability, a precondition for that downstream symptom; cross-linked in references/alert-response.md."
+    },
+    {
+      "name": "devops-oncall-pod-scheduling",
+      "scope": "platform-cloud",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-pod-scheduling",
+      "keywords": [
+        "pending pods",
+        "pod scheduling",
+        "criticalpendingpods",
+        "failedscheduling",
+        "insufficient cpu memory",
+        "pvc unbound",
+        "image pull backoff",
+        "resource quota"
+      ],
+      "creator": "ai-agent",
+      "sme": [],
+      "description": "Oncall triage for the CriticalPendingPods alert (min(kube_pod_status_phase{phase='Pending'}) by (namespace) > 0) across one or more kubectl contexts. Runs a deterministic kubectl/jq script per cluster that lists all Pending pods, inspects each one's FailedScheduling/FailedMount events and container waiting reasons, and buckets it into a root-cause category (insufficient-cpu, insufficient-memory, taints, affinity, pvc-unbound, image-pull, resource-quota, node-capacity-other, unknown), writing findings to /tmp/pod-scheduling-health/<cluster>/ with P0-P2 severity before filtering on disk. Use when triaging a CriticalPendingPods alert, investigating pods stuck in Pending phase, or running a pod-scheduling oncall sweep across clusters. Distinct from devops-oncall-karpenter (Karpenter controller/autoscaler health) \u2014 this skill categorizes the Pending-pod symptom across ALL causes and cross-references the Karpenter skill only when root cause is capacity-related."
+    },
+    {
+      "name": "devops-oncall-jenkins-controller",
+      "scope": "platform-cloud",
+      "category": "sre",
+      "path": "skills/platform-cloud/devops-oncall-jenkins-controller",
+      "keywords": [
+        "jenkins controller",
+        "restart loop",
+        "crashloopbackoff",
+        "oomkilled",
+        "jcasc parse error",
+        "plugin install failure",
+        "jenkins-production",
+        "jenkins-infra-rules"
+      ],
+      "creator": "ai-agent",
+      "sme": [],
+      "description": "Oncall triage for the jenkinsControllerPodRestartLooping alert (Jenkins controller pod restarting >3 times in 15 minutes, e.g. jenkins-production-0 in namespace jenkins). Runs a deterministic kubectl/jq script that inspects pod restart state and previous-container logs to classify the root cause into OOMKilled, plugin-install failure, or JCasC (configuration-as-code) parse error, writes findings to disk, then reports the matching remediation. Use when this alert fires, when a Jenkins controller pod is CrashLoopBackOff/restart-looping, or when asked to triage Jenkins controller instability."
+    },
+    {
+      "name": "debug-req-parser",
+      "scope": "neuron",
+      "description": "Debug req_processor locally by running it in a Docker container against a real environment. Use when the user wants to debug, test, or re-run req parsing/enrichment for a specific Requisition, or asks about running req_processor locally with Docker.",
+      "keywords": [
+        "debug req parser",
+        "req_processor",
+        "req-service",
+        "requisition parsing",
+        "requisition enrichment",
+        "re-run parsing",
+        "mongodb-data-sync",
+        "local docker debug"
+      ],
+      "category": "troubleshooting",
+      "path": "skills/neuron/debug-req-parser",
+      "creator": "daniel.starobinski",
+      "sme": []
+    },
+    {
+      "name": "debug-application-service",
+      "scope": "neuron",
+      "description": "Debug application_service locally by running it in a Docker container against a real environment. Use when the user wants to debug, test, or re-run application enrichment for a specific Application, CRM Candidate, or Employee, or asks about running application_service locally with Docker.",
+      "keywords": [
+        "debug application service",
+        "application_service",
+        "application-service",
+        "application enrichment",
+        "grading debug",
+        "re-run enrichment",
+        "mongodb-data-sync",
+        "local docker debug"
+      ],
+      "category": "troubleshooting",
+      "path": "skills/neuron/debug-application-service",
+      "creator": "daniel.starobinski",
+      "sme": []
+    },
+    {
+      "name": "debug-candidate-parsing",
+      "scope": "neuron",
+      "description": "Debug candidate_parsing locally by running it in a Docker container against a real environment. Use when the user wants to debug, test, or re-run candidate parsing for a specific Application or CRM Candidate, or asks about running candidate_parsing locally with Docker.",
+      "keywords": [
+        "debug candidate parsing",
+        "candidate_parsing",
+        "candidate-parsing",
+        "resume parsing",
+        "re-run candidate parsing",
+        "ats data parsing",
+        "mongodb-data-sync",
+        "local docker debug"
+      ],
+      "category": "troubleshooting",
+      "path": "skills/neuron/debug-candidate-parsing",
+      "creator": "daniel.starobinski",
+      "sme": []
+    },
+    {
+      "name": "debug-location",
+      "scope": "neuron",
+      "description": "Debug application and requisition location/geocoding issues by comparing cached vs fresh HERE API results. Use when the user reports incorrect geographic location insights, wrong distance calculations, bad geocoding results, or location-related bugs for applications or requisitions.",
+      "keywords": [
+        "debug location",
+        "geocoding bug",
+        "distance calculation",
+        "here api",
+        "wrong location insight",
+        "address parsing",
+        "mongodb-data-sync",
+        "local docker debug"
+      ],
+      "category": "troubleshooting",
+      "path": "skills/neuron/debug-location",
+      "creator": "daniel.starobinski",
+      "sme": []
+    },
+    {
+      "name": "create-debug-skill",
+      "scope": "neuron",
+      "description": "Generate a complete Docker-based debug skill for any HiredScore service. Explores the target repo, asks guided questions, and produces a SKILL.md + debug script that connects to a local MongoDB seeded from a mongodb-data-sync export (no Atlas), with structured debug logging and monkey-patch hooks. Use when the user wants to create a new debug skill, build a debug environment for a service, or asks about making a service debuggable locally.",
+      "keywords": [
+        "create debug skill",
+        "generate debug skill",
+        "debug environment",
+        "debug skill scaffold",
+        "mongodb-data-sync",
+        "local docker debug",
+        "make service debuggable"
+      ],
+      "category": "skills",
+      "path": "skills/neuron/create-debug-skill",
+      "creator": "daniel.starobinski",
+      "sme": []
+    },
+    {
+      "name": "solve-ticket",
+      "scope": "neuron",
+      "description": "Investigate a Jira ticket or oncall request through a phased, evidence-gated workflow using data-sync debug skills and read-only reports under runs/. Use when the user asks to solve, investigate, or triage a Jira ticket (e.g. HSDEV-1234) or an oncall/Slack support request.",
+      "keywords": [
+        "solve ticket",
+        "investigate ticket",
+        "triage ticket",
+        "jira investigation",
+        "oncall investigation",
+        "solver evaluator pipeline",
+        "root cause report",
+        "support investigation"
+      ],
+      "category": "support",
+      "path": "skills/neuron/solve-ticket",
+      "creator": "daniel.starobinski",
+      "sme": []
+    },
+    {
+      "name": "hs-workday-embedded-fetch-bump",
+      "scope": "talentino",
+      "description": "Automate Workday embedded fetch version bump tickets by analyzing react-components changes, generating ticket context, and creating Jira tickets. Guides through version analysis (react-components diff), change documentation, deployment instructions, and Jira ticket creation. Use when bumping hs-web-components-bundle for Workday embedded fetch, creating version bump tickets, following web_components to Workday workflow, or automating embedded fetch deployment tickets.",
+      "keywords": [
+        "embedded fetch version bump",
+        "hs-web-components-bundle",
+        "workday embedded fetch ticket",
+        "web components artifactory",
+        "embedded fetch deployment"
+      ],
+      "category": "jira",
+      "path": "skills/talentino/hs-workday-embedded-fetch-bump",
+      "creator": "mor.yagel",
+      "sme": []
+    },
+    {
+      "name": "hs-ecg-v3-setup",
+      "scope": "ps-tic",
+      "description": "Set up ECG (Employee Career Guide) V3 MS Teams bot configuration for a client — enables the ecg SKU and v3 bot_application config in HSAccountSettings and adds the orchestration-services values file in gitops, opening one PR per repo. Takes environment, cell, HiredScore account ID, and the client's Azure Tenant ID as input. Always re-derives the config checklist from the live Confluence ECG V3 Setup Guide rather than trusting a cached copy, since the process can change. Use when asked to create, set up, enable, or configure ECG v3 for a client, or to open the ECG v3 production/preprod PRs.",
+      "keywords": [
+        "ecg v3",
+        "employee career guide",
+        "ms teams bot setup",
+        "bot_application.yml",
+        "skus ecg",
+        "orchestration-services",
+        "teamit",
+        "azure tenant id"
+      ],
+      "category": "workday",
+      "path": "skills/ps-tic/hs-ecg-v3-setup",
+      "creator": "catharina.michels",
+      "sme": []
+    },
+    {
+      "name": "hs-build-comeback-book",
+      "scope": "org",
+      "description": "Generate a self-contained, interactive HTML \"comeback\" learning book that gets an employee returning from a long leave current fast - what changed in the code, what the team shipped, the upcoming roadmap, product/domain context, and how the team works with AI tooling. Team- and time-span-agnostic. Auto-derives evidence from git history, Jira (board sprints + team label), and the hs-ai-knowledge repo, mining repos with one parallel subagent each, and asks the user only what it cannot discover (the returning person, leave dates, domain terms, section shape). Use when a manager wants an onboarding or ramp-up book for someone returning from parental, medical, or sabbatical leave, or asks to catch a returning engineer up on months of change.",
+      "keywords": [
+        "comeback",
+        "returning employee",
+        "return from leave",
+        "onboarding",
+        "ramp up",
+        "learning book",
+        "catch up",
+        "sabbatical"
+      ],
+      "category": "documentation",
+      "path": "skills/org/hs-build-comeback-book",
+      "creator": "noam.elyashiv",
+      "sme": []
+    },
+    {
+      "name": "tic-ut-testing",
+      "scope": "ps-tic",
+      "description": "Run the Workday Unit Testing checklist (SOAP Web Service calls, RaaS custom reports, WQL) against a client's live Workday tenant, classify each check PASS/FAIL/N-A, print results in-thread, and always export a \"Workday Technical Prerequisites Checklist\" .xlsx with placeholder Result/Date Validated/Note cells cleanly overwritten with a real value and a brief one-line note -- writing into an existing checklist when `--xlsx` is given, or auto-exporting a uniquely named `{account}_{environment}_{YYYY-MM-DD}.xlsx` from a bundled blank template otherwise. Row matching tolerates Unit Test ID drift between templates via description fallback. Prompts for account name and environment. Never runs write/mutating Workday operations (Send Grade, Send Link, Change Step/Status) or anything requiring a live UI/SSO session -- those rows are always N/A. Use when running go-live technical validation for a Workday integration, verifying Workday API access ahead of a client go-live, or filling in a UT checklist for TIC sign-off.",
+      "keywords": [
+        "workday",
+        "unit testing",
+        "ut checklist",
+        "technical prerequisites",
+        "go-live validation",
+        "soap web service",
+        "raas",
+        "wql",
+        "tic"
+      ],
+      "category": "workday",
+      "path": "skills/ps-tic/tic-ut-testing",
+      "creator": "anabel.rivera",
+      "sme": []
+    }
+  ],
+  "categories": [
+    "alpaca",
+    "artifactory",
+    "confluence",
+    "cps",
+    "deployment",
+    "development",
+    "documentation",
+    "dovah",
+    "galahad",
+    "git",
+    "git-workflow",
+    "gitops",
+    "infrastructure",
+    "jira",
+    "langsmith",
+    "meta",
+    "network",
+    "observability",
+    "opa",
+    "route 53",
+    "secrets",
+    "security",
+    "skills",
+    "sre",
+    "support",
+    "suv",
+    "terraform",
+    "terragrunt",
+    "testing",
+    "troubleshooting",
+    "venice",
+    "workday"
+  ]
+}

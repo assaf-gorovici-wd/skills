@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!--
+  COMEBACK LEARNING BOOK - TEMPLATE
+  Fill in every {{PLACEHOLDER}} and replace the example section bodies with real,
+  evidence-linked content. Rules:
+   - Self-contained: no external libraries, fonts, or network calls.
+   - Regular hyphens only (-), never em/en dashes.
+   - Every claim carries an evidence chip (.chip.j / .chip.pr / .chip.file) OR sits inside
+     a .pending box. Never state an unverified fact as fact.
+   - Keep only the sections the user chose (Step 2, Group H). Update the `secs` and
+     `titles` arrays in the script, the <nav> list, the number of <section> blocks, AND
+     the `navbtns` onclick targets inside each remaining section, so Back/Next point to the
+     actual adjacent sections (a hardcoded go('sN') to a removed section renders a blank main area).
+   - Set JIRA_HOST, GH_ORG, and BOOK_ID in the script. BOOK_ID MUST be unique per
+     generation (e.g. "alice-2025-08") so a regenerated book does not inherit stale
+     localStorage progress or open to a section that no longer exists.
+   - Evidence chips: `.chip.j` uses data-j="TICKET-KEY"; `.chip.pr` uses
+     data-pr="repo-name/number" (the script splits on the first slash - NOT a full URL,
+     NOT a bare number); `.chip.file` is display-only.
+   - Personalize with the returner's name + pronouns.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comeback Learning Book - {{TEAM_NAME}}</title>
+<style>
+  :root{
+    --bg:#0f1420;--panel:#161d2e;--panel2:#1c2740;--ink:#e7ecf5;--muted:#9aa7c2;
+    --line:#28324b;--accent:#5b8cff;--accent2:#33d6a6;--amber:#f2b544;--rose:#ff6b8a;
+    --chip:#223054;--shadow:0 8px 30px rgba(0,0,0,.35);--maxw:900px;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f6fb;--panel:#fff;--panel2:#eef2fa;--ink:#152036;--muted:#54617e;
+    --line:#dde4f0;--accent:#2f66e6;--accent2:#0f9d75;--amber:#b9791a;--rose:#d83a5e;
+    --chip:#e7eefc;--shadow:0 8px 24px rgba(30,50,90,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+  .layout{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(180deg,var(--panel),var(--bg));border-right:1px solid var(--line);padding:22px 16px}
+  .brand{font-weight:800;font-size:18px;margin:2px 6px 4px}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:3px}
+  nav{margin-top:14px}
+  nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;color:var(--muted);font-size:14px;margin-bottom:2px}
+  nav a .num{width:22px;height:22px;flex:none;border-radius:6px;background:var(--chip);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:700}
+  nav a:hover,nav a.active{background:var(--panel2);color:var(--ink);text-decoration:none}
+  nav a.done .num{background:var(--accent2);color:#04231a}
+  .side-foot{margin:16px 6px 8px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+  .progresswrap{margin:10px 6px 0}
+  .bar{height:7px;border-radius:6px;background:var(--panel2);overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+  main{max-width:var(--maxw);margin:0 auto;padding:40px 36px 120px}
+  .kicker{color:var(--accent2);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}
+  h1{font-size:34px;line-height:1.15;margin:8px 0}h2{font-size:25px;margin:6px 0 14px}
+  h3{font-size:18px;margin:26px 0 8px}h4{font-size:15px;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  p{margin:10px 0}
+  section{display:none;animation:fade .25s ease}section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .lead{font-size:17px;color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:var(--shadow)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px;color:var(--ink);margin:2px 3px 2px 0;white-space:nowrap}
+  .chip.j{border-color:#3b5bbf}.chip.pr{border-color:#2f7d5b}
+  .chip.file{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+  .owner{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12px;color:var(--muted)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:6px}
+  .tag.ship{background:rgba(51,214,166,.16);color:var(--accent2)}
+  .tag.flight{background:rgba(242,181,68,.16);color:var(--amber)}
+  .tag.next{background:rgba(91,140,255,.16);color:var(--accent)}
+  .pending{background:rgba(255,107,138,.1);border:1px dashed var(--rose);border-radius:10px;padding:10px 14px;margin:12px 0}
+  .pending b{color:var(--rose)}
+  .gotcha{border-left:3px solid var(--amber);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:12px 0}
+  summary{cursor:pointer;padding:12px 2px;font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";display:inline-block;width:20px;color:var(--accent);font-weight:800}
+  details[open] summary::before{content:"-"}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  pre{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;font-size:13px;line-height:1.55}
+  pre code{background:none;border:none;padding:0}
+  ul,ol{margin:10px 0;padding-left:22px}li{margin:5px 0}
+  .callout{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+  .toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  button.ui{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:13px;cursor:pointer}
+  button.ui:hover{border-color:var(--accent)}
+  .checkline{display:flex;align-items:center;gap:10px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  .checkline input{width:18px;height:18px;accent-color:var(--accent2)}
+  .navbtns{display:flex;justify-content:space-between;margin-top:30px;gap:12px}
+  .navbtns a{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink)}
+  .navbtns a:hover{border-color:var(--accent);text-decoration:none}
+  .navbtns a.nx{text-align:right}.navbtns small{display:block;color:var(--muted);font-size:12px}
+  .stat{display:inline-block;min-width:120px;margin:6px 18px 6px 0}
+  .stat b{display:block;font-size:24px}.stat span{color:var(--muted);font-size:12.5px}
+  .legend{font-size:12.5px;color:var(--muted);margin:8px 0}
+  .anchor-note{font-size:12.5px;color:var(--muted);font-style:italic}
+  @media print{aside{display:none}.layout{grid-template-columns:1fr}section{display:block !important}main{max-width:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">Comeback Learning Book<small>{{TEAM_NAME}} &middot; {{WINDOW_LABEL}}</small></div>
+    <div class="progresswrap"><div class="bar"><i id="pbar"></i></div><div class="legend" id="ptext"></div></div>
+    <!-- NAV: one <a data-sec="sN"> per section; keep in sync with the sections + script arrays -->
+    <nav id="nav">
+      <a data-sec="s0"><span class="num">0</span> Start here</a>
+      <a data-sec="s1"><span class="num">1</span> The big picture</a>
+      <a data-sec="s2"><span class="num">2</span> Code changes</a>
+      <a data-sec="s3"><span class="num">3</span> What we shipped</a>
+      <a data-sec="s4"><span class="num">4</span> Where we are going</a>
+      <a data-sec="s5"><span class="num">5</span> Product context</a>
+      <a data-sec="s6"><span class="num">6</span> AI tooling</a>
+    </nav>
+    <div class="side-foot">Evidence window: {{WINDOW}}.<br>{{FRESHNESS_CAVEAT}}<br>Sources: {{SOURCES}}.</div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <div class="legend" id="crumb"></div>
+      <div><button class="ui" id="themeBtn">Light</button> <button class="ui" onclick="window.print()">Print / PDF</button></div>
+    </div>
+
+    <!-- ============ SECTION 0 ============ -->
+    <section id="s0">
+      <div class="kicker">Welcome back, {{NAME}}</div>
+      <h1>{{ONE_LINE_HOOK}}</h1>
+      <p class="lead">{{INTRO_PARAGRAPH}}</p>
+      <div class="card">
+        <h3 style="margin-top:6px">How to read this</h3>
+        <p>{{READING_ORDER}}</p>
+        <h4>How evidence is marked</h4>
+        <p><span class="chip j">TICKET-000</span> Jira &middot; <span class="chip pr">PR #000</span> pull request &middot; <span class="chip file">path/file.py</span> a file to open.</p>
+        <p><span class="tag ship">Shipped</span> <span class="tag flight">In flight</span> <span class="tag next">Upcoming</span></p>
+      </div>
+      <div class="callout"><h4 style="margin-top:0">A note on freshness</h4><p style="margin-bottom:0">{{FRESHNESS_PARAGRAPH}}</p></div>
+      <div class="checkline"><input type="checkbox" data-done="s0"> Mark this section read</div>
+      <div class="navbtns"><span></span><a class="nx" href="#" onclick="go('s1');return false">Next <small>1</small></a></div>
+    </section>
+
+    <!-- ============ SECTION 1 - THE BIG PICTURE ============ -->
+    <section id="s1">
+      <div class="kicker">Orientation</div>
+      <h2>1. The big picture</h2>
+      <p class="lead">{{BIG_PICTURE_LEAD}}</p>
+      <div class="card">{{STAT_TILES /* <div class="stat"><b>VALUE</b><span>label</span></div> */}}</div>
+      <h3>The things that changed most</h3>
+      <ol>{{TOP_SHIFTS /* each: <li><b>headline.</b> detail. <span class="chip j" data-j="TICKET">TICKET</span></li> */}}</ol>
+      <div class="callout"><h4 style="margin-top:0">Your team now</h4>{{ROSTER_TABLE}}</div>
+      <div class="checkline"><input type="checkbox" data-done="s1"> Mark this section read</div>
+      <div class="navbtns"><a href="#" onclick="go('s0');return false"><small>0</small> Back</a><a class="nx" href="#" onclick="go('s2');return false">Next <small>2</small></a></div>
+    </section>
+
+    <!-- ============ SECTION 2 - CODE CHANGES (repeat the repo block per repo) ============ -->
+    <section id="s2">
+      <div class="kicker">Catch up</div>
+      <h2>2. What changed in the code</h2>
+      <p class="lead">Per repo: themes, then what will trip up someone who last touched this on {{LEAVE_START}}.</p>
+      <!-- REPO BLOCK -->
+      <h3>{{REPO_NAME}} <span class="anchor-note">- HEAD {{HEAD}}, {{HEAD_DATE}}</span></h3>
+      <h4>Themes</h4>
+      <ul>{{REPO_THEMES}}</ul>
+      <div class="gotcha"><span class="h">Will trip you up</span><ul>{{REPO_GOTCHAS}}</ul></div>
+      <details><summary>{{REPO_NAME}} - full PR index</summary>{{REPO_PR_TABLE}}</details>
+      <!-- /REPO BLOCK -->
+      <div class="checkline"><input type="checkbox" data-done="s2"> Mark this section read</div>
+      <div class="navbtns"><a href="#" onclick="go('s1');return false"><small>1</small> Back</a><a class="nx" href="#" onclick="go('s3');return false">Next <small>3</small></a></div>
+    </section>
+
+    <!-- ============ SECTION 3 - WHAT WE SHIPPED (one card per initiative) ============ -->
+    <section id="s3">
+      <div class="kicker">Catch up</div>
+      <h2>3. What the team shipped</h2>
+      <p class="lead">{{SHIPPED_LEAD}}</p>
+      {{SHIPPED_CARDS /* <div class="card"><div class="pill-row"><span class="tag ship">Shipped</span> <span class="owner">Owner</span></div><h3>Initiative</h3><p>...</p><p><span class="chip j" data-j="TICKET">TICKET</span></p></div> */}}
+      <div class="checkline"><input type="checkbox" data-done="s3"> Mark this section read</div>
+      <div class="navbtns"><a href="#" onclick="go('s2');return false"><small>2</small> Back</a><a class="nx" href="#" onclick="go('s4');return false">Next <small>4</small></a></div>
+    </section>
+
+    <!-- ============ SECTION 4 - ROADMAP ============ -->
+    <section id="s4">
+      <div class="kicker">Forward looking</div>
+      <h2>4. Where we are going</h2>
+      <p class="lead">{{ROADMAP_LEAD}}</p>
+      {{ROADMAP_TABLE}}
+      <div class="callout"><h4 style="margin-top:0">Where you fit best, {{NAME}}</h4>{{REENTRY_RECOMMENDATION}}</div>
+      <div class="checkline"><input type="checkbox" data-done="s4"> Mark this section read</div>
+      <div class="navbtns"><a href="#" onclick="go('s3');return false"><small>3</small> Back</a><a class="nx" href="#" onclick="go('s5');return false">Next <small>5</small></a></div>
+    </section>
+
+    <!-- ============ SECTION 5 - PRODUCT / DOMAIN CONTEXT (Group F terms) ============ -->
+    <section id="s5">
+      <div class="kicker">Product context</div>
+      <h2>5. {{PRODUCT_SECTION_TITLE}}</h2>
+      <p class="lead">{{PRODUCT_LEAD}}</p>
+      <!-- For terms not found in code, use a .pending box and attribute to the user's framing. -->
+      {{PRODUCT_BODY}}
+      <div class="checkline"><input type="checkbox" data-done="s5"> Mark this section read</div>
+      <div class="navbtns"><a href="#" onclick="go('s4');return false"><small>4</small> Back</a><a class="nx" href="#" onclick="go('s6');return false">Next <small>6</small></a></div>
+    </section>
+
+    <!-- ============ SECTION 6 - AI TOOLING (INTERNAL by default; external only if opt-in) ============ -->
+    <section id="s6">
+      <div class="kicker">How we work now</div>
+      <h2>6. {{AI_SECTION_TITLE}}</h2>
+      <p class="lead">{{AI_LEAD}}</p>
+      {{AI_BODY /* internal: models+cost, token-saving practices, skills catalog, MCP, SDLC, day-1 setup. Add an external-landscape subsection ONLY if the user opted in. */}}
+      <div class="checkline"><input type="checkbox" data-done="s6"> Mark this section read</div>
+      <div class="navbtns"><a href="#" onclick="go('s5');return false"><small>5</small> Back</a><span></span></div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // ---- CONFIGURE THESE ----
+  var JIRA_HOST="{{JIRA_HOST}}";   // e.g. https://jira.example.com/browse/
+  var GH_ORG="{{GH_ORG}}";         // e.g. https://github.com/YourOrg/
+  var STORE_KEY="cb_{{BOOK_ID}}";  // BOOK_ID MUST be unique per generation, e.g. "alice-2025-08", so progress does not collide
+  // Section ids and titles - keep in sync with the <section> blocks and <nav>.
+  var secs=["s0","s1","s2","s3","s4","s5","s6"];
+  var titles=["Start here","The big picture","Code changes","What we shipped","Where we are going","Product context","AI tooling"];
+  // -------------------------
+
+  document.querySelectorAll('.chip.j[data-j]').forEach(function(c){
+    var a=document.createElement('a');a.href=JIRA_HOST+c.getAttribute('data-j');a.target="_blank";
+    a.className=c.className;a.innerHTML=c.innerHTML;c.replaceWith(a);
+  });
+  document.querySelectorAll('.chip.pr[data-pr]').forEach(function(c){
+    var p=c.getAttribute('data-pr').split('/');  // MUST be "repo/number"
+    if(p.length<2||!p[1]){console.warn('chip.pr: data-pr must be "repo/number", got',c.getAttribute('data-pr'));return;}
+    var a=document.createElement('a');a.href=GH_ORG+p[0]+"/pull/"+p[1];a.target="_blank";
+    a.className=c.className;a.innerHTML=c.innerHTML;c.replaceWith(a);
+  });
+  function go(id){
+    secs.forEach(function(s){var el=document.getElementById(s);if(el)el.classList.toggle('active',s===id);});
+    document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-sec')===id);});
+    document.getElementById('crumb').textContent="Section "+id.slice(1)+" - "+titles[secs.indexOf(id)];
+    window.scrollTo({top:0,behavior:'smooth'});localStorage.setItem(STORE_KEY+'_last',id);navDone();
+  }
+  window.go=go;
+  document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){go(a.getAttribute('data-sec'));});});
+  function readSet(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')}catch(e){return {}}}
+  function saveRead(o){localStorage.setItem(STORE_KEY,JSON.stringify(o));}
+  function prog(){var o=readSet();var n=Object.keys(o).filter(function(k){return o[k]}).length;
+    document.getElementById('pbar').style.width=(n/secs.length*100)+"%";
+    document.getElementById('ptext').textContent=n+" of "+secs.length+" sections read";}
+  function navDone(){var o=readSet();document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('done',!!o[a.getAttribute('data-sec')]);});}
+  document.querySelectorAll('input[data-done]').forEach(function(cb){
+    var id=cb.getAttribute('data-done');cb.checked=!!readSet()[id];
+    cb.addEventListener('change',function(){var o=readSet();o[id]=cb.checked;saveRead(o);prog();navDone();});
+  });
+  var tb=document.getElementById('themeBtn');
+  function setTheme(t){document.documentElement.setAttribute('data-theme',t);tb.textContent=(t==='light'?'Dark':'Light');localStorage.setItem(STORE_KEY+'_theme',t);}
+  tb.addEventListener('click',function(){setTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light');});
+  setTheme(localStorage.getItem(STORE_KEY+'_theme')||'dark');
+  go(localStorage.getItem(STORE_KEY+'_last')||'s0');prog();navDone();
+</script>
+</body>
+</html>

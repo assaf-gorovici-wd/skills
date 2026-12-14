@@ -1,0 +1,28 @@
+# Template for smoke-testing remote_write to Pharos (Eng example URL).
+# Replace placeholders and JWT; align wd_* values with your onboarding.
+# See ingestion-labels-and-push.md and the live Pharos AWS metrics doc.
+
+global:
+  scrape_interval: 15s
+  external_labels:
+    wd_owner: '<your-team-or-id>'
+    wd_service: '<your-service-name>'
+    wd_dc_physical: 'us-west-2'
+    wd_env_physical: 'nprd'
+    wd_logical_type: '<from-onboarding>'
+    wd_platform: '<from-onboarding>'
+    wd_dc_provider: 'aws'
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+remote_write:
+  - url: 'https://api-ingestion.dev.wdpharos.io/api/v1/push'
+    headers:
+      X-Scope-OrgID: default
+      Authorization: 'Bearer REPLACE_WITH_JWT_FROM_PHAROS_AUTH'
+    queue_config:
+      max_samples_per_send: 10000
+      capacity: 30000

@@ -1,0 +1,88 @@
+# BACKEND.md — {{SERVICE_NAME}}
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+## Stack
+
+| Component | Version / Details |
+|-----------|------------------|
+| Language | <!-- GENERATE: e.g. Python 3.11 --> |
+| Framework | <!-- GENERATE: e.g. Flask 2.x, FastAPI 0.x --> |
+| Server | <!-- GENERATE: e.g. Gunicorn, Uvicorn --> |
+| Package Manager | <!-- GENERATE: e.g. PDM, pip, poetry --> |
+
+## Environment Variables
+
+<!-- GENERATE: Table of env vars found in the codebase (os.environ, os.getenv, config loaders).
+Mark which are required vs optional. Do NOT include secret values.
+
+| Variable | Required | Description | Default |
+|----------|----------|-------------|---------|
+| `SERVICES_ENVIRONMENT` | Yes | Deployment environment (production, preprod) | — |
+| `LOG_LEVEL` | No | Logging verbosity | `info` |
+-->
+
+## Docker
+
+<!-- GENERATE: Describe the Dockerfile:
+- Base image
+- Build stages (if multi-stage)
+- Exposed port
+- Entry point / CMD
+- Key build args
+-->
+
+## Deployment
+
+<!-- GENERATE: How the service is deployed:
+- Platform (ECS, Kubernetes, Lambda, etc.)
+- Regions
+- Health check endpoint
+- Scaling configuration (if known)
+-->
+
+## CI/CD
+
+<!-- GENERATE: Summarize .circleci/config.yml or equivalent:
+- Pipeline steps (build, lint, test, deploy)
+- Lint tools configured (flake8, yamllint, eslint, etc.)
+- Test command and coverage threshold
+- Safety/security scanning
+-->
+
+## Makefile Targets
+
+<!-- GENERATE: List key Makefile targets if a Makefile exists.
+
+| Target | Description |
+|--------|-------------|
+| `make test` | Run pytest |
+| `make lint` | Run linters |
+-->
+
+## Internal Dependencies (HS Packages)
+
+<!-- GENERATE: Table from requirements/pyproject of hs-* packages.
+
+| Package | Purpose |
+|---------|---------|
+| `hs-gimme` | MongoDB facade, logging, env utils |
+-->
+
+## Key Third-Party Dependencies
+
+<!-- GENERATE: Architecturally significant third-party packages.
+
+| Package | Purpose |
+|---------|---------|
+-->
+
+## ML Models
+
+<!-- GENERATE: If the service loads ML models (service_models.json, hs_brainme), list them.
+If no ML models, remove this section.
+
+| Model | Purpose |
+|-------|---------|
+-->

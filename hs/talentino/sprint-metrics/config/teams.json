@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "project_key": "HSDEV",
+    "jira_base_url": "https://jira2.workday.com",
+    "board_id": null,
+    "board_query": null,
+    "sprint_name_prefix": null,
+    "placeholder_labels": ["placeholder"],
+    "goal_labels": [],
+    "goal_label_all_tokens": ["sprint", "goal"],
+    "done_statuses": ["Done", "Closed", "Resolved"],
+    "initial_status": "Open",
+    "tracked_statuses": ["Open", "In Progress", "In Review", "QA"],
+    "cycle_start_statuses": ["In Progress"],
+    "active_status_keywords": ["Progress", "Review"],
+    "blocked_statuses": ["Blocked"],
+    "bug_types": ["Bug"],
+    "story_types": ["Story"],
+    "task_types": ["Task", "Story"],
+    "targets": {
+      "breakdown_hours": 16,
+      "cycle_time_days": 3,
+      "velocity_pct": [90, 100],
+      "sprint_goal_pct": 100
+    }
+  },
+  "teams": {
+    "talentino": {
+      "display_name": "Core - Talentino",
+      "aliases": ["core-talentino", "core talentino", "core_talentino"],
+      "board_query": "Talentino",
+      "sprint_name_prefix": "Core-Talentino/"
+    }
+  }
+}

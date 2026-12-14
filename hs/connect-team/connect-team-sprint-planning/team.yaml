@@ -1,0 +1,46 @@
+# Sprint planning team configuration for hs-sprint-planning skill.
+# Edit members and defaults here; update days_off before each sprint planning session.
+
+team:
+  name: "HS - Core - Connect"
+  group_name: "Core - Connect"   # used in sprint naming: <group_name>/YY/MMM/<index>
+  jira_project: "HSDEV"
+  board_id: 15392             # auto-discovered: HS - Core - Connect (rapidViewId)
+  sprint_duration_weeks: 2
+  workday_hours: 8              # length of a full working day in hours
+  daily_hours_fraction: 0.72   # fraction of workday available for sprint work (0.72 × 8h = 5.76 effective h/day)
+
+  # Sprint naming convention:
+  #   <group_name>/YY/<MMM of sprint start date>/<index>
+  # Index resets to 1 when the start month changes from the previous sprint.
+  # Examples:
+  #   Core - Connect/26/Jun/1  →  sprint starting Jun  9, 2026 (first June sprint)
+  #   Core - Connect/26/Jun/2  →  sprint starting Jun 23, 2026 (second June sprint)
+  #   Core - Connect/26/Jul/1  →  sprint starting Jul  7, 2026 (first July sprint)
+
+  members:
+    # Capacity formula per member:
+    #   full_hours = available_days × daily_hours_fraction × workday_hours × additional_factor
+    # additional_factor defaults to 1.0 — set < 1.0 for part-time or split-focus members.
+    - name: "Ahmad Lobany"
+      jira_username: "ahmad.lobany"
+    - name: "Yotam Manne"
+      jira_username: "yotam.manne"
+    - name: "Itamar Yacoby"
+      jira_username: "itamar.yacoby"
+    - name: "Tal Tzfira"
+      jira_username: "tal.tzfira"
+      additional_factor: 0.56   # part-time / split focus
+
+# ---------------------------------------------------------------------------
+# Placeholder tickets cloned into EVERY new sprint automatically (Step 6b).
+# These are template tickets. The skill clones each one (same fields, new key)
+# and moves the clone into the new sprint. Add or remove keys freely.
+# ---------------------------------------------------------------------------
+sprint_template_tickets:
+  - key: "HSDEV-47878"
+    label: "[Placeholder] Mentoring, Interviewing & Onboarding"
+  - key: "HSDEV-47879"
+    label: "[Placeholder] On Call & Maintenance"
+
+# Days off are entered interactively when you run the skill — no need to edit this file before each sprint.

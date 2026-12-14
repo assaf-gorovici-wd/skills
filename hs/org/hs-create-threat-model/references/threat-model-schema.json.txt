@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Workday Threat Model Schema",
+  "type": "object",
+  "required": ["tackrbot_version", "title", "diagrams", "risks", "mitigations"],
+  "properties": {
+    "tackrbot_version": {
+      "type": "string",
+      "description": "Version of the TackrBot threat modeling tool"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of the threat model"
+    },
+    "diagrams": {
+      "type": "array",
+      "description": "List of diagram URLs",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "description": "List of identified security risks",
+      "items": {
+        "type": "object",
+        "required": ["id", "risk_description", "STRIDE", "impact", "is_live_risk", "risk_rating", "risk_treatment"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the risk"
+          },
+          "risk_description": {
+            "type": "string",
+            "description": "Detailed description of the risk"
+          },
+          "STRIDE": {
+            "type": "string",
+            "description": "STRIDE category",
+            "enum": ["Spoofing", "Tampering", "Repudiation", "Information Disclosure", "Denial of Service", "Elevation of Privilege"]
+          },
+          "mechanism": {
+            "type": "string",
+            "description": "Description of how the attack mechanism works"
+          },
+          "impact": {
+            "type": "string",
+            "description": "Impact if the risk is exploited"
+          },
+          "is_live_risk": {
+            "type": "string",
+            "description": "Whether this is a live/active risk",
+            "enum": ["Yes", "No"]
+          },
+          "risk_rating": {
+            "type": "string",
+            "description": "Risk rating (can be simple string like 'High' or complex table format)"
+          },
+          "risk_treatment": {
+            "type": "string",
+            "description": "How the risk will be treated",
+            "enum": ["Accept", "Mitigate", "Transfer", "Exception"]
+          },
+          "seceng_notes": {
+            "type": "string",
+            "description": "Security engineering notes"
+          },
+          "threat_source": {
+            "type": "string",
+            "description": "Source of the threat"
+          },
+          "threat_target": {
+            "type": "string",
+            "description": "Target of the threat"
+          },
+          "attack_vector": {
+            "type": "string",
+            "description": "Description of the attack vector"
+          }
+        }
+      }
+    },
+    "mitigations": {
+      "type": "array",
+      "description": "List of mitigations for identified risks",
+      "items": {
+        "type": "object",
+        "required": ["id", "mitigation_description", "related_risks", "criticality", "validator_determination", "validator_role"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the mitigation"
+          },
+          "mitigation_description": {
+            "type": "string",
+            "description": "Detailed description of the mitigation strategy"
+          },
+          "related_risks": {
+            "type": "array",
+            "description": "List of risk IDs that this mitigation addresses",
+            "items": {
+              "type": "string"
+            }
+          },
+          "criticality": {
+            "type": "string",
+            "description": "Criticality level of the mitigation"
+          },
+          "validator_determination": {
+            "type": "string",
+            "description": "Validation status"
+          },
+          "validator_role": {
+            "type": "string",
+            "description": "Role responsible for validation"
+          },
+          "JIRA": {
+            "type": "string",
+            "description": "the Jira Ticket URL"
+          }
+        }
+      }
+    }
+  }
+}

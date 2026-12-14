@@ -1,0 +1,37 @@
+# Core Beliefs — {{SERVICE_NAME}}
+
+> Last reviewed: {{TODAY}}
+> Owner: {{OWNER}}
+
+These beliefs define how this repository should be evolved. Each is actionable and ideally testable.
+
+## Beliefs
+
+<!-- GENERATE: 8-12 numbered beliefs derived from actual code patterns in this repo.
+Each belief must have:
+  - **Bold statement** as the title
+  - One sentence of explanation
+  - *How to validate:* a concrete, testable check
+
+Do NOT use generic software principles. Every belief should be specific to how this repo works.
+
+Pattern to follow:
+
+1. **[Architectural pattern as imperative].** [Why this matters in this repo].
+   - *How to validate:* [How to check this belief holds true in code].
+
+Example beliefs (adapt to the actual repo):
+- Factory wiring is the single point of composition
+- The DAG is the source of ordering truth
+- Thread safety is non-negotiable
+- Observability is mandatory, not optional
+- Fail loudly in critical paths, silently in optional ones
+- Tests use snapshots for API contracts
+- Internal dependencies are explicit
+-->
+
+1. **TODO: First belief.** Explanation.
+   - *How to validate:* Check.
+
+2. **TODO: Second belief.** Explanation.
+   - *How to validate:* Check.

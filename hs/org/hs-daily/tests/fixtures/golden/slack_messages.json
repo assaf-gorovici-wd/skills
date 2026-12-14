@@ -1,0 +1,40 @@
+{
+  "hits": {
+    "hits": [
+      {
+        "_source": {
+          "ts": "1719640000.000100",
+          "channel": "C1",
+          "channel_name": "incidents",
+          "user": "U_ME",
+          "user_name": "Or Hasson",
+          "text": "prod outage sev1, rolling back now <!here>",
+          "thread_ts": "1719640000.000100",
+          "reply_count": 12
+        }
+      },
+      {
+        "_source": {
+          "ts": "1719640100.000200",
+          "channel": "C2",
+          "user": "U_TEAMMATE",
+          "user_name": "Jane Doe",
+          "text": "can you confirm the rollout <@U_ME>?",
+          "thread_ts": "",
+          "reply_count": 0
+        }
+      },
+      {
+        "_source": {
+          "ts": "1719640200.000300",
+          "channel": "C3",
+          "user": "U_ME",
+          "user_name": "Or Hasson",
+          "text": "anyone up for lunch?",
+          "thread_ts": "",
+          "reply_count": 0
+        }
+      }
+    ]
+  }
+}

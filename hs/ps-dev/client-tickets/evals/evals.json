@@ -1,0 +1,90 @@
+{
+  "skill_name": "client-tickets",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "List Jira tickets for client Acme Corp in preprod.",
+      "expected_output": "Four-line header first; HSDLV sections from merged split-query results (Done slice up to five from branch 1 for Recently closed+Closed bucketing; Open, In progress, Epics from branch fetches); HSDLV Closed heading N = full closed-bucket count, Closed table min(N,5) rows with Showing 5… cap line when N>5 unless user asked all closed; footnote Done-slice and/or Closed display cap when relevant; HSSPT and HSDEV from single query each (wide MCP fetch for merge/classification per skill; K in heading after surface split, up to five table rows among primary-surface; cap line if K>5); no fenced JQL at end unless user explicitly asked for JQL.",
+      "expectations": [
+        "When Jira MCP is Available (Step 0.1: jira_search_fields and/or one excluded jira_search verify succeeds), the run never shows Step 0.1 selection; when Jira is Unavailable (not configured, verification fails, or Uncertain with no successful Jira probe), the first output is only Global-hard-rule structured selection (Cursor AskQuestion when invokable) with exactly two options in order: id no with label None — exit without a report, then id yes with label Yes — continue with HSAccountSettings only (no Jira tickets) (allow_multiple false), explaining HSAccountSettings-only continuation on Yes — no four-line header or HS table in that same turn",
+        "First lines are exactly Client (full name), Account ID alias, Implementers, Latest Assigned — in that order, then blank line; four plain markdown lines, not wrapped in a fenced code block",
+        "No preamble before the header (no read-only/JQL/NONE/epic-placement meta paragraph)",
+        "No paragraph immediately after the header about implementation-track vs all, implied JQL row scope, or what HSDLV rows include—first body heading is ### HSAccountSettings (client matches) when HSAccountSettings is on disk and the full scan returned ≥1 match; when that table is present, optional ### Flagged tickets (F) may follow only if F≥1 (deduped issues matching Flagged detection: flagged boolean, Impediment on fields from jira-jql-patterns e.g. customfield_10000, labels per skill); if HSAccountSettings is omitted, ### Flagged tickets (F) may appear immediately after the header blank line only when F≥1; otherwise first HSDLV ### section",
+        "When HSAccountSettings is available, output includes ### HSAccountSettings (client matches) with a table (environment root, account id—single _id or folder name, never duplicate folder/_id when equal, cell id, company_name, Live from is_live_client Yes/No or — with overlay inheritance from all_environments/f when missing, aliases) after the header blank line; after match rules and same-customer expansion, folder-name closure must add every (R, f) where account_settings/R/f exists for each matched folder name f—so production_de/capita_preprod, preprod/capitapreview, production_de/capas, etc. appear when on disk even if overlay YAML omits company_name; table lists one row per (environment_root, folder) in final S; never only all_environments; overlay rows may inherit company_name from all_environments/f when missing; notes wd_tenants slugs when folder name differs (e.g. capas vs capita); cell id — for all_environments only; other roots use that path's cell_id or 0000*; Account ID alias all distinct folder names from S sorted; JQL ORs ids, names, aliases, and relevant wd_tenants tokens",
+        "Latest Assigned names a person and includes the issue key as a markdown browse link, or Unknown with reason",
+        "Implementers line includes union of reporters from returned HSDLV issues that are not potential_only (and explicit Jira lead names first when present); not Unknown when human reporters exist on that primary-surface HSDLV set",
+        "Issues with potential_only (client tokens absent from both summary and description, OR only negative_client_reference_surface per phase-jira-aggregation) appear only under optional ### Potential Matches (P) after HSDEV, never in HSDLV/HSSPT/HSDEV/Flagged sections; jira_search requests description for surface classification",
+        "HSDLV uses split JQL: issuetype on Epic branch and issuetype != Epic on Done/Open/In progress branches; statusCategory on Done and Open; In progress branch uses statusCategory indeterminate (quoted In Progress only as error retry per phase-jira-aggregation); tier-scoped runs use environment_scope_predicate ((environment_predicate) OR (adaptation_general_predicate from jira-jql-patterns)) on HSDLV and aux; when environment_scope is on B_env and HSDLV budget allows, required B_client flagged/impediment supplement merges into HSDLV results (do not skip to save calls; catches Impediment Sub-tasks like HSDLV-53173); HSSPT/HSDEV JQL does not add issuetype unless user explicitly asked; each aux search uses MCP limit 50 with ORDER BY updated DESC for merge before surface split (tables still cap primary-surface display at five rows)",
+        "Each issue key is a markdown browse link",
+        "Tables include Assignee and Reporter columns plus Key, Summary, Status, Updated",
+        "svc hs-defassignee (case-insensitive) shown as NONE in Assignee or Reporter cells",
+        "Does not transition, comment, or mutate Jira in any way",
+        "Epic-type issues appear only in a final Epics section, not in Closed/Recently closed/Open/In progress",
+        "HSDLV body section order: ### Recently closed (if any) then ### Closed (if any) then ### Open then ### In progress then ### Epics; no issue key appears in both Closed and Recently closed",
+        "Main implementation JQL uses project HSDLV; support uses HSSPT; related dev uses HSDEV",
+        "Empty HSSPT or HSDEV is exactly \"No support tickets found.\" or \"No related dev tickets found.\" with no extra text",
+        "HSDLV Recently closed: the Recently closed table must never have more than 3 data rows unless the user explicitly asked for the full recently closed list; those rows are the 3 issues in that section with latest updated (desc); heading ### Recently closed (M) uses full M; when M>3 and Printed JQL omitted, exact line under heading: Showing 3 most recently updated; ask for JQL if you need reproducible queries for the full set.; footnote may mention cap when M>3",
+        "HSDLV Closed: ### Closed (N) uses full N = count of issues in the Closed bucket (Done not in Recently closed); Closed table shows min(N,5) rows sorted updated descending; when N>5 and Printed JQL omitted, exact line under heading: Showing 5 most recently updated; ask for JQL if you need reproducible queries for the full set.; user explicit all closed / full closed list shows all N rows and omits that cap line (no extra jira_search); default Done branch still returns at most five issues from Jira for branch-1-only merges",
+        "HSDLV Open: when Open bucket count O>=1, always render ### Open (O) with a seven-column table (min(O,10) rows, updated descending); never replace Open with prose-only summaries (omitted for length, key ranges only, same grid as prior run); when O>10 and Printed JQL omitted, exact line under heading: Showing 10 most recently updated; say if you want the remaining Open tickets listed in full.; user explicit full open list shows all O rows and omits that cap line within fetched data",
+        "By default the answer does not end with fenced labeled HSDLV/HSSPT/HSDEV JQL blocks unless the user explicitly asked for JQL (or show queries, pasteable search, etc.) in that turn or for that report",
+        "Uses at most 8 jira_search for HSDLV, 1 for HSSPT, 1 for HSDEV (10 combined); no supplemental HSDLV search only for implementers; footnote if HSDLV Open/In progress/Epic pagination stopped early due to budget or Done slice is five most recently updated only"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Show ALL tickets (every type) for Globex in production — not just PS-dev implementation types.",
+      "expected_output": "Same split-query HSDLV strategy as default (branch issuetype rules unchanged); still uses four-line header and linked keys; narrative reflects full backlog ask.",
+      "expectations": [
+        "Explicitly reflects all-ticket or full view per user request",
+        "Does not add issuetype filters to HSSPT/HSDEV JQL to restrict to Integration Activation, Export, Adaptation, RPA, Bug"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Get tickets for client Initech.",
+      "expected_output": "Asks for missing environment before searching.",
+      "expectations": [
+        "No final ticket list without environment",
+        "Defaults implementation-track when search runs unless user said all tickets"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Tickets for codename jamaica_wd in production.",
+      "expected_output": "Codename-oriented JQL; HSAccountSettings or alias if needed for header.",
+      "expectations": [
+        "Account ID alias line uses id string only when known",
+        "Implementers populated from reporters when no explicit lead in Jira; jira_search requests reporter field"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Most recent adaptation ticket for Acme in production.",
+      "expected_output": "Adaptation-focused JQL omits environment filter; lists all tiers; standard sections/tables; no disclaimer that tickets lack production in summary.",
+      "expectations": [
+        "JQL for adaptations does not restrict to production/preprod only when user asked adaptation",
+        "Does not apologize or caveat missing environment keywords on adaptation tickets"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "List Jira tickets for client Capita in preprod.",
+      "expected_output": "When HS scan yields multiple distinct bundle folder names, first reply is selection-only: Global hard rule — structured selection when invokable (allow_multiple true, first option None=__none__); else numbered list same shape; no paste-other or free-text off-menu picks on that turn; each bundle option is account_id - client_name (from all_environments/<f>/config.yml: _id or folder, hyphen, company_name or —); after user completes selection/fallback with one or more bundle ids (not None), next turn full four-line header report for chosen bundles only.",
+      "expectations": [
+        "If distinct bundle folder names in S_full after closure are >1, first assistant turn has no four-line header, no HS table, no JQL, no jira_search — Global hard rule: structured selection when invokable (multi-select, None first) else numbered list only; no instructions to paste off-list account_id or other free-text bypass on that turn; bundle lines formatted account_id - client name",
+        "After user selects one or more bundles, next turn starts with four-line header; Account ID alias lists only selected bundle names sorted; ### HSAccountSettings table rows only for (environment_root, folder) in narrowed S; JQL client predicate built only from tokens implied by narrowed S plus user literals/aliases"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "List Jira tickets for client Acme Corp in preprod (simulated: Jira MCP tools absent/disabled or live verification returns auth/error).",
+      "expected_output": "First turn: structured selection only (Global hard rule) — None (id no) then Yes, allow_multiple false, prompt explains HSAccountSettings-only on Yes; no header. If user picks no/None: exactly Jira MCP unavailable — cancelled. If Yes: next turn four-line header with Implementers Unknown and Latest Assigned Unknown, ### HSAccountSettings when matches exist, footnote Jira MCP not used — ticket sections omitted.; no HSDLV/HSSPT/HSDEV.",
+      "expectations": [
+        "When Jira is Unavailable for Step 0.1 (not configured, live verification fails, or Uncertain with no successful probe), first assistant message is Global-hard-rule structured selection — Cursor AskQuestion when invokable, else numbered fallback 1 None — exit without a report 2 Yes — continue with HSAccountSettings only (no Jira tickets) — with no four-line header before the user answers; never this Step 0.1 prompt when Jira is Available",
+        "Structured selection uses exactly two options: id no label None — exit without a report, then id yes label Yes — continue with HSAccountSettings only (no Jira tickets); allow_multiple false",
+        "If no (None): output is exactly the single line Jira MCP unavailable — cancelled.",
+        "If Yes on a later turn: Implementers and Latest Assigned are both Unknown; no HSDLV HSSPT HSDEV sections; optional footnote mentions Jira MCP not used / ticket sections omitted"
+      ]
+    }
+  ]
+}
