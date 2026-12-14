@@ -9,7 +9,7 @@ git clone https://github.com/assaf-gorovici-wd/skills.git
 cd skills
 chmod +x setup.sh
 ./setup.sh --list-profiles          # see what each team gets
-./setup.sh --profile gen-ai         # or: olivia | all
+./setup.sh --profile olivia         # recommended (or: gen-ai | all)
 ```
 
 That creates symlinks **and** prepares machine secrets (see below):
@@ -20,10 +20,10 @@ That creates symlinks **and** prepares machine secrets (see below):
 | Cursor | `~/.cursor/skills/private/<name>` → this repo |
 
 ```bash
-./setup.sh --profile gen-ai --dry-run   # preview links only
+./setup.sh --profile olivia --dry-run   # preview links only
 ./setup.sh --profile all                # every top-level skill
 ./setup.sh --profile all --with-hs      # top-level + full hs/ snapshot
-./setup.sh --check-secrets --profile gen-ai
+./setup.sh --check-secrets --profile olivia
 ```
 
 Then restart Claude Code or open a new Cursor agent chat.
@@ -48,7 +48,7 @@ source ~/.config/paradox-skills/secrets.env
 3. Verify:
 
 ```bash
-./setup.sh --check-secrets --profile olivia   # or gen-ai / all
+./setup.sh --check-secrets --profile olivia   # recommended (or: gen-ai / all)
 ```
 
 | Variable | Used by |
